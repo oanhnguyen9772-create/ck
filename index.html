@@ -1,623 +1,156 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn Tập Cuối Kì 1 - Lớp 11 (265 Câu Đủ Hình)</title>
-<style>
-  :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --card2: #334155;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-hover: #0ea5e9;
-    --ok: #22c55e;
-    --ok-bg: rgba(34, 197, 94, 0.16);
-    --err: #ef4444;
-    --err-bg: rgba(239, 68, 68, 0.16);
-    --warn: #f59e0b;
-    --border: #334155;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
-  header {
-    background: #020617;
-    border-bottom: 1px solid var(--border);
-    padding: 16px 20px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .header-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    justify-content: space-between;
-  }
-  h1 {
-    font-size: 1.15rem;
-    margin: 0;
-    color: var(--accent);
-  }
-  .stats {
-    display: flex;
-    gap: 12px;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .stats b { color: var(--text); }
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 16px;
-  }
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-  .tab {
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: all 0.15s;
-  }
-  .tab:hover { border-color: var(--accent); }
-  .tab.active {
-    background: var(--accent);
-    color: #020617;
-    border-color: var(--accent);
-  }
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-    align-items: center;
-  }
-  .btn {
-    background: var(--card2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 8px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-  .btn:hover { background: #475569; }
-  .btn-primary {
-    background: var(--accent);
-    color: #020617;
-    border-color: var(--accent);
-  }
-  .btn-primary:hover { background: var(--accent-hover); }
-  .q-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    margin-bottom: 16px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  }
-  .q-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    gap: 8px;
-  }
-  .badge {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: rgba(56, 189, 248, 0.15);
-    color: var(--accent);
-  }
-  .q-text {
-    font-size: 1rem;
-    margin-bottom: 12px;
-    white-space: pre-line;
-  }
-  .svg-box {
-    background: #ffffff;
-    border-radius: 10px;
-    padding: 12px;
-    margin: 12px 0;
-    text-align: center;
-    overflow-x: auto;
-  }
-  .svg-box svg {
-    max-width: 100%;
-    height: auto;
-  }
-  .options {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  @media (min-width: 640px) {
-    .options.grid2 { grid-template-columns: 1fr 1fr; }
-  }
-  .opt {
-    background: rgba(15, 23, 42, 0.55);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 10px 12px;
-    border-radius: 10px;
-    text-align: left;
-    cursor: pointer;
-    font-size: 0.95rem;
-    transition: all 0.15s;
-  }
-  .opt:hover:not(:disabled) {
-    border-color: var(--accent);
-    background: rgba(56, 189, 248, 0.08);
-  }
-  .opt.correct {
-    background: var(--ok-bg);
-    border-color: var(--ok);
-    color: #bbf7d0;
-  }
-  .opt.wrong {
-    background: var(--err-bg);
-    border-color: var(--err);
-    color: #fecaca;
-  }
-  .tf-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin-bottom: 8px;
-    background: rgba(15, 23, 42, 0.45);
-  }
-  .tf-text { flex: 1; min-width: 220px; font-size: 0.93rem; }
-  .tf-btns { display: flex; gap: 6px; }
-  .tf-btn {
-    padding: 5px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--card2);
-    color: var(--text);
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 0.85rem;
-  }
-  .tf-btn.correct { background: var(--ok); color: #052e16; border-color: var(--ok); }
-  .tf-btn.wrong { background: var(--err); color: #fff; border-color: var(--err); }
-  .essay-box {
-    margin-top: 8px;
-    padding: 12px;
-    border-radius: 8px;
-    background: rgba(15, 23, 42, 0.6);
-    border-left: 3px solid var(--warn);
-    font-size: 0.92rem;
-    display: none;
-    white-space: pre-line;
-  }
-  .essay-box.show { display: block; }
-  .passage {
-    background: rgba(15, 23, 42, 0.55);
-    border-left: 3px solid var(--accent);
-    padding: 12px 14px;
-    border-radius: 8px;
-    margin-bottom: 14px;
-    font-size: 0.92rem;
-    color: #e2e8f0;
-  }
-  .explain {
-    margin-top: 10px;
-    font-size: 0.88rem;
-    color: #fde68a;
-    background: rgba(245, 158, 11, 0.1);
-    padding: 8px 10px;
-    border-radius: 8px;
-  }
-</style>
-</head>
-<body>
-<header>
-  <div class="header-inner">
-    <h1>📚 Ôn Tập Cuối Kì 1 - Lớp 11 (Kèm Hình SVG)</h1>
-    <div class="stats">
-      <span>Tổng: <b id="stat-total">0</b></span>
-      <span>Đã làm: <b id="stat-done">0</b></span>
-      <span>Đúng: <b id="stat-ok" style="color:var(--ok)">0</b></span>
-    </div>
-  </div>
-</header>
+const DEFAULT_SUBJECTS = [
+  // =========================================================================
+  // 1. CÔNG NGHỆ CHĂN NUÔI 11 (48 CÂU TRẮC NGHIỆM + 12 CÂU ĐÚNG/SAI)
+  // =========================================================================
+  {
+    id: "cong-nghe",
+    name: "Công nghệ Chăn nuôi 11",
+    questions: [
+      { id: "cn_tn_1", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 1: Thức ăn truyền thống cho vật nuôi được sản xuất bằng cách nào sau đây?", options: { A: "Thu nhận phụ phẩm trồng trọt, thủy sản, công nghiệp chế biến", B: "Sử dụng hoàn toàn dây chuyền tự động hóa cao", C: "Tổng hợp hóa học trong phòng thí nghiệm", D: "Chỉ dùng các loại đá liếm vi lượng" }, answer: null },
+      { id: "cn_tn_2", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 2: Thức ăn hỗn hợp hoàn chỉnh dạng viên được tạo độ ẩm và hồ hóa tinh bột bằng cách nào?", options: { A: "Sấy khô trực tiếp ở nhiệt độ cao", B: "Phun hơi nước nóng và bổ sung phụ gia (rỉ đường, dầu mỡ)", C: "Ngâm trong nước vôi trong 1%", D: "Ủ lên men kị khí với bánh men rượu" }, answer: null },
+      { id: "cn_tn_3", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 3: Mục đích chính của phương pháp cắt ngắn thức ăn thô xanh là gì?", options: { A: "Khử các chất độc hóa học có trong thức ăn", B: "Phù hợp với đặc điểm khẩu vị và hệ tiêu hóa từng loại vật nuôi", C: "Tăng lượng đường đơn có trong thức ăn", D: "Tiêu diệt triệt để mầm bệnh virus" }, answer: null },
+      { id: "cn_tn_4", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 4: Thức ăn của trâu, bò khi xử lý bằng phương pháp cắt ngắn thường được cắt đến độ dài bao nhiêu?", options: { A: "0,5 - 1 cm", B: "1,5 - 2 cm", C: "3 - 5 cm", D: "8 - 10 cm" }, answer: null },
+      { id: "cn_tn_5", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 5: Việc nấu chín thức ăn chăn nuôi có tác dụng quan trọng nào sau đây?", options: { A: "Tăng hàm lượng chất xơ thô", B: "Khử chất độc (như chất ức chế trypsin, HCN, solanin) và tăng tiêu hóa protein", C: "Giảm dung tích dạ dày của gia súc", D: "Thay thế hoàn toàn premix khoáng" }, answer: null },
+      { id: "cn_tn_6", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 6: Chất độc Solanin thường có trong loại nguyên liệu thức ăn nào?", options: { A: "Hạt đậu tương sống", B: "Vỏ và mầm khoai tây", C: "Củ sắn tươi", D: "Hạt ngô mốc" }, answer: null },
+      { id: "cn_tn_7", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 7: Phương pháp nghiền nhỏ thức ăn thô cứng giúp mang lại hiệu quả gì?", options: { A: "Giúp dịch tiêu hóa thấm đều và tăng hiệu quả tiêu hóa", B: "Tăng hàm lượng vitamin A trong thức ăn", C: "Chuyển hóa lipid thành carbohydrate", D: "Làm thức ăn không bị mốc" }, answer: null },
+      { id: "cn_tn_8", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 8: Phương pháp đường hóa thức ăn là quá trình chuyển hóa nào?", options: { A: "Chuyển protein thành các amino acid thiết yếu", B: "Thủy phân tinh bột, đường đa thành đường đơn nhờ enzyme", C: "Chuyển hóa chất xơ thành chất béo", D: "Khử bớt độc tố HCN" }, answer: null },
+      { id: "cn_tn_9", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 9: Trong quy trình ủ chua thức ăn xơ xanh cho vật nuôi, vi sinh vật hoạt động trong điều kiện nào?", options: { A: "Tháo thoáng khí tối đa", B: "Lên men kị khí (nén chặt, đậy kín)", C: "Chiếu bức xạ tia cực tím", D: "Đun sôi liên tục ở 100°C" }, answer: null },
+      { id: "cn_tn_10", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 10: Thức ăn cây ngô sau khi thu hoạch quả thường được ủ chua trong thời gian khoảng bao lâu?", options: { A: "1 - 2 ngày", B: "3 - 7 ngày", C: "30 - 45 ngày", D: "60 - 90 ngày" }, answer: null },
+      { id: "cn_tn_11", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 11: Ý nghĩa lớn nhất của việc ứng dụng công nghệ vi sinh trong chế biến thức ăn chăn nuôi là gì?", options: { A: "Giảm tỉ lệ chất xơ xuống 0%", B: "Biến thức ăn nghèo protein thành thức ăn giàu protein, dễ tiêu hóa", C: "Loại bỏ hoàn toàn lượng nước dư thừa", D: "Tăng độ cứng cho hạt ngô" }, answer: null },
+      { id: "cn_tn_12", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 12: Trong sản xuất thức ăn hỗn hợp hoàn chỉnh dạng bột, bước nào diễn ra ngay trước bước đóng bao?", options: { A: "Ép viên và hạ nhiệt độ", B: "Phối trộn nguyên liệu theo tỉ lệ nhất định", C: "Phơi héo ở nhiệt độ cao", D: "Ngâm nước vôi" }, answer: null },
+      { id: "cn_tn_13", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 13: Loại chất độc HCN (cyanhidric acid) nguy hiểm thường có trong nguyên liệu nào cần phải nấu chín hoặc chế biến kĩ?", options: { A: "Đậu mèo và củ sắn tươi", B: "Cám gạo và tấm ngô", C: "Khô dầu lạc", D: "Bột xương nướng" }, answer: null },
+      { id: "cn_tn_14", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 14: Khi ủ rơm rạ với urea làm thức ăn cho trâu bò, urea cung cấp nguyên tố nào cho vi sinh vật dạ cỏ?", options: { A: "Calcium", B: "Nitrogen (Đạm)", C: "Phosphorus", D: "Potassium" }, answer: null },
+      { id: "cn_tn_15", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 15: Bước đầu tiên trong quy trình sản xuất thức ăn hỗn hợp hoàn chỉnh cho vật nuôi là gì?", options: { A: "Phối trộn nguyên liệu", B: "Lựa chọn nguyên liệu đạt tiêu chuẩn, không mốc mọt", C: "Ép viên tạo hình", D: "Đóng bao dán nhãn" }, answer: null },
+      { id: "cn_tn_16", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 16: Dây chuyền chế biến thức ăn tự động hóa mang lại ưu điểm nổi bật nào?", options: { A: "Định lượng chính xác, sản phẩm đồng đều, đảm bảo an toàn thực phẩm", B: "Không tốn chi phí điện năng ban đầu", C: "Có thể áp dụng cho chăn nuôi thả rông không chuồng", D: "Tự phân hủy thức ăn sau 24h" }, answer: null },
+      { id: "cn_tn_17", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 17: Thức ăn đậm đặc cho vật nuôi là loại thức ăn:", options: { A: "Đã chứa đầy đủ năng lượng và xơ cho vật nuôi ăn trực tiếp, cần phối trộn thêm thức ăn xanh.", B: "Cung cấp hàm lượng protein, khoáng, vitamin cao, cần phối trộn thêm với thức ăn giàu năng lượng", C: "Chỉ gồm nước và muối ăn", D: "Chỉ dùng riêng cho cá thể vật nuôi bị bệnh" }, answer: null },
+      { id: "cn_tn_18", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 18: Phương pháp chế biến thức ăn nào thuộc nhóm phương pháp hóa học?", options: { A: "Cắt ngắn, nghiền nhỏ", B: "Đường hóa và xử lý kiềm (ủ urea, ngâm vôi)", C: "Ủ chua lên men kị khí", D: "Sấy khô bằng nhiệt độ" }, answer: null },
+      { id: "cn_tn_19", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 19: Mục đích chính của công tác bảo quản thức ăn chăn nuôi là gì?", options: { A: "Làm tăng khối lượng thức ăn lên gấp đôi", B: "Ngăn chặn hoặc làm chậm quá trình giảm chất lượng, hư hỏng thức ăn", C: "Thay thế hoàn toàn công đoạn nuôi dưỡng", D: "Biến thức ăn thô thành thức ăn tinh" }, answer: null },
+      { id: "cn_tn_20", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 20: Khi bảo quản thức ăn bằng phương pháp làm khô, độ ẩm của thức ăn được đưa về mức bao nhiêu?", options: { A: "5 - 8%", B: "10 - 15%", C: "25 - 30%", D: "40 - 50%" }, answer: null },
+      { id: "cn_tn_21", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 21: Chất bảo quản sinh học enzyme cellulase, xylanase có tác dụng gì trong ủ chua thức ăn?", options: { A: "Phân giải xơ (cellulose,) tạo đường tan hỗ trợ lên men", B: "Diệt sạch toàn bộ vi sinh vật có lợi", C: "Tăng lượng nước trong thức ăn, cung cấp dinh dưỡng cho vật nuôi.", D: "Tạo độ cứng cho hạt ngô" }, answer: null },
+      { id: "cn_tn_22", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 22: Loại hợp chất sinh học bacteriocin, nisin được thêm vào thức ăn nhằm mục đích gì?", options: { A: "Ức chế vi khuẩn và nấm mốc gây hại, kéo dài thời gian bảo quản", B: "Tạo màu sắc bắt mắt cho hạt thức ăn", C: "Tăng hàm lượng chất béo thô", D: "Giảm mùi thơm của thức ăn" }, answer: null },
+      { id: "cn_tn_23", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 23: Yêu cầu kĩ thuật quan trọng đối với kho bảo quản thức ăn đồ rời (thóc, ngô) là gì?", options: { A: "Để thức ăn tiếp xúc trực tiếp với đất ẩm", B: "Sàn kho lót bạt chống ẩm, đặt ống thông hơi tại vị trí định sẵn", C: "Mở cửa kho liên tục cả ngày lẫn đêm", D: "Đốt lửa trong kho để sấy nóng" }, answer: null },
+      { id: "cn_tn_24", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 24: Trong phương pháp kiềm hóa và làm khô rơm làm thức ăn cho gia súc, rơm khô được ngâm với dung dịch nào?", options: { A: "Dung dịch Axit clohydric 5%", B: "Nước vôi trong 1%", C: "Dung dịch muối ăn 10%", D: "Dung dịch rỉ mật nguyên chất" }, answer: null },
+      { id: "cn_tn_25", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 25: Ưu điểm nổi bật của phương pháp làm khô thức ăn chăn nuôi là gì?", options: { A: "Yêu cầu máy móc hiện đại đắt tiền", B: "Dễ thực hiện, chi phí thấp, thuận lợi cho bảo quản", C: "Làm tăng gấp đôi lượng vitamin C", D: "Tiêu tốn ít diện tích sân phơi" }, answer: null },
+      { id: "cn_tn_26", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 26: Yếu tố nào sau đây là nguyên nhân chính gây ra sự hư hỏng, ôi thiu chất béo (lipid) trong thức ăn?", options: { A: "Nồng độ Nitrogen cao, sự phát triển của vi sinh vật, nấm mốc.", B: "Quá trình oxy hóa lipid và sự phát triển của vi sinh vật, nấm mốc", C: "Lượng chất xơ quá nhiều, lượng nước trong thức ăn.", D: "Thiếu premix khoáng, và các chất dinh dưỡng cần thiết." }, answer: null },
+      { id: "cn_tn_27", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 27: Kho Silo thường được sử dụng phổ biến nhất để bảo quản loại thức ăn nào?", options: { A: "Bột cá, bột tôm, bột thịt.", B: "Thức ăn chứa nhiều nước và chất xơ.", C: "Các loại hạt ngũ cốc và thức ăn ủ chua quy mô lớn", D: "Thức ăn tươi sống chưa qua chế biến" }, answer: null },
+      { id: "cn_tn_28", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 28: Khi độ ẩm thức ăn duy trì ở mức dưới 15%, hiện tượng nào sẽ xảy ra?", options: { A: "Enzyme tế bào thực vật và vi sinh vật gây hại bị kìm hãm hoạt động", B: "Vi khuẩn gây thối phát triển bùng nổ", C: "Thức ăn bị lên men chua ngay lập tức", D: "Hàm lượng protein giảm về 0%" }, answer: null },
+      { id: "cn_tn_29", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 29: Trong quy trình bảo quản rơm bằng kiềm hóa và làm khô, sau khi ngâm nước vôi cần thực hiện bước gì?", options: { A: "Đóng bao ngay", B: "Rửa sạch nước vôi rồi đem phơi/sấy khô", C: "Đun sôi ở 100°C", D: "Bổ sung thêm dung dịch đệm" }, answer: null },
+      { id: "cn_tn_30", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 30: Nhược điểm lớn nhất của công nghệ bảo quản thức ăn bằng kho Silo là gì?", options: { A: "Khó tự động hóa", B: "Chi phí đầu tư ban đầu cao", C: "Tốn nhiều nhân công xúc đổ", D: "Thức ăn dễ bị ngấm nước mưa từ dưới đất" }, answer: null },
+      { id: "cn_tn_31", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 31: Các loại nấm mốc phát triển trong thức ăn chăn nuôi bảo quản kém thường tiết ra độc tố nguy hiểm nào?", options: { A: "Aflatoxin", B: "Trypsin", C: "HCN", D: "Solanin" }, answer: null },
+      { id: "cn_tn_32", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 32: Để bảo quản thức ăn hỗn hợp dạng bao trong kho, người ta phải xếp các bao thức ăn như thế nào?", options: { A: "Dán chặt sát tường gạch", B: "Đặt trên pallet/pape gỗ, cách tường và sàn kho một khoảng thông thoáng", C: "Đổ tràn ra nền kho ẩm", D: "Xếp chồng cao sát mái tôn nhiệt độ cao" }, answer: null },
+      { id: "cn_tn_33", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 33: Mục đích chính của việc kiểm tra định kì kho bảo quản thức ăn là gì?", options: { A: "Phát hiện sớm mốc, ẩm, mọt.", B: "Đếm số lượng bao để bán", C: "Phối trộn thêm vi lượng", D: "Đo độ cứng của bao bì" }, answer: null },
+      { id: "cn_tn_34", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 34: Loại enzyme nào giúp phân giải tinh bột tạo đường tan cho vi khuẩn lactic hoạt động trong bảo quản ủ chua?", options: { A: "Amylase", B: "Lipase", C: "Protease", D: "Keratinase" }, answer: null },
+      { id: "cn_tn_35", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 35: Trong bảo quản thức ăn chăn nuôi, biện pháp nào giúp hạn chế sự xâm nhập của mọt, chuột gián?", options: { A: "Giữ kho sạch sẽ, phun thuốc sát trùng định kì, chắn lưới côn trùng", B: "Rắc cám gạo khắp mặt sàn kho", C: "Để kho luôn ẩm ướt vệ sinh quanh kho.", D: "Không đóng cửa kho, không có quạt thông gió." }, answer: null },
+      { id: "cn_tn_36", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 36: Bệnh ở vật nuôi được định nghĩa là gì?", options: { A: "Trạng thái không bình thường của vật nuôi.", B: "Trạng thái vật nuôi tăng trọng quá nhanh", C: "Hiện tượng vật nuôi đòi ăn liên tục", D: "Tập tính tự nhiên của vật nuôi khi trưởng thành" }, answer: null },
+      { id: "cn_tn_37", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 37: Nguyên nhân bên ngoài gây ra bệnh ở vật nuôi bao gồm yếu tố nào?", options: { A: "Vi sinh vật gây bệnh và điều kiện môi trường bất lợi", B: "Yếu tố di truyền từ bố mẹ", C: "Đột biến gene bẩm sinh", D: "Tự phát không do yếu tố nào" }, answer: null },
+      { id: "cn_tn_38", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 38: Bệnh ở vật nuôi gây ra hậu quả trực tiếp nào về kinh tế cho người chăn nuôi?", options: { A: "Vật nuôi chậm lớn, tăng chi phí chữa bệnh.", B: "Làm tăng giá bán sản phẩm lên gấp đôi", C: "Giúp giảm chi phí thức ăn, tăng năng suất.", D: "Rút ngắn thời gian nuôi" }, answer: null },
+      { id: "cn_tn_39", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 39: Nội dung nào sau đây thể hiện vai trò của phòng, trị bệnh đối với bảo vệ sức khỏe con người?", options: { A: "Ngăn chặn sự lây lan của các bệnh truyền nhiễm từ động vật sang người (như Cúm A/H5N1, Dịch hạch, Rabies)", B: "Tăng hàm lượng mỡ trong thịt", C: "Giúp con người không cần tiêm vaccine", D: "Làm sạch nguồn nước thải công nghiệp" }, answer: null },
+      { id: "cn_tn_40", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 40: Biện pháp an toàn sinh học quan trọng nhất đối với chăn nuôi nông hộ để phòng bệnh là gì?", options: { A: "Dọn vệ sinh, khử trùng chuồng trại định kì, chọn con giống khỏe", B: "Cho vật nuôi ăn thật nhiều chất đề kháng và thuốc tăng trưởng.", C: "Thả rông vật nuôi tiếp xúc tự do với đàn lạ", D: "Không cần thay nước uống và thức ăn cho vật nuôi." }, answer: null },
+      { id: "cn_tn_41", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 41: Khoảng bao nhiêu % các bệnh truyền nhiễm nguy hiểm ở người được phát hiện có nguồn gốc từ động vật?", options: { A: "Hơn 70%", B: "Dưới 10%", C: "Đúng 25%", D: "50%" }, answer: null },
+      { id: "cn_tn_42", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 42: Đối với chăn nuôi trang trại, quy định về khoảng cách địa điểm xây dựng là gì?", options: { A: "Xây dựng ngay sát chợ trung tâm", B: "Cách xa khu dân cư, nguồn gây ô nhiễm", C: "Đặt cạnh bệnh viện người", D: "Đặt ở trung tâm thành phố" }, answer: null },
+      { id: "cn_tn_43", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 43: Tại sao phòng bệnh tốt lại giúp phát triển chăn nuôi bền vững?", options: { A: "Giảm chi phí trị bệnh, bảo vệ môi trường và an toàn thực phẩm", B: "Tăng gấp đôi chi phí hóa chất, bảo vệ môi trường", C: "Giúp loại bỏ hoàn toàn chuồng nuôi, và an toàn thực phẩm", D: "Không cần đến cán bộ thú y, giúp vật nuôi sống tốt." }, answer: null },
+      { id: "cn_tn_44", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 44: Biện pháp nào KHÔNG phải là biện pháp phòng bệnh an toàn cho vật nuôi?", options: { A: "Tiêm phòng vaccine đầy đủ theo lịch, sử dụng thuốc đặc trị cho vật nuôi.", B: "Vệ sinh tiêu độc khử trùng chuồng trại", C: "Tự ý sử dụng kháng sinh trộn tràn lan vào thức ăn để phòng bệnh kéo dài", D: "Cung cấp thức ăn nước uống sạch đầy đủ" }, answer: null },
+      { id: "cn_tn_45", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 45: Công việc chính của Bác sĩ thú y / Kĩ sư chăn nuôi thú y là gì?", options: { A: "Chẩn đoán, phòng và trị bệnh cho vật nuôi.", B: "Bán lẻ vật tư xây dựng chuồng.", C: "Thiết kế trang trại chuồng cho vật nuôi.", D: "kiểm tra chất lượng thức ăn chăn nuôi." }, answer: null },
+      { id: "cn_tn_46", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 46: Nước dùng cho vật nuôi uống và vệ sinh chuồng trại cần đảm bảo tiêu chuẩn nào?", options: { A: "Nước sạch, không chứa vi sinh vật gây bệnh và hóa chất độc hại", B: "Nước thải đầm lầy chưa qua xử lý", C: "Nước mặn nồng độ cao tiêu diệt các loại vi khuẩn gây bệnh cho vật nuôi.", D: "Nước ao trong có nhiều vi sinh vật, sinh vật phù du." }, answer: null },
+      { id: "cn_tn_47", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 47: Hậu quả của việc vứt xác vật nuôi bị bệnh xuống sông, hồ, kênh rạch là gì?", options: { A: "Gây ô nhiễm nghiêm trọng nguồn nước, phát tán mầm bệnh.", B: "Làm nguồn thức ăn cho các loại cá dưới sông.", C: "Tăng lượng cá dưới sông, giảm chi phí trong chăn nuôi", D: "Không ảnh hưởng gì đến sức khoẻ con người." }, answer: null },
+      { id: "cn_tn_48", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn", question: "Câu 48: Biện pháp xử lý đúng kĩ thuật đối với gia súc, gia cầm chết do dịch bệnh truyền nhiễm nguy hiểm là gì?", options: { A: "Chôn sâu giữa 2 lớp vôi bột hoặc đốt tiêu hủy", B: "Bán giá rẻ ra thị trường", C: "Cho cá ăn dưới ao và cho động vật khác.", D: "Tích trữ trong tủ đông gia đình" }, answer: null },
 
-<div class="container">
-  <div class="tabs" id="tabs">
-    <button class="tab active" data-sub="all">Tất cả môn</button>
-    <button class="tab" data-sub="anh">Tiếng Anh 11</button>
-    <button class="tab" data-sub="hoa">Hóa học 11</button>
-    <button class="tab" data-sub="ly">Vật lý 11</button>
-    <button class="tab" data-sub="cn">Công nghệ 11</button>
-  </div>
+      { id: "cn_ds_1", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 1: Khi tiến hành sản xuất và chế biến thức ăn hỗn hợp cho vật nuôi:", statements: { a: "Thức ăn hỗn hợp hoàn chỉnh dạng bột không cần qua công đoạn sấy khô hay nghiền nhỏ nguyên liệu.", b: "Phun hơi nước nóng trong sản xuất thức ăn dạng viên có tác dụng hồ hóa tinh bột và tạo độ ẩm để ép viên.", c: "Thức ăn hỗn hợp hoàn chỉnh chứa đầy đủ các chất dinh dưỡng đáp ứng nhu cầu của từng loại vật nuôi.", d: "Trong quy trình sản xuất thức ăn dạng viên, bước đóng bao dán nhãn diễn ra trước bước hạ nhiệt độ sấy khô." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_2", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 2: Về các phương pháp chế biến thức ăn chăn nuôi:", statements: { a: "Phương pháp cắt ngắn thường áp dụng cho thức ăn thô xanh nhằm phù hợp với hệ tiêu hóa vật nuôi.", b: "Nấu chín thức ăn giúp loại bỏ độc tố Trypsin trong đậu tương và HCN trong củ sắn tươi.", c: "Phương pháp đường hóa là quá trình vi sinh vật chuyển hóa protein thành carbohydrate.", d: "Phương pháp nghiền nhỏ làm giảm diện tích tiếp xúc của thức ăn với dịch tiêu hóa." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_3", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 3: Khi thực hiện chế biến thức ăn xơ xanh bằng phương pháp ủ chua:", statements: { a: "Cây ngô sau thu hoạch có thể đem ủ chua làm thức ăn rất tốt cho trâu, bò.", b: "Bắt buộc phải xả hết nilon để không khí lưu thông liên tục trong suốt quá trình ủ chua.", c: "Thời gian ủ chua đối với nguyên liệu cây họ Đậu thường kéo dài từ 7 đến 14 ngày.", d: "Thức ăn ủ chua thành công sẽ có mùi hôi thối nồng nặc và màu đen thẫm." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_4", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 4: Về nguyên lý và kĩ thuật bảo quản thức ăn chăn nuôi:", statements: { a: "Bảo quản thức ăn nhằm ngăn chặn hoặc làm chậm quá trình biến chất, hư hỏng thức ăn.", b: "Phương pháp làm khô kìm hãm hoạt động của enzyme và vi sinh vật bằng cách đưa độ ẩm về 10 - 15%.", c: "Ngũ cốc bảo quản trong kho không cần chống ẩm mốc hay ngắt sự xâm nhập của chuột gián.", d: "Kho Silo chỉ chứa được tối đa 50 kg thức ăn chăn nuôi." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_5", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 5: Về công nghệ ứng dụng trong bảo quản thức ăn:", statements: { a: "Các enzyme cellulase, xylanase hỗ trợ quá trình lên men khi ủ chua nguyên liệu ít đường.", b: "Bacteriocin và nisin là các hóa chất độc hại bị cấm sử dụng trong bảo quản thức ăn.", c: "Bảo quản bằng Silo giúp tiết kiệm diện tích mặt bằng và tự động hóa khâu xuất nhập kho.", d: "Rơm khô ngâm nước vôi 1% giúp phân giải một phần xơ và tiêu diệt mầm bệnh trước khi phơi khô." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_6", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 6: Về tác hại của việc bảo quản thức ăn kém chất lượng:", statements: { a: "Thức ăn bị oxy hóa lipid sẽ xuất hiện mùi ôi thiu và mất đi các vitamin tan trong dầu.", b: "Nấm mốc tiết ra độc tố Aflatoxin có thể gây ung thư gan và suy giảm miễn dịch ở vật nuôi.", c: "Vật nuôi ăn thức ăn ẩm mốc vẫn tiêu hóa bình thường và tăng trọng nhanh hơn.", d: "Độ ẩm môi trường kho bảo quản càng cao thì thời gian bảo quản thức ăn càng được kéo dài." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_7", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 7: Trong thực hành chế biến thức ăn giàu tinh bột bằng phương pháp lên men:", statements: { a: "Có thể dùng bột ngô, bột sắn hoặc bột khoai làm nguyên liệu chính.", b: "Cần nhào bột thật ướt chảy nước rồi đem phơi ngoài nắng to.", c: "Phủ màng nilon sạch và nén nhẹ bề mặt giúp tạo môi trường thuận lợi cho ủ men.", d: "Sản phẩm ủ đạt yêu cầu sau 24h sẽ có mùi thơm nhẹ của men và nhiệt độ đống ủ tăng lên." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_8", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 8: Trong thực hành chế biến và bảo quản thức ăn thô xanh bằng ủ chua:", statements: { a: "Cỏ voi, ngọn lá sắn, thân cây ngô sau thu hoạch là các nguyên liệu thô xanh phù hợp.", b: "Cỏ tươi vừa cắt về phải băm nhỏ dài 3-5 cm và phơi héo bớt độ ẩm về 65-70%.", c: "Phối trộn thêm 5% bột ngô/cám gạo và 0,5% muối ăn giúp tăng hiệu quả lên men.", d: "Sau khi cho cỏ vào túi ủ, để miệng túi mở tự do cho khí bay ra ngoài." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_9", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 9: Đánh giá chất lượng và sử dụng sản phẩm thực hành ủ chua:", statements: { a: "Thức ăn ủ chua thành công có thể lấy cho gia súc ăn sau 3 tuần (21 ngày).", b: "Thức ăn ủ chua có chất lượng tốt sẽ có mùi thối thối và bị đóng mốc đen.", c: "Thức ăn ủ chua trong túi nilon buộc kín có thể bảo quản kéo dài đến 6 tháng.", d: "Mỗi lần mở túi lấy thức ăn xong không cần buộc lại túi." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_10", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 10: Về khái niệm và nguyên nhân gây bệnh ở vật nuôi:", statements: { a: "Bệnh ở vật nuôi làm thay đổi cấu tạo, chức năng sinh lý bình thường của cơ thể.", b: "Tất cả các bệnh ở vật nuôi đều do vi khuẩn gây ra, không có bệnh do virus.", c: "Yếu tố môi trường bất lợi như thời tiết quá nóng/lạnh, ẩm thấp làm giảm sức đề kháng vật nuôi.", d: "Bệnh nặng có thể gây tử vong cho vật nuôi, gây thiệt hại kinh tế nghiêm trọng." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_11", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 11: Về vai trò của công tác phòng và trị bệnh:", statements: { a: "Phòng bệnh tốt giúp vật nuôi sinh trưởng khỏe mạnh, đạt năng suất tối đa.", b: "Phòng bệnh luôn tốn kém chi phí hơn rất nhiều so với việc chờ phát bệnh rồi điều trị.", c: "Phòng trị bệnh vật nuôi góp phần ngăn chặn dịch bệnh lây sang người.", d: "Dịch bệnh động vật bùng phát không gây ô nhiễm môi trường sinh thái." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "cn_ds_12", type: "tf", part: "Phần II. Câu trắc nghiệm đúng sai", question: "Câu 12: Về các biện pháp an toàn trong phòng trị bệnh:", statements: { a: "Chăn nuôi nông hộ cần thực hiện tiêu độc sát trùng chuồng trại định kì.", b: "Con giống mua về nuôi không cần kiểm dịch hay tiêm vaccine.", c: "Trang trại chăn nuôi phải xây dựng xa khu dân cư và nguồn nước sinh hoạt.", d: "Nước uống cho vật nuôi có thể dùng nước thải ao hồ ô nhiễm chưa qua xử lý." }, answers: { a: null, b: null, c: null, d: null } }
+    ]
+  },
 
-  <div class="toolbar">
-    <button class="btn btn-primary" onclick="shuffleQuestions()">🔀 Xáo trộn câu hỏi</button>
-    <button class="btn" onclick="resetProgress()">↺ Làm lại từ đầu</button>
-    <button class="btn" onclick="toggleAllAnswers()">👁 Hiện/Ẩn tất cả đáp án</button>
-    <input id="search" type="text" placeholder="Tìm nhanh câu hỏi..." oninput="render()" style="flex:1;min-width:160px;background:var(--card);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;">
-  </div>
+  // =========================================================================
+  // 2. VẬT LÍ 11 (TÓM LƯỢC CÁC CỤM TN & 7 CÂU ĐÚNG/SAI)
+  // =========================================================================
+  {
+    id: "vat-li",
+    name: "Vật lí 11",
+    questions: [
+      { id: "ly_tn_01_08", type: "mcq", part: "Phần 1. Trắc nghiệm nhiều lựa chọn (Câu 1 - 40)", question: "Cụm Câu 1 - 8 (Dao động điều hòa): Định nghĩa dao động điều hòa, tần số, chu kì, pha dao động, phương trình li độ x = Acos(ωt + φ) và xác định pha tại thời điểm t.", options: { A: "Ôn khái niệm dao động tuần hoàn / điều hòa & định nghĩa tần số f, chu kì T", B: "Ôn cách nhận biết pha dao động (ωt + φ) và pha ban đầu φ", C: "Ôn mối liên hệ giữa T, f và ω trong phương trình dao động", D: "Tổng hợp cả khái niệm, chu kì - tần số và pha dao động" }, answer: null },
+      { id: "ly_tn_09_10", type: "mcq", part: "Phần 1. Trắc nghiệm nhiều lựa chọn (Câu 1 - 40)", imageRef: "Ảnh gốc xoay ngang trang đồ thị — cắt nguyên hình đồ thị li độ - thời gian (Câu 9 & Câu 1 đồ thị) sau khi xoay thẳng đứng", question: "Cụm Câu 9 & Câu 1 (Đồ thị li độ theo thời gian): Đọc phương trình dao động từ đồ thị và xác định khoảng thời gian tương ứng với đoạn PR trên trục thời gian t.", options: { A: "Đọc biên độ A, tần số góc ω và pha ban đầu φ từ đồ thị x - t", B: "Xác định tỉ lệ thời gian của đoạn PR so với chu kì T hoặc tần số f", C: "Đối chiếu dạng hàm cos với điểm xuất phát trên đồ thị", D: "Kết hợp đọc đồ thị và tính chu kì / tần số dao động" }, answer: null },
+      { id: "ly_tn_11_15", type: "mcq", part: "Phần 1. Trắc nghiệm nhiều lựa chọn (Câu 1 - 40)", question: "Cụm Câu 11 - 15 (Năng lượng trong dao động điều hòa): Tính động năng cực đại, cơ năng, tính chất biến thiên tuần hoàn của động năng/thế năng và tính động năng tại li độ cho trước.", options: { A: "Công thức Wđ_max = W = 1/2·m·ω²·A² (đổi đơn vị m sang kg, x sang m)", B: "Chu kì biến thiên của động năng và thế năng bằng T/2 (tần số gấp đôi)", C: "Tính động năng tại li độ x: Wđ = W - Wt = 1/2·k·(A² - x²)", D: "Đầy đủ các công thức và tính chất năng lượng dao động điều hòa" }, answer: null },
+      { id: "ly_tn_16_23", type: "mcq", part: "Phần 1. Trắc nghiệm nhiều lựa chọn (Câu 1 - 40)", question: "Cụm Câu 16 - 23 (Con lắc lò xo, con lắc đơn, tắt dần & cưỡng bức): Các yếu tố ảnh hưởng chu kì con lắc lò xo/đơn, đặc điểm dao động tắt dần và cưỡng bức, chuyển hóa năng lượng khi tắt dần.", options: { A: "Con lắc lò xo: T = 2π√(m/k); Con lắc đơn: T = 2π√(l/g) (không phụ thuộc biên độ nhỏ)", B: "Dao động tắt dần: biên độ và cơ năng giảm dần theo thời gian do ma sát/lực cản", C: "Dao động cưỡng bức: biên độ không đổi khi duy trì, tần số bằng tần số lực cưỡng bức", D: "Tổng hợp cả công thức chu kì con lắc và đặc điểm tắt dần - cưỡng bức" }, answer: null },
+      { id: "ly_tn_24_30", type: "mcq", part: "Phần 1. Trắc nghiệm nhiều lựa chọn (Câu 1 - 40)", question: "Cụm Câu 24 - 30 (Sóng cơ & Sóng âm): Hệ thức λ = v·T = v/f, quãng đường truyền trong 1 chu kì, tính tần số từ phương trình sóng, phân loại âm/hạ âm/siêu âm, môi trường truyền sóng và cường độ âm.", options: { A: "Quãng đường sóng truyền trong 1 chu kì bằng đúng bước sóng λ", B: "Từ u = Acos(20πt - πx) suy ra ω = 20π rad/s → f = 10 Hz", C: "Siêu âm có tần số > 20 kHz; sóng cơ truyền được trong rắn, lỏng, khí (không truyền trong chân không)", D: "Tổng hợp các đại lượng, phương trình và tính chất sóng cơ - sóng âm" }, answer: null },
+      { id: "ly_tn_31_40", type: "mcq", part: "Phần 1. Trắc nghiệm nhiều lựa chọn (Câu 1 - 40)", question: "Cụm Câu 31 - 40 (Sóng điện từ & Giao thoa sóng/ánh sáng): Ứng dụng tia hồng ngoại (điều khiển từ xa, tác dụng nhiệt), tia Rơn-ghen/tử ngoại, điều kiện cực đại/cực tiểu giao thoa, khoảng vân i = λD/a và vị trí vân sáng/khoảng vân giao thoa ánh sáng.", options: { A: "Tia hồng ngoại: sóng điện từ, nổi bật với tác dụng nhiệt, dùng trong điều khiển từ xa", B: "Giao thoa hai nguồn cùng pha: cực đại khi d2 - d1 = kλ; cực tiểu khi d2 - d1 = (k + 0,5)λ", C: "Giao thoa Y-âng: khoảng vân i = λD/a, vân sáng bậc k cách vân trung tâm x_k = k·i", D: "Tổng hợp kiến thức sóng điện từ và bài tập giao thoa cơ - quang" }, answer: null },
 
-  <div id="quiz-list"></div>
-</div>
+      { id: "ly_ds_1", type: "tf", part: "Phần 2. Câu trắc nghiệm đúng sai (Câu 1 - 7)", question: "Câu 1: Xét các phát biểu về khái niệm và phương trình dao động điều hòa.", statements: { a: "Dao động tuần hoàn đơn giản nhất là dao động điều hòa.", b: "Dao động điều hòa là dao động trong đó li độ là hàm sin hoặc cos theo thời gian.", c: "Phương trình dạng x = Acos(ωt + φ) là phương trình dao động điều hòa.", d: "Đại lượng (ωt + φ) là pha ban đầu của dao động." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "ly_ds_2", type: "tf", part: "Phần 2. Câu trắc nghiệm đúng sai (Câu 1 - 7)", question: "Câu 2: Cho vật dao động điều hòa với phương trình x = 2cos(2πt - π/6) (cm).", statements: { a: "Biên độ dao động của vật là 2 cm.", b: "Chu kì dao động của vật là 2 s.", c: "Chiều dài quỹ đạo là 8 cm.", d: "Li độ của vật ở thời điểm t = 1 s là √3 cm." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "ly_ds_3", type: "tf", part: "Phần 2. Câu trắc nghiệm đúng sai (Câu 1 - 7)", question: "Câu 3: Một máy cơ khí tạo dao động gần đúng điều hòa có phương trình x = 2cos(180πt) (mm) (t tính bằng s).", statements: { a: "Quãng đường vật đi được trong một chu kì là 8 cm.", b: "Tần số của dao động là 90 Hz.", c: "Phương trình vận tốc là v = -360πcos(180πt) (mm/s).", d: "Phương trình gia tốc là a = -64800π²cos(180πt) (mm/s²)." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "ly_ds_4", type: "tf", part: "Phần 2. Câu trắc nghiệm đúng sai (Câu 1 - 7)", question: "Câu 4: Một vật dao động điều hòa với tần số góc 10 rad/s; khi có li độ 3 cm thì vận tốc có giá trị 40 cm/s.", statements: { a: "Khi vật qua vị trí có li độ x = 2,5 cm thì gia tốc là 250 cm/s².", b: "Dao động của vật có biên độ là 5 cm.", c: "Tốc độ cực đại của vật là 50 cm/s.", d: "Gia tốc của vật có giá trị lớn nhất là 500 cm/s²." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "ly_ds_5", type: "tf", part: "Phần 2. Câu trắc nghiệm đúng sai (Câu 1 - 7)", imageRef: "Ảnh gốc trang đồ thị sóng — cắt nguyên hình đồ thị u(cm) theo x(cm) có các mốc 20, -20, 3, 11", question: "Câu 5: Một sóng hình sin tần số 15 Hz truyền trên sợi dây dọc trục Ox; đồ thị biểu diễn li độ u (cm) theo vị trí x (cm) tại một thời điểm.", statements: { a: "Biên độ của sóng bằng 20 cm.", b: "Quãng đường mà sóng truyền được trong 1 chu kì bằng 8,0 cm.", c: "Tốc độ truyền sóng trên sợi dây bằng 240 cm/s.", d: "Tỉ số tốc độ cực đại của một phần tử trên dây và tốc độ truyền sóng trên sợi dây bằng 10." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "ly_ds_6", type: "tf", part: "Phần 2. Câu trắc nghiệm đúng sai (Câu 1 - 7)", question: "Câu 6: Xét các phát biểu về sóng cơ và sự truyền sóng.", statements: { a: "Sóng cơ là những dao động cơ lan truyền trong một môi trường chân không.", b: "Bước sóng là khoảng cách giữa hai điểm gần nhau nhất trên cùng một phương truyền sóng và dao động ngược pha.", c: "Tốc độ truyền sóng là tốc độ lan truyền của phần tử sóng.", d: "Cường độ sóng là năng lượng sóng được truyền qua một đơn vị diện tích đặt vuông góc với phương truyền sóng trong một đơn vị thời gian." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "ly_ds_7", type: "tf", part: "Phần 2. Câu trắc nghiệm đúng sai (Câu 1 - 7)", question: "Câu 7: Cá heo phát sóng âm khoảng 250 kHz để giao tiếp và định vị vật cản, con mồi.", statements: { a: "Sóng âm do cá heo phát ra là sóng siêu âm.", b: "Con người có thể nghe được sóng siêu âm.", c: "Lấy tốc độ truyền âm trong nước là 1500 m/s thì bước sóng của sóng âm do cá heo phát ra là 0,6 cm.", d: "Có một dãy đá ngầm lớn trước hướng bơi của cá heo; thời gian từ lúc phát đến lúc nhận lại tín hiệu sóng là 5 s, giả sử cá heo bơi với tốc độ 72 km/h thì khoảng cách từ cá heo tới dãy đá ngầm ngay khi nhận lại tín hiệu sóng là 3,8 km." }, answers: { a: null, b: null, c: null, d: null } }
+    ]
+  },
 
-<script>
-const SVGS = {
-  ly_c9: `<svg viewBox="0 0 360 180" width="340" height="170" xmlns="http://www.w3.org/2000/svg">
-    <line x1="30" y1="90" x2="340" y2="90" stroke="#111" stroke-width="1.5"/>
-    <line x1="50" y1="160" x2="50" y2="15" stroke="#111" stroke-width="1.5"/>
-    <text x="342" y="94" font-size="12" fill="#111">t</text>
-    <text x="38" y="18" font-size="12" fill="#111">x</text>
-    <text x="36" y="102" font-size="11" fill="#111">O</text>
-    <path d="M50,60 Q85,10 120,60 T190,60 T260,60 T330,60" fill="none" stroke="#2563eb" stroke-width="2.5" transform="translate(0,30)"/>
-  </svg>`,
-  ly_c10: `<svg viewBox="0 0 360 180" width="340" height="170" xmlns="http://www.w3.org/2000/svg">
-    <line x1="30" y1="90" x2="340" y2="90" stroke="#111" stroke-width="1.5"/>
-    <line x1="50" y1="160" x2="50" y2="15" stroke="#111" stroke-width="1.5"/>
-    <text x="342" y="94" font-size="12" fill="#111">t</text>
-    <text x="38" y="18" font-size="12" fill="#111">x</text>
-    <text x="36" y="102" font-size="11" fill="#111">O</text>
-    <path d="M50,90 Q80,25 110,90 T170,90 T230,90 T290,90" fill="none" stroke="#111" stroke-width="2.2"/>
-    <text x="165" y="108" font-size="12" font-weight="bold" fill="#dc2626">P</text>
-    <text x="225" y="108" font-size="12" font-weight="bold" fill="#dc2626">R</text>
-    <circle cx="170" cy="90" r="3.5" fill="#dc2626"/>
-    <circle cx="230" cy="90" r="3.5" fill="#dc2626"/>
-  </svg>`,
-  ly_ds5: `<svg viewBox="0 0 380 180" width="360" height="170" xmlns="http://www.w3.org/2000/svg">
-    <line x1="40" y1="90" x2="350" y2="90" stroke="#111" stroke-width="1.5"/>
-    <line x1="55" y1="160" x2="55" y2="15" stroke="#111" stroke-width="1.5"/>
-    <line x1="55" y1="35" x2="320" y2="35" stroke="#94a3b8" stroke-dasharray="4 4"/>
-    <line x1="55" y1="145" x2="320" y2="145" stroke="#94a3b8" stroke-dasharray="4 4"/>
-    <line x1="120" y1="35" x2="120" y2="90" stroke="#94a3b8" stroke-dasharray="4 4"/>
-    <line x1="250" y1="90" x2="250" y2="145" stroke="#94a3b8" stroke-dasharray="4 4"/>
-    <path d="M55,90 Q87,35 120,35 T185,90 T250,145 T315,90" fill="none" stroke="#0284c7" stroke-width="2.5"/>
-    <text x="20" y="39" font-size="11" fill="#111">20</text>
-    <text x="15" y="149" font-size="11" fill="#111">-20</text>
-    <text x="42" y="102" font-size="11" fill="#111">O</text>
-    <text x="116" y="105" font-size="11" fill="#111">3</text>
-    <text x="244" y="105" font-size="11" fill="#111">11</text>
-    <text x="330" y="106" font-size="11" fill="#111">x (cm)</text>
-    <text x="60" y="24" font-size="11" fill="#111">u (cm)</text>
-  </svg>`,
-  hoa_ir_ketone: `<svg viewBox="0 0 380 160" width="360" height="150" xmlns="http://www.w3.org/2000/svg">
-    <rect x="40" y="15" width="320" height="115" fill="none" stroke="#111" stroke-width="1.2"/>
-    <path d="M40,25 L100,25 L110,65 L120,25 L175,25 L185,118 L195,25 L240,25 L250,68 L260,25 L360,25" fill="none" stroke="#111" stroke-width="1.6"/>
-    <text x="115" y="45" font-size="12" font-weight="bold" fill="#111">CH₃COCH₃</text>
-    <text x="108" y="82" font-size="11" font-weight="bold" fill="#dc2626">A</text>
-    <text x="182" y="128" font-size="11" font-weight="bold" fill="#dc2626">B (C=O ~1715)</text>
-    <text x="248" y="82" font-size="11" font-weight="bold" fill="#dc2626">C</text>
-    <text x="160" y="148" font-size="10" fill="#111">Số sóng (cm⁻¹): 4000 → 500</text>
-  </svg>`,
-  hoa_ir_alcohol: `<svg viewBox="0 0 380 160" width="360" height="150" xmlns="http://www.w3.org/2000/svg">
-    <rect x="40" y="15" width="320" height="115" fill="none" stroke="#111" stroke-width="1.2"/>
-    <path d="M40,25 L75,25 Q95,115 115,25 L145,25 L155,70 L165,25 L245,25 L255,65 L265,25 L360,25" fill="none" stroke="#111" stroke-width="1.6"/>
-    <text x="135" y="45" font-size="12" font-weight="bold" fill="#111">CH₃CH(OH)CH₃</text>
-    <text x="72" y="125" font-size="11" font-weight="bold" fill="#dc2626">A (O-H ~3300)</text>
-    <text x="152" y="85" font-size="11" font-weight="bold" fill="#dc2626">B</text>
-    <text x="252" y="82" font-size="11" font-weight="bold" fill="#dc2626">C</text>
-    <text x="160" y="148" font-size="10" fill="#111">Số sóng (cm⁻¹): 4000 → 500</text>
-  </svg>`,
-  hoa_pheu: `<svg viewBox="0 0 360 170" width="340" height="160" xmlns="http://www.w3.org/2000/svg">
-    <g transform="translate(50,15)">
-      <path d="M20,10 L80,10 L55,90 L55,120 L45,120 L45,90 Z" fill="none" stroke="#111" stroke-width="1.5"/>
-      <polygon points="30,45 70,45 64,65 36,65" fill="#e2e8f0"/>
-      <polygon points="36,65 64,65 55,90 45,90" fill="#92400e"/>
-      <text x="15" y="140" font-size="11" fill="#111">Trước khi lắc</text>
-    </g>
-    <text x="168" y="80" font-size="20" fill="#111">→</text>
-    <g transform="translate(210,15)">
-      <path d="M20,10 L80,10 L55,90 L55,120 L45,120 L45,90 Z" fill="none" stroke="#111" stroke-width="1.5"/>
-      <polygon points="30,45 70,45 64,65 36,65" fill="#9333ea"/>
-      <polygon points="36,65 64,65 55,90 45,90" fill="#fde68a"/>
-      <text x="20" y="140" font-size="11" fill="#111">Sau khi lắc</text>
-      <text x="76" y="57" font-size="10" fill="#6b21a8">Lớp hữu cơ (tím)</text>
-      <text x="70" y="82" font-size="10" fill="#92400e">Lớp nước</text>
-    </g>
-  </svg>`,
-  hoa_alkane_chart: `<svg viewBox="0 0 360 175" width="340" height="165" xmlns="http://www.w3.org/2000/svg">
-    <line x1="50" y1="140" x2="330" y2="140" stroke="#111" stroke-width="1.5"/>
-    <line x1="50" y1="140" x2="50" y2="15" stroke="#111" stroke-width="1.5"/>
-    <text x="20" y="142" font-size="10" fill="#111">0</text>
-    <text x="20" y="110" font-size="10" fill="#111">100</text>
-    <text x="20" y="78" font-size="10" fill="#111">200</text>
-    <text x="20" y="46" font-size="10" fill="#111">300</text>
-    <line x1="50" y1="46" x2="330" y2="46" stroke="#ef4444" stroke-dasharray="4 4"/>
-    <text x="55" y="41" font-size="9" fill="#dc2626">Nhiệt độ phòng (~298K)</text>
-    <rect x="75" y="106" width="36" height="34" fill="#0f172a"/>
-    <rect x="135" y="81" width="36" height="59" fill="#0f172a"/>
-    <rect x="195" y="66" width="36" height="74" fill="#0f172a"/>
-    <rect x="255" y="53" width="36" height="87" fill="#0f172a"/>
-    <text x="72" y="156" font-size="10" fill="#111">methane</text>
-    <text x="135" y="156" font-size="10" fill="#111">ethane</text>
-    <text x="192" y="156" font-size="10" fill="#111">propane</text>
-    <text x="255" y="156" font-size="10" fill="#111">butane</text>
-    <text x="12" y="20" font-size="10" fill="#111">K</text>
-  </svg>`,
-  hoa_ir_c79: `<svg viewBox="0 0 380 155" width="360" height="145" xmlns="http://www.w3.org/2000/svg">
-    <rect x="40" y="15" width="320" height="110" fill="none" stroke="#111" stroke-width="1.2"/>
-    <path d="M40,22 L70,22 Q95,112 120,22 L195,22 L205,78 L215,22 L265,22 L275,92 L285,22 L360,22" fill="none" stroke="#111" stroke-width="1.6"/>
-    <text x="80" y="122" font-size="11" font-weight="bold" fill="#dc2626">3344 cm⁻¹ (-OH)</text>
-    <text x="260" y="108" font-size="10" fill="#111">1231</text>
-    <text x="155" y="143" font-size="10" fill="#111">Số sóng (cm⁻¹): 4000 → 500</text>
-  </svg>`
-};
+  // =========================================================================
+  // 3. HÓA HỌC 11 (TÓM LƯỢC CÁC CỤM TN & 8 CÂU ĐÚNG/SAI CÂU 71 - 78)
+  // =========================================================================
+  {
+    id: "hoa-hoc",
+    name: "Hóa học 11",
+    questions: [
+      { id: "hoa_tn_01_17", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn (Câu 1 - 70)", imageRef: "Sơ đồ thí nghiệm thu khí SO2 (Câu 12) nằm ở trang 1 đề cương Hóa học", question: "Cụm Câu 1 - 17 (Cân bằng hóa học, Nitrogen - Ammonia - Nitrate, Sulfur - Sulfuric acid): Biểu thức Kc, chuyển dịch cân bằng, số oxi hóa nitrogen, phân bón, acid-base Bronsted, nhận biết muối ammonium, tác hại SO2, tính chất H2SO4 đặc/loãng và sơ đồ thu khí SO2.", options: { A: "Ôn cân bằng hóa học (Kc, nguyên lí chuyển dịch cân bằng) & hợp chất nitrogen", B: "Ôn sulfur, SO2 (tác nhân gây mưa acid, sơ đồ thu khí) & tính chất H2SO4", C: "Phân biệt các phản ứng oxi hóa - khử và tính acid/base trong dung dịch", D: "Tổng hợp kiến thức vô cơ HK1 (cân bằng, N, S)" }, answer: null },
+      { id: "hoa_tn_18_39", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn (Câu 1 - 70)", imageRef: "Phổ hồng ngoại IR (Câu 23, 24) ở trang 2 đề cương Hóa học", question: "Cụm Câu 18 - 39 (Đại cương hóa hữu cơ & Tách/tinh chế hợp chất hữu cơ): Thành phần nguyên tố, liên kết trong hợp chất hữu cơ, phổ IR (nhận biết nhóm chức), phương pháp chưng cất, chiết, kết tinh, sắc kí (nguyên lí, điều kiện áp dụng, ví dụ thực tế).", options: { A: "Nhận biết đặc điểm hợp chất hữu cơ và đọc peak hấp thụ trên phổ IR", B: "Phân biệt chưng cất (dựa vào nhiệt độ sôi), chiết (độ tan khác nhau), kết tinh và sắc kí", C: "Áp dụng đúng phương pháp tách/tinh chế cho từng hệ chất cụ thể", D: "Tổng hợp đại cương hữu cơ và các phương pháp tách biệt, tinh chế" }, answer: null },
+      { id: "hoa_tn_40_70", type: "mcq", part: "Phần I. Trắc nghiệm nhiều lựa chọn (Câu 1 - 70)", question: "Cụm Câu 40 - 70 (Công thức phân tử, đồng đẳng, đồng phân & Alkane): Công thức phân tử/thực nghiệm/cấu tạo, dãy đồng đẳng alkane (CnH2n+2), đồng phân cấu tạo & đồng phân hình học, danh pháp thay thế IUPAC, nguồn tự nhiên (biogas, dầu mỏ) và điều chế alkane.", options: { A: "Công thức chung alkane CnH2n+2 (n ≥ 1), đồng đẳng - đồng phân cấu tạo & hình học", B: "Quy tắc gọi tên thay thế IUPAC cho các alkane mạch nhánh", C: "Thành phần biogas (chủ yếu CH4) và nguồn điều chế alkane trong công nghiệp", D: "Tổng hợp công thức hữu cơ và toàn bộ kiến thức về alkane" }, answer: null },
 
-const DATA = [
-  // ===== TIẾNG ANH 11 (Sample + All Reading Part 5 & Part 6) =====
-  { sub: "anh", type: "mcq", num: "Part 5 - Q1", q: "Which of the following is NOT mentioned in paragraph 1 as a problem caused by rapid urban growth?", opts: ["A. Traffic congestion", "B. Air pollution", "C. Water shortages", "D. Housing shortages"], ans: 2, exp: "Đoạn 1 nêu: traffic congestion, air pollution, housing shortages (không có water shortages)." },
-  { sub: "anh", type: "mcq", num: "Part 5 - Q2", q: "The word 'reduce' in paragraph 3 is closest in meaning to ________.", opts: ["A. decrease", "B. control", "C. measure", "D. replace"], ans: 0 },
-  { sub: "anh", type: "mcq", num: "Part 5 - Q3", q: "The word 'sustainable' in paragraph 3 is OPPOSITE in meaning to ________.", opts: ["A. economical", "B. wasteful", "C. convenient", "D. beneficial"], ans: 1 },
-  { sub: "anh", type: "mcq", num: "Part 5 - Q4", q: "The word 'They' in paragraph 2 refers to ________.", opts: ["A. traffic lights", "B. transport systems", "C. vehicles", "D. sensors"], ans: 3 },
-  { sub: "anh", type: "mcq", num: "Part 5 - Q5", q: "Which of the following best paraphrases the underlined sentence in paragraph 4?\n('Unless city authorities provide proper support, some residents may not fully benefit from technological advances.')", opts: ["A. Residents can benefit fully from new technology without any help from local authorities.", "B. Some residents may miss out on the full benefits of new technology without adequate assistance.", "C. City authorities should prevent residents from using technology until they receive proper training.", "D. Technological advances may become less useful when city authorities provide too much support."], ans: 1 },
-  { sub: "anh", type: "mcq", num: "Part 5 - Q6", q: "According to paragraph 3, why are gardens planted on the roofs of some buildings?", opts: ["A. To provide residents with fresh vegetables.", "B. To increase the amount of natural light.", "C. To help maintain lower indoor temperatures.", "D. To create more space for outdoor activities."], ans: 2 },
-  { sub: "anh", type: "mcq", num: "Part 5 - Q7", q: "Which of the following is the best title for the passage?", opts: ["A. Smart Cities: Benefits and Challenges", "B. The Growing Demand for Urban Housing", "C. Modern Technology in Public Transport", "D. The Importance of Digital Skills in Education"], ans: 0 },
-  { sub: "anh", type: "mcq", num: "Part 5 - Q8", q: "Which of the following is TRUE according to the passage?", opts: ["A. Smart transport systems completely eliminate traffic congestion in urban areas.", "B. Environmentally friendly buildings depend entirely on renewable energy sources.", "C. Elderly residents are generally unwilling to learn how to use digital services.", "D. Residents' opinions should be considered when developing new urban projects."], ans: 3 },
-  { sub: "anh", type: "mcq", num: "Part 6 - Q1", q: "Conversation:\na. Mai: Really? I hope there will be fewer traffic jams then.\nb. Mai: Do you think people will travel in flying cars in the future?\nc. Nam: I'm not sure, but I think self-driving cars will become more popular.", opts: ["A. b-a-c", "B. c-b-a", "C. b-c-a", "D. a-c-b"], ans: 2 },
-  { sub: "anh", type: "mcq", num: "Part 6 - Q2", q: "Conversation:\na. Lan: I'm certain they will. They can help reduce air pollution and save energy.\nb. Minh: That's true. But do you think everyone will be able to afford one?\nc. Lan: I'm not so sure about that. They may still be too expensive for some people.\nd. Minh: Do you think electric cars will become more common in future cities?", opts: ["A. d-a-b-c", "B. d-c-b-a", "C. b-a-d-c", "D. b-c-d-a"], ans: 0 },
-  { sub: "anh", type: "mcq", num: "Part 6 - Q3", q: "Conversation:\na. Hoa: Thank you, Tom. My grandmother taught me how to make them.\nb. Tom: Wow! These Vietnamese spring rolls are delicious. You're a great cook!\nc. Tom: That's wonderful! Could you teach me how to make them sometime?", opts: ["A. a-b-c", "B. b-c-a", "C. c-a-b", "D. b-a-c"], ans: 3 },
-  { sub: "anh", type: "mcq", num: "Part 6 - Q4", q: "Conversation:\na. Phong: I particularly liked the way you introduced the traditional festivals of ASEAN countries.\nb. Mai: Thanks! I spent nearly a week preparing for it.\nc. Phong: You gave an excellent presentation on ASEAN this morning, Mai!\nd. Mai: I'm glad you enjoyed that part. I found those festivals really interesting, too.", opts: ["A. a-b-c-d", "B. c-b-a-d", "C. c-d-a-b", "D. a-d-c-b"], ans: 1 },
+      { id: "hoa_ds_71", type: "tf", part: "Phần II. Bài tập Đúng/Sai (Câu 71 - 78)", imageRef: "Hình phễu chiết lỏng - lỏng (Câu 71) ở trang 6 đề cương Hóa học", question: "Câu 71: Thêm hexane (hydrocarbon 6 carbon) vào dung dịch iodine trong nước, lắc đều rồi để yên, sau đó thu lấy lớp hữu cơ, làm bay hơi dung môi để thu lấy iodine.", statements: { a: "Phương pháp sử dụng thu lấy iodine ở trên là phương pháp chiết lỏng - lỏng.", b: "Dụng cụ sử dụng trong phương pháp trên gọi là phễu tam giác.", c: "Để tách riêng phần nước và phần hữu cơ sau khi lắc người ta mở khóa phễu chiết, lần lượt thu được phần nước ở và phần hữu cơ ở trên phễu chiết.", d: "Lớp hữu cơ sau khi lắc có màu tím là do iodine tan trong hexane tốt hơn trong nước nên bị chiết sang lớp hữu cơ." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "hoa_ds_72", type: "tf", part: "Phần II. Bài tập Đúng/Sai (Câu 71 - 78)", question: "Câu 72: Hợp chất hữu cơ A có trong thành phần của giấm táo; phân tích nguyên tố thu được phần trăm khối lượng: 40% C, 6,67% H và còn lại là O; phổ MS xác định phân tử khối của A là 60.", statements: { a: "X chứa các nguyên tố C, H và O.", b: "Công thức phân tử của X là CH2O.", c: "Cho biết phổ IR của X thấy có tín hiệu hấp thụ ở 1715 cm⁻¹ đồng thời một số tín hiệu hấp thụ trong vùng 3400 - 2500 cm⁻¹; từ đó suy ra X có công thức cấu tạo thu gọn là CH3-COOH.", d: "X thuộc cùng dãy đồng đẳng với ethyl alcohol (CH3-CH2-OH)." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "hoa_ds_73", type: "tf", part: "Phần II. Bài tập Đúng/Sai (Câu 71 - 78)", question: "Câu 73: Xét các phát biểu về công thức thực nghiệm (công thức đơn giản nhất) và công thức phân tử.", statements: { a: "Hai chất có cùng công thức thực nghiệm có thể có phân tử khối khác nhau.", b: "Hai chất có cùng công thức thực nghiệm có phần trăm khối lượng các nguyên tố trong phân tử như nhau.", c: "Hai chất có cùng công thức thực nghiệm thì thành phần các nguyên tố trong phân tử giống nhau.", d: "Hai chất có cùng công thức thực nghiệm luôn có cùng công thức phân tử." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "hoa_ds_74", type: "tf", part: "Phần II. Bài tập Đúng/Sai (Câu 71 - 78)", imageRef: "Biểu đồ nhiệt độ sôi của bốn alkane đầu tiên (Câu 74) ở trang 6 đề cương Hóa học", question: "Câu 74: Cho biểu đồ thể hiện nhiệt độ sôi của bốn alkane đầu tiên (methane đến butane).", statements: { a: "Nhiệt độ sôi của methane là thấp nhất.", b: "Nhiệt độ sôi của propane là cao nhất.", c: "Từ methane đến butane nhiệt độ sôi tăng dần do khối lượng phân tử và tương tác van der Waals tăng dần.", d: "Trong bốn alkane đầu tiên có 3 alkane thể khí ở nhiệt độ phòng." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "hoa_ds_75", type: "tf", part: "Phần II. Bài tập Đúng/Sai (Câu 71 - 78)", question: "Câu 75: Xét các phát biểu về alkane.", statements: { a: "Trong phân tử alkane chỉ chứa các liên kết σ bền.", b: "Các phân tử alkane hầu như không phân cực.", c: "Ở điều kiện thường các alkane hoạt động hóa học mạnh.", d: "Trong phân tử methane, bốn liên kết C-H hướng về bốn đỉnh hình vuông." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "hoa_ds_76", type: "tf", part: "Phần II. Bài tập Đúng/Sai (Câu 71 - 78)", question: "Câu 76: Xét các phát biểu về tính chất hóa học của alkane.", statements: { a: "Khá trơ về mặt hóa học, phản ứng đặc trưng là thế và tách.", b: "Hoạt động hóa học mạnh, phản ứng đặc trưng là thế và tách.", c: "Khá trơ về mặt hóa học, phản ứng đặc trưng là cộng và trùng hợp.", d: "Hoạt động hóa học mạnh, phản ứng đặc trưng là cộng và trùng hợp." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "hoa_ds_77", type: "tf", part: "Phần II. Bài tập Đúng/Sai (Câu 71 - 78)", question: "Câu 77: Xét các phát biểu về ứng dụng của alkane.", statements: { a: "Propane C3H8 và butane C4H10 được sử dụng làm khí đốt.", b: "Các alkane C6, C7, C8 là nguyên liệu để sản xuất một số hydrocarbon thơm.", c: "Các alkane lỏng được sử dụng làm nhiên liệu như xăng hay dầu diesel.", d: "Các alkane từ C11 đến C20 được dùng làm nến và sáp." }, answers: { a: null, b: null, c: null, d: null } },
+      { id: "hoa_ds_78", type: "tf", part: "Phần II. Bài tập Đúng/Sai (Câu 71 - 78)", question: "Câu 78: Xét các phát biểu về phản ứng reforming alkane.", statements: { a: "Chuyển alkane mạch không phân nhánh thành các alkane mạch phân nhánh.", b: "Chuyển alkane mạch không phân nhánh thành các hydrocarbon mạch vòng.", c: "Số nguyên tử carbon của chất tham gia và của sản phẩm khác nhau.", d: "Nhiệt độ sôi của sản phẩm lớn hơn nhiều so với alkane tham gia phản ứng." }, answers: { a: null, b: null, c: null, d: null } }
+    ]
+  },
 
-  // ===== HÓA HỌC 11 (Trắc nghiệm, Đúng/Sai, Tự luận kèm SVG) =====
-  { sub: "hoa", type: "mcq", num: "Câu 21", q: "Phổ hồng ngoại là phương pháp vật lí rất quan trọng và phổ biến để nghiên cứu về", opts: ["A. thành phần nguyên tố chất hữu cơ.", "B. thành phần phân tử hợp chất hữu cơ.", "C. cấu tạo hợp chất hữu cơ.", "D. cấu trúc không gian hợp chất hữu cơ."], ans: 2 },
-  { sub: "hoa", type: "mcq", num: "Câu 22", q: "Dựa vào các số sóng hấp thụ đặc trưng trên phổ IR ta có thể dự đoán được?", opts: ["A. thành phần cấu tạo nên hợp chất hữu cơ.", "B. màu sắc của các hợp chất hữu cơ.", "C. nhóm chức trong phân tử hợp chất hữu cơ.", "D. tính chất của các hợp chất hữu cơ."], ans: 2 },
-  { sub: "hoa", type: "mcq", num: "Câu 23", q: "Dựa vào phổ IR của hợp chất X có công thức CH₃COCH₃ dưới đây, hãy chỉ ra peak nào giúp dự đoán X có nhóm C=O?", svg: "hoa_ir_ketone", opts: ["A. A", "B. B", "C. C", "D. D"], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 24", q: "Dựa vào phổ IR của hợp chất X có công thức CH₃CH(OH)CH₃ dưới đây, hãy chỉ ra peak nào giúp dự đoán X có nhóm -OH?", svg: "hoa_ir_alcohol", opts: ["A. A", "B. B", "C. C", "D. D"], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 28", q: "Chưng cất là phương pháp tách chất dựa vào sự khác nhau về tính chất vật lí (ở một áp suất nhất định) nào sau đây của các chất trong hỗn hợp?", opts: ["A. Nhiệt độ sôi.", "B. Nhiệt độ nóng chảy.", "C. Độ tan.", "D. Màu sắc."], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 29", q: "Phương pháp nào không dùng để tách và tinh chế chất hữu cơ?", opts: ["A. Phương pháp chưng cất.", "B. Phương pháp chiết.", "C. Phương pháp kết tinh.", "D. Phương pháp cô cạn."], ans: 3 },
-  { sub: "hoa", type: "mcq", num: "Câu 30", q: "Dung môi thích hợp được lựa chọn trong phương pháp kết tinh thường là dung môi trong đó độ tan của chất cần tinh chế", opts: ["A. không thay đổi khi thay đổi nhiệt độ của dung dịch.", "B. tăng nhanh khi tăng nhiệt độ, tan kém ở nhiệt độ thường.", "C. giảm nhanh khi tăng nhiệt độ, tan tốt ở nhiệt độ thường.", "D. lớn ở nhiệt độ thường và nhỏ ở nhiệt độ cao."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 31", q: "Trong phương pháp sắc kí, pha tĩnh có khả năng hấp phụ ...(1)... với các chất trong hỗn hợp cần tách, khiến chúng di chuyển với tốc độ ...(2)... Cụm từ thích hợp điền vào (1) và (2) lần lượt là", opts: ["A. (1) giống nhau và (2) giống nhau.", "B. (1) khác nhau và (2) khác nhau.", "C. (1) khác nhau và (2) giống nhau.", "D. (1) giống nhau và (2) khác nhau."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 32", q: "Việc tách các chất ra khỏi nhau bằng phương pháp sắc kí dựa trên đặc tính nào sau đây của chất?", opts: ["A. Phân tử khối.", "B. Nhiệt độ sôi.", "C. Khả năng hấp phụ và hoà tan.", "D. Nhiệt độ nóng chảy."], ans: 2 },
-  { sub: "hoa", type: "mcq", num: "Câu 33", q: "Dùng phương pháp sắc kí để tách A và B, A ra khỏi cột trước, B ra sau. Phát biểu nào sau đây đúng?", opts: ["A. A và B có cùng khả năng hấp phụ và hoà tan.", "B. A và B không tan trong pha động.", "C. B bị hấp phụ kém hơn A.", "D. A hoà tan tốt trong dung môi hơn B."], ans: 3 },
-  { sub: "hoa", type: "mcq", num: "Câu 36", q: "Ngâm củ nghệ với ethanol nóng, lọc bỏ bã, cô để bay hơi bớt dung môi, làm lạnh rồi lọc lấy kết tủa curcumin màu vàng. Người ta đã sử dụng các kĩ thuật tinh chế nào?", opts: ["A. Chiết, chưng cất và kết tinh.", "B. Chiết và kết tinh.", "C. Chưng cất và kết tinh.", "D. Chưng cất, kết tinh và sắc kí."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 37", q: "Biết nhiệt độ sôi của pentan-1-ol (137,8°C), pent-1-ene (30,0°C) và dipentyl ether (186,8°C). Thứ tự các phân đoạn thu được từ trước đến sau khi chưng cất là", opts: ["A. pentan-1-ol, pent-1-ene và dipentyl ether.", "B. pent-1-ene, pentan-1-ol và dipentyl ether.", "C. dipentyl ether, pent-1-ene và pentan-1-ol.", "D. pent-1-ene, dipentyl ether và pentan-1-ol."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 38", q: "Thêm benzene vào ống nghiệm đựng dung dịch nước bromine. Sau một thời gian quan sát thấy màu đỏ nâu của bromine", opts: ["A. chủ yếu trong lớp nước.", "B. chủ yếu trong lớp benzene.", "C. phân bố đồng đều ở hai lớp.", "D. bị mất màu hoàn toàn."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 39", q: "Nhận định nào sau đây không đúng?", opts: ["A. Chiết tách chất hữu cơ từ thuốc Bắc bằng dung dịch ethanol.", "B. Cô cạn nước đường ở áp suất thấp sẽ tách được đường.", "C. Chưng cất sả bằng hơi nước thu được tinh dầu, dùng phương pháp chiết để tách.", "D. Tách ethanol từ hỗn hợp với nước và bã rượu bằng kĩ thuật lọc tách."], ans: 3 },
-  { sub: "hoa", type: "mcq", num: "Câu 40", q: "Công thức phân tử cho biết thông tin nào sau đây về phân tử hợp chất hữu cơ?", opts: ["A. Thành phần nguyên tố và số lượng nguyên tử của mỗi nguyên tố.", "B. Thành phần nguyên tố và tỉ lệ số lượng nguyên tử.", "C. Số lượng nguyên tử mỗi nguyên tố và trật tự liên kết.", "D. Tỉ lệ số lượng nguyên tử và trật tự liên kết."], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 42", q: "Trong phương pháp phổ khối lượng (MS), mảnh có giá trị m/z lớn nhất ứng với mảnh ion phân tử [M⁺] và bằng giá trị ....... của chất nghiên cứu.", opts: ["A. phân tử khối", "B. nguyên tử khối", "C. điện tích ion", "D. khối lượng"], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 43", q: "Cấu tạo hóa học là ... giữa các nguyên tử trong phân tử.", opts: ["A. thứ tự liên kết.", "B. phản ứng.", "C. liên kết.", "D. tỉ lệ số lượng."], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 46", q: "Cặp chất nào sau đây là đồng phân của nhau?", opts: ["A. CH₄ và CH₃–CH₃.", "B. CH₃OCH₃, CH₃CHO.", "C. CH₃OH, C₂H₅OH.", "D. C₂H₅OH, CH₃OCH₃."], ans: 3 },
-  { sub: "hoa", type: "mcq", num: "Câu 47", q: "Công thức nào dưới đây là công thức cấu tạo?", opts: ["A. HO–CH₂–CH₂–OH.", "B. C₂H₆O₂.", "C. CH₃O.", "D. CₙH₃ₙOₙ."], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 48", q: "Cặp chất nào dưới đây là đồng phân vị trí nhóm chức?", opts: ["A. C₂H₅OH và CH₃–O–C₂H₅.", "B. CH₃–O–CH₃ và CH₃CHO.", "C. CH₃–CH₂–CH₂–OH và CH₃–CH(OH)–CH₃.", "D. CH₃–CH₂–CH₂–CH₃ và CH₃–CH₂–CH=CH₂."], ans: 2 },
-  { sub: "hoa", type: "mcq", num: "Câu 49", q: "Cặp chất nào dưới đây là đồng phân loại nhóm chức?", opts: ["A. CH₃OCH₃ và CH₃CH₂CH₂OH.", "B. CH₃COOH và HCOOCH₃.", "C. CH₂=CH–CH₃ và CH₂=C(CH₃)CH₃.", "D. CH₃CH₂CH₂OH và CH₃CH(OH)CH₃."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 50", q: "Chọn phát biểu đúng về 4 chất đều có M = 60:\n(1) CH₃CH₂CH₂OH  (2) CH₃COOH  (3) NH₂CH₂CH₂NH₂  (4) CH₃CH(OH)CH₃", opts: ["A. Chất (1) và (4) là đồng phân của nhau.", "B. Chất (1), (2) và (4) là đồng phân của nhau.", "C. Chất (1) và (2) là đồng phân của nhau.", "D. Cả 4 chất là đồng phân của nhau."], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 51", q: "Chất nào sau đây có đồng phân hình học?", opts: ["A. CHCl=CH–CH₃.", "B. CH₃–CH₂–CH₂–CH₃.", "C. CH₃–C≡C–CH₃.", "D. CH₃–CH=C(CH₃)₂."], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 52", q: "Hợp chất hữu cơ nào sau đây KHÔNG có đồng phân hình học?", opts: ["A. CHCl=CHCl.", "B. CH₃CH₂CH=C(CH₃)CH₃.", "C. CH₃CH=CHCH₃.", "D. CH₃CH₂CH=CHCH₃."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 53", q: "Trong các dãy chất sau đây, dãy nào gồm các chất là đồng đẳng của nhau?", opts: ["A. CH₃CH₂–OH và CH₃CH₂–CH₂–OH.", "B. CH₃–O–CH₃ và CH₃–CH₂–OH.", "C. CH₄, C₂H₆ và C₄H₈.", "D. CH₄ và C₃H₆."], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 54", q: "Cặp chất nào sau đây là đồng đẳng của nhau?", opts: ["A. CH₄, CH₃–CH₂–CH₂–CH₃.", "B. CH₃OCH₃, CH₃–CH₂OH.", "C. HCHO, CH₃COOH.", "D. CH₂OH–CH₂OH, C₃H₅(OH)₃."], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 56", q: "Alkane là các hydrocarbon", opts: ["A. no, mạch vòng.", "B. no, mạch hở.", "C. không no, mạch hở.", "D. không no, mạch vòng."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 58", q: "Các alkane như CH₄, C₂H₆, C₃H₈,... hợp thành dãy nào dưới đây?", opts: ["A. đồng đẳng của acetylen.", "B. đồng phân của methane.", "C. đồng đẳng của methane.", "D. đồng phân của alkane."], ans: 2 },
-  { sub: "hoa", type: "mcq", num: "Câu 59", q: "Công thức phân tử nào sau đây KHÔNG phải là công thức của một alkane?", opts: ["A. C₂H₆.", "B. C₃H₆.", "C. C₄H₁₀.", "D. C₅H₁₂."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 60", q: "Pentane là tên theo danh pháp thay thế của", opts: ["A. CH₃[CH₂]₂CH₃.", "B. CH₃[CH₂]₃CH₃.", "C. CH₃[CH₂]₄CH₃.", "D. CH₃[CH₂]₅CH₃."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 63", q: "Theo ước tính, trung bình mỗi ngày một con bò 'ợ' vào bầu khí quyển khoảng 250–300 L một chất khí gây hiệu ứng nhà kính. Khí đó là", opts: ["A. O₂.", "B. CO₂.", "C. CH₄.", "D. NH₃."], ans: 2 },
-  { sub: "hoa", type: "mcq", num: "Câu 64", q: "Trong công nghiệp, các alkane được điều chế từ nguồn nào sau đây?", opts: ["A. Sodium acetate.", "B. Dầu mỏ và khí dầu mỏ.", "C. Aluminium carbide (Al₄C₃).", "D. Khí biogas."], ans: 1 },
-  { sub: "hoa", type: "mcq", num: "Câu 65", q: "Hydrocarbon X: CH₃–CH(CH₃)–CH₂–CH(CH₃)–CH₃. Danh pháp thay thế của X là", opts: ["A. 2,3-dimethylpentane.", "B. 2,4-dimethylbutane.", "C. 2,4-dimethylpentane.", "D. 2,4-methylpentane."], ans: 2 },
-  { sub: "hoa", type: "mcq", num: "Câu 66", q: "Hydrocarbon Y: (CH₃)₃C–CH(CH₃)–CH₃. Danh pháp thay thế của Y là", opts: ["A. 2,3,3-methylbutane.", "B. 2,2,3-dimethylbutane.", "C. 2,2,3-trimethylbutane.", "D. 2,3,3-trimethylbutane."], ans: 2 },
-  { sub: "hoa", type: "mcq", num: "Câu 67", q: "Tên thay thế của (CH₃)₃CCH₂CH₂CH₃ là", opts: ["A. 2,2-dimethylpentane.", "B. 2,3-dimethylpentane.", "C. 2,2,3-trimethylbutane.", "D. 2,2-dimethylbutane."], ans: 0 },
-  { sub: "hoa", type: "mcq", num: "Câu 69", q: "Phần trăm khối lượng carbon trong alkane X là 83,33%. Công thức phân tử của X là", opts: ["A. CH₄.", "B. C₃H₈.", "C. C₅H₁₂.", "D. C₁₀H₂₂."], ans: 2 },
-  { sub: "hoa", type: "mcq", num: "Câu 70", q: "Cracking alkane là quá trình phân cắt liên kết C–C của các alkane mạch dài để tạo thành hỗn hợp các hydrocarbon có mạch carbon", opts: ["A. ngắn hơn.", "B. dài hơn.", "C. không đổi.", "D. thay đổi."], ans: 0 },
-  { sub: "hoa", type: "tf", num: "Câu 71 (Đ/S)", q: "Thêm hexane vào dung dịch iodine trong nước, lắc đều rồi để yên, thu lấy lớp hữu cơ.", svg: "hoa_pheu", items: [
-    { t: "a) Phương pháp sử dụng thu lấy iodine ở trên là phương pháp chiết lỏng–lỏng.", a: true },
-    { t: "b) Dụng cụ sử dụng trong phương pháp trên gọi là phễu tam giác.", a: false },
-    { t: "c) Để tách riêng phần nước và phần hữu cơ, ta mở khóa phễu chiết lần lượt thu được phần nước ở dưới và phần hữu cơ ở trên.", a: true },
-    { t: "d) Lớp hữu cơ sau khi lắc có màu tím là do iodine tan trong hexane tốt hơn trong nước nên bị chiết sang lớp hữu cơ.", a: true }
-  ]},
-  { sub: "hoa", type: "tf", num: "Câu 73 (Đ/S)", q: "Xét các phát biểu về công thức thực nghiệm và công thức phân tử:", items: [
-    { t: "a) Hai chất có cùng công thức thực nghiệm có thể có phân tử khối khác nhau.", a: true },
-    { t: "b) Hai chất có cùng công thức thực nghiệm có phần trăm khối lượng các nguyên tố như nhau.", a: true },
-    { t: "c) Hai chất có cùng công thức thực nghiệm thì thành phần các nguyên tố trong phân tử của chúng giống nhau.", a: true },
-    { t: "d) Hai chất có cùng công thức thực nghiệm luôn có cùng công thức phân tử.", a: false }
-  ]},
-  { sub: "hoa", type: "tf", num: "Câu 74 (Đ/S)", q: "Cho biểu đồ thể hiện nhiệt độ sôi của bốn alkane đầu tiên:", svg: "hoa_alkane_chart", items: [
-    { t: "a) Nhiệt độ sôi của methane là thấp nhất.", a: true },
-    { t: "b) Nhiệt độ sôi của propane là cao nhất.", a: false },
-    { t: "c) Từ methane đến butane nhiệt độ sôi tăng dần do khối lượng phân tử và tương tác van der Waals tăng dần.", a: true },
-    { t: "d) Trong bốn alkane đầu tiên có 3 alkane thể khí ở nhiệt độ phòng.", a: false }
-  ]},
-  { sub: "hoa", type: "tf", num: "Câu 75 (Đ/S)", q: "Xét các phát biểu về alkane:", items: [
-    { t: "a) Trong phân tử alkane chỉ chứa các liên kết σ bền.", a: true },
-    { t: "b) Các phân tử alkane hầu như không phân cực.", a: true },
-    { t: "c) Ở điều kiện thường các alkane hoạt động hóa học mạnh.", a: false },
-    { t: "d) Trong phân tử methane, bốn liên kết C–H hướng về bốn đỉnh hình vuông.", a: false }
-  ]},
-  { sub: "hoa", type: "tf", num: "Câu 78 (Đ/S)", q: "Xét các phát biểu về phản ứng reforming alkane:", items: [
-    { t: "a) Chuyển alkane mạch không phân nhánh thành các alkane mạch phân nhánh.", a: true },
-    { t: "b) Chuyển alkane mạch không phân nhánh thành các hydrocarbon mạch vòng.", a: true },
-    { t: "c) Số nguyên tử carbon của chất tham gia và của sản phẩm khác nhau.", a: false },
-    { t: "d) Nhiệt độ sôi của sản phẩm lớn hơn nhiều so với alkane tham gia phản ứng.", a: false }
-  ]},
-  { sub: "hoa", type: "essay", num: "Câu 79 (TLN)", q: "Số sóng hấp thụ đặc trưng của nhóm –OH trên phổ hồng ngoại sau là bao nhiêu cm⁻¹?", svg: "hoa_ir_c79", ansText: "Đáp án: 3344 cm⁻¹." },
-
-  // ===== VẬT LÝ 11 (Trắc nghiệm, Đúng/Sai, Trả lời ngắn kèm SVG) =====
-  { sub: "ly", type: "mcq", num: "Câu 1", q: "Dao động điều hòa là", opts: ["A. dao động được mô tả bằng định luật hàm sin hay hàm cos theo thời gian.", "B. chuyển động tuần hoàn trong không gian, lặp đi lặp lại xung quanh vị trí cố định.", "C. dao động có năng lượng không đổi theo thời gian.", "D. dao động được lặp đi lặp lại như cũ sau những khoảng thời gian bằng nhau."], ans: 0 },
-  { sub: "ly", type: "mcq", num: "Câu 5", q: "Khi một chất điểm dao động điều hòa thì li độ của chất điểm là", opts: ["A. một hàm sin của thời gian.", "B. một hàm tan của thời gian.", "C. một hàm bậc nhất của thời gian.", "D. một hàm bậc hai của thời gian."], ans: 0 },
-  { sub: "ly", type: "mcq", num: "Câu 9", q: "Đồ thị dao động điều hòa của một vật như hình vẽ. Phương trình dao động của vật là", svg: "ly_c9", opts: ["A. x = 4cos(5πt/3 + π/3) (cm).", "B. x = 4cos(5πt/3 - π/3) (cm).", "C. x = 4cos(5πt/6 + π/3) (cm).", "D. x = 4cos(5πt/6 - π/3) (cm)."], ans: 0 },
-  { sub: "ly", type: "mcq", num: "Câu 10", q: "Đồ thị biểu diễn sự phụ thuộc của li độ x vào thời gian t của một vật dao động điều hòa. Đoạn PR trên trục thời gian t biểu thị", svg: "ly_c10", opts: ["A. một phần hai chu kỳ.", "B. hai lần tần số.", "C. một phần hai tần số.", "D. hai lần chu kỳ."], ans: 0 },
-  { sub: "ly", type: "mcq", num: "Câu 11", q: "Trong dao động điều hòa thì li độ, vận tốc và gia tốc là những đại lượng biến đổi theo hàm sin hoặc cosin theo thời gian và", opts: ["A. cùng biên độ.", "B. cùng pha ban đầu.", "C. cùng chu kỳ.", "D. cùng pha dao động."], ans: 2 },
-  { sub: "ly", type: "mcq", num: "Câu 15", q: "Một vật khối lượng 100 g dao động điều hòa theo phương trình x = 4cos(2πt - π/3) (cm). Lấy π² = 10. Khi vật có li độ 1 cm thì động năng của vật là", opts: ["A. 3,2 mJ.", "B. 0,2 mJ.", "C. 3 mJ.", "D. 0,4 mJ."], ans: 2 },
-  { sub: "ly", type: "mcq", num: "Câu 21", q: "Dao động cưỡng bức có", opts: ["A. tần số nhỏ hơn tần số của lực cưỡng bức.", "B. biên độ giảm dần theo thời gian.", "C. biên độ không đổi theo thời gian.", "D. tần số lớn hơn tần số của lực cưỡng bức."], ans: 2 },
-  { sub: "ly", type: "mcq", num: "Câu 23", q: "Phát biểu nào dưới đây về dao động tắt dần là SAI?", opts: ["A. Tần số dao động càng lớn thì quá trình dao động tắt dần càng nhanh.", "B. Lực ma sát, lực cản sinh công làm tiêu hao dần năng lượng của dao động.", "C. Lực cản hoặc lực ma sát càng lớn thì quá trình dao động tắt dần càng kéo dài.", "D. Dao động có biên độ giảm dần do lực ma sát, lực cản của môi trường."], ans: 2 },
-  { sub: "ly", type: "mcq", num: "Câu 24", q: "Mối liên hệ giữa bước sóng λ, vận tốc truyền sóng v, chu kì T và tần số f của một sóng là", opts: ["A. f = 1/T = v/λ.", "B. v = 1/f = T/λ.", "C. λ = T/v = f/v.", "D. λ = v/T = v·f."], ans: 0 },
-  { sub: "ly", type: "mcq", num: "Câu 37", q: "Tiến hành thí nghiệm Y-âng về giao thoa ánh sáng. Trên màn quan sát, vân sáng bậc 5 cách vân trung tâm 4,5 mm. Khoảng vân giao thoa trên màn là", opts: ["A. 0,65 mm.", "B. 0,90 mm.", "C. 0,45 mm.", "D. 0,40 mm."], ans: 1, exp: "i = x_s / k = 4,5 / 5 = 0,90 mm." },
-  { sub: "ly", type: "tf", num: "Câu 1 (Đ/S)", q: "Cho các phát biểu sau về dao động:", items: [
-    { t: "a) Dao động tuần hoàn đơn giản nhất là dao động điều hòa.", a: true },
-    { t: "b) Dao động điều hòa là dao động trong đó li độ của vật là một hàm sin hay hàm tan theo thời gian.", a: false },
-    { t: "c) Phương trình được mô tả dưới dạng x = Acos(ωt + φ) được gọi là phương trình dao động điều hòa.", a: true },
-    { t: "d) Đại lượng (ωt + φ) được gọi là pha ban đầu của dao động.", a: false }
-  ]},
-  { sub: "ly", type: "tf", num: "Câu 2 (Đ/S)", q: "Một vật dao động điều hòa với phương trình x = 2cos(2πt - π/6) (cm):", items: [
-    { t: "a) Biên độ dao động điều hòa của vật là 2 cm.", a: true },
-    { t: "b) Chu kì dao động của phương trình là 2 s.", a: false },
-    { t: "c) Chiều dài quỹ đạo 8 cm.", a: false },
-    { t: "d) Li độ của vật ở thời điểm t = 1 s là √3 cm.", a: true }
-  ]},
-  { sub: "ly", type: "tf", num: "Câu 5 (Đ/S)", q: "Một sóng hình sin có tần số 15 Hz truyền trên một sợi dây nằm ngang trùng với trục Ox:", svg: "ly_ds5", items: [
-    { t: "a) Biên độ của sóng bằng 20 cm.", a: true },
-    { t: "b) Quãng đường mà sóng truyền đi được trong 1 chu kì bằng 8,0 cm.", a: false },
-    { t: "c) Tốc độ truyền sóng trên sợi dây bằng 240 cm/s.", a: true },
-    { t: "d) Tỉ số tốc độ cực đại của một phần tử trên dây và tốc độ truyền sóng trên sợi dây bằng 10.", a: false }
-  ]},
-  { sub: "ly", type: "essay", num: "Phần 3 - Câu 1", q: "Một vật dao động điều hòa trên đoạn thẳng dài L = 10 cm với tốc độ góc ω = 5 rad/s. Tốc độ cực đại của vật bằng bao nhiêu cm/s?", ansText: "A = L/2 = 5 cm ⇒ v_max = ωA = 5 × 5 = 25 cm/s." },
-  { sub: "ly", type: "essay", num: "Phần 3 - Câu 2", q: "Một vật dao động điều hòa với biên độ 10 cm, tốc độ góc ω = 5 rad/s. Độ lớn gia tốc cực đại của vật là bao nhiêu cm/s²?", ansText: "a_max = ω²A = 5² × 10 = 250 cm/s²." },
-  { sub: "ly", type: "essay", num: "Phần 3 - Câu 3", q: "Một vật dao động điều hòa với ω = 10 rad/s. Khi cách VTCB 9 cm thì tốc độ là 120 cm/s. Biên độ dao động là bao nhiêu cm?", ansText: "A = √(x² + v²/ω²) = √(9² + 12²) = 15 cm." },
-
-  // ===== CÔNG NGHỆ 11 (Trắc nghiệm, Đúng/Sai Câu 1–12 kèm Câu 5, Tự luận) =====
-  { sub: "cn", type: "mcq", num: "Câu 45", q: "Công việc chính của Bác sĩ thú y / Kĩ sư chăn nuôi thú y là gì?", opts: ["A. Chẩn đoán, phòng và trị bệnh cho vật nuôi.", "B. Bán lẻ vật tư xây dựng chuồng.", "C. Thiết kế trang trại chuồng cho vật nuôi.", "D. Kiểm tra chất lượng thức ăn chăn nuôi."], ans: 0 },
-  { sub: "cn", type: "mcq", num: "Câu 46", q: "Nước dùng cho vật nuôi uống và vệ sinh chuồng trại cần đảm bảo tiêu chuẩn nào?", opts: ["A. Nước sạch, không chứa vi sinh vật gây bệnh và hóa chất độc hại.", "B. Nước thải đầm lầy chưa qua xử lý.", "C. Nước mặn nồng độ cao tiêu diệt các loại vi khuẩn gây bệnh.", "D. Nước ao trong có nhiều vi sinh vật, sinh vật phù du."], ans: 0 },
-  { sub: "cn", type: "mcq", num: "Câu 47", q: "Hậu quả của việc vứt xác vật nuôi bị bệnh xuống sông, hồ, kênh rạch là gì?", opts: ["A. Gây ô nhiễm nghiêm trọng nguồn nước, phát tán mầm bệnh.", "B. Làm nguồn thức ăn cho các loài cá dưới sông.", "C. Tăng lượng cá dưới sông, giảm chi phí chăn nuôi.", "D. Không ảnh hưởng đến sức khoẻ con người."], ans: 0 },
-  { sub: "cn", type: "mcq", num: "Câu 48", q: "Biện pháp xử lý đúng kĩ thuật đối với gia súc, gia cầm chết do dịch bệnh truyền nhiễm nguy hiểm là gì?", opts: ["A. Chôn sâu giữa 2 lớp vôi bột hoặc đốt tiêu hủy.", "B. Bán giá rẻ ra thị trường.", "C. Cho cá ăn dưới ao và cho động vật khác.", "D. Tích trữ trong tủ đông gia đình."], ans: 0 },
-  { sub: "cn", type: "tf", num: "Câu 5 (Đ/S)", q: "Về công nghệ ứng dụng trong bảo quản thức ăn:", items: [
-    { t: "a) Các enzyme cellulase, xylanase hỗ trợ quá trình lên men khi ủ chua nguyên liệu ít đường.", a: true },
-    { t: "b) Bacteriocin và nisin là các hóa chất độc hại bị cấm sử dụng trong bảo quản thức ăn.", a: false },
-    { t: "c) Bảo quản bằng Silo giúp tiết kiệm diện tích mặt bằng và tự động hóa khâu xuất nhập kho.", a: true },
-    { t: "d) Rơm khô ngâm nước vôi 1% giúp phân giải một phần xơ và tiêu diệt mầm bệnh trước khi phơi khô.", a: true }
-  ]},
-  { sub: "cn", type: "essay", num: "Phần III - Câu 1", q: "So sánh quy trình sản xuất thức ăn hỗn hợp hoàn chỉnh dạng bột và dạng viên. Chỉ ra công đoạn khác biệt quyết định giữa hai dạng sản phẩm này.", ansText: "- Giống nhau: Cả hai quy trình đều bắt đầu từ bước (1) đến bước (3).\n- Khác nhau:\n  + Dạng bột: Sau khi phối trộn xong thì tiến hành đóng bao, dán nhãn, bảo quản và tiêu thụ trực tiếp.\n  + Dạng viên: Sau khi phối trộn, hỗn hợp bột được làm ẩm, phun hơi nước nóng để hồ hóa tinh bột → Ép viên tạo hình → Hạ nhiệt độ và làm khô viên thức ăn." }
+  // =========================================================================
+  // 4. TIẾNG ANH 11 (TÓM LƯỢC CÁC PHẦN TRẮC NGHIỆM & BÀI ĐỌC TRONG ĐỀ)
+  // =========================================================================
+  {
+    id: "tieng-anh",
+    name: "Tiếng Anh 11",
+    questions: [
+      { id: "anh_p1_p2_01_30", type: "mcq", part: "Part 1 (Grammar 1-16) & Part 2 (Vocabulary 17-30)", question: "Part 1 & Part 2 (Questions 1 - 30): Stative vs. dynamic verbs (think, have, taste), participle clauses, gerunds/to-infinitives, và từ vựng/cụm động từ chủ đề ASEAN, Smart Cities & Global Warming.", options: { A: "Ngữ pháp thì/động từ trạng thái (think/taste/have) & rút gọn mệnh đề/V-ing/to-V", B: "Từ vựng & cụm động từ (turn off, look into, cut down, make a contribution)", C: "Dạng từ (noun/adjective/adverb/verb) & giới từ đi kèm", D: "Tổng hợp Part 1 (Grammar) & Part 2 (Vocabulary)" }, answer: null },
+      { id: "anh_p3_31_50", type: "mcq", part: "Part 3 (Questions 31 - 50)", question: "Part 3 (Questions 31 - 50): Giới từ đi kèm tính từ/cụm từ (keen on, responsible for) ở câu 31-32 và viết lại câu/chọn câu đồng nghĩa nghĩa (sentence transformation: suggest, find it adj to V, apologise, participle clauses, relative/reduced clauses) ở câu 33-50.", options: { A: "Giới từ (keen on, responsible for) & cấu trúc suggest / find it + adj + to V", B: "Rút gọn mệnh đề phân từ (V-ing / Having V-ed / V-ed) & câu đồng nghĩa", C: "Biến đổi câu giữ nguyên nghĩa ngữ cảnh ASEAN, đô thị & môi trường", D: "Tổng hợp toàn bộ câu hỏi Part 3 (31 - 50)" }, answer: null },
+      {
+        id: "anh_p4_passages_1_6",
+        type: "mcq",
+        part: "Part 4. Cloze Reading (Reading Passages 1 - 6, mỗi bài 5 câu)",
+        passage: "Passage 1 (Smart Cities - Better Places to Live): Smart street lights, sensors on bins/roads, green roofs/parks, smart transport & cycle paths. | Passage 2 (Future Cities Exhibition): Green City waste reduction, Smart City online healthcare/urban investment. | Passage 3 (ASEAN Youth Volunteer Programme - Application Notice): Eligibility & proposal requirements. | Passage 4 (Ship for Southeast Asian and Japanese Youth Programme): Cultural exchange, teamwork & leadership skills. | Passage 5 (Fighting Global Warming - Key Areas of Action): Cleaner energy (coal/CO2), protecting forests (deforestation/carbon), reducing harmful emissions (cattle/methane). | Passage 6 (Class Notice - Preparing for Your Global Warming Presentation): Greenhouse gases, rising temperatures/sea levels, causes & effects.",
+        question: "Part 4 (6 đoạn đọc điền từ, mỗi đoạn 5 câu): Chọn từ/cụm từ/liên từ/giới từ phù hợp điền vào các chỗ trống (1)-(5) theo ngữ cảnh từng bài.",
+        options: { A: "Từ vựng & lượng từ/giới từ theo ngữ cảnh bài đọc", B: "Liên từ nối ý nguyên nhân - kết quả - tương phản (however, therefore, because, although)", C: "Cụm động từ & danh từ chủ đề chương trình thanh niên / biến đổi khí hậu", D: "Tổng hợp cả 6 bài đọc điền từ (30 câu)" },
+        answer: null
+      },
+      {
+        id: "anh_p5_smart_cities",
+        type: "mcq",
+        part: "Part 5. Reading Comprehension (Questions 1 - 8)",
+        passage: "As the world's population continues to grow, more and more people are moving to urban areas in search of better education and employment opportunities. However, this rapid growth has created several problems, including traffic congestion, air pollution and housing shortages. To deal with these challenges, many countries are developing smart cities that use modern technology to improve people's quality of life. One of the most noticeable features of smart cities is their intelligent transport systems. In some cities, sensors are installed along roads to collect information about traffic conditions. They help traffic lights adjust automatically to the number of vehicles on the road. As a result, drivers spend less time waiting at crossroads, and vehicles produce fewer harmful gases. In addition, mobile applications allow passengers to check bus schedules and plan their journeys more efficiently. Another important feature of smart cities is the use of environmentally friendly buildings. These buildings are designed to reduce energy consumption by making use of natural light and renewable energy sources. Some buildings also have gardens on their roofs, which help keep them cool during hot weather. Such solutions can make urban living more sustainable and comfortable. Despite these advantages, developing a smart city is not an easy task. Installing and maintaining advanced technology can be extremely expensive. Moreover, some elderly residents may find it difficult to use digital services. Unless city authorities provide proper support, some residents may not fully benefit from technological advances. Therefore, governments should offer training programmes to help people develop basic digital skills. They should also listen to residents' opinions when planning new projects. After all, the success of a smart city depends on how well it meets the needs of the people who live in it.",
+        question: "Part 5 (Questions 1 - 8 - Smart Cities): Thông tin không được đề cập (NOT mentioned), từ đồng nghĩa/trái nghĩa (reduce, sustainable), quy chiếu đại từ (They), viết lại câu gạch chân đoạn 4, lợi ích vườn mái nhà, tiêu đề chính và thông tin đúng (TRUE) theo bài.",
+        options: { A: "Đọc hiểu chi tiết, từ đồng nghĩa/trái nghĩa & đại từ thay thế", B: "Tìm ý chính (best title), ý đúng (TRUE) & ý không đề cập (NOT mentioned)", C: "Paraphrase câu điều kiện/hỗ trợ người dân ở đoạn 4", D: "Tổng hợp cả 8 câu đọc hiểu bài Smart Cities" },
+        answer: null
+      },
+      {
+        id: "anh_p6_ordering",
+        type: "mcq",
+        part: "Part 6. Conversation Ordering (Questions 1 - 6)",
+        question: "Part 6 (Questions 1 - 6): Sắp xếp các lượt lời hội thoại (a, b, c / a, b, c, d) theo trật tự tự nhiên về chủ đề xe bay/xe tự lái, xe điện, món ăn truyền thống, thuyết trình ASEAN, đốt lá khô và tiết kiệm điện/điều hòa.",
+        options: { A: "Hội thoại 2 - 3 lượt lời (hỏi đáp, khen ngợi, khuyên bảo/cảnh báo)", B: "Hội thoại 4 lượt lời (mở đầu - phản hồi - giải thích - kết thúc)", C: "Kiểm tra mạch liên kết đại từ/thì/cảm xúc giữa các câu", D: "Tổng hợp cả 6 câu sắp xếp hội thoại" },
+        answer: null
+      }
+    ]
+  }
 ];
-
-let currentSub = "all";
-let showAllAns = false;
-let answered = new Map();
-let list = [...DATA];
-
-function updateStats() {
-  document.getElementById("stat-total").textContent = list.length;
-  let done = 0, ok = 0;
-  answered.forEach(v => { done++; if (v) ok++; });
-  document.getElementById("stat-done").textContent = done;
-  document.getElementById("stat-ok").textContent = ok;
-}
-
-function subLabel(s) {
-  return { anh: "Tiếng Anh 11", hoa: "Hóa học 11", ly: "Vật lý 11", cn: "Công nghệ 11" }[s] || s;
-}
-
-function render() {
-  const qSearch = document.getElementById("search").value.toLowerCase().trim();
-  const container = document.getElementById("quiz-list");
-  container.innerHTML = "";
-  const filtered = list.filter(item => {
-    if (currentSub !== "all" && item.sub !== currentSub) return false;
-    if (qSearch && !item.q.toLowerCase().includes(qSearch) && !item.num.toLowerCase().includes(qSearch)) return false;
-    return true;
-  });
-
-  filtered.forEach((item, idx) => {
-    const card = document.createElement("div");
-    card.className = "q-card";
-    let html = `<div class="q-head"><span class="badge">${subLabel(item.sub)} • ${item.num}</span></div>`;
-    html += `<div class="q-text">${item.q}</div>`;
-    if (item.svg && SVGS[item.svg]) {
-      html += `<div class="svg-box">${SVGS[item.svg]}</div>`;
-    }
-
-    if (item.type === "mcq") {
-      html += `<div class="options grid2">`;
-      item.opts.forEach((opt, oi) => {
-        const cls = showAllAns && oi === item.ans ? "opt correct" : "opt";
-        html += `<button class="${cls}" onclick="pickMcq(this, ${oi}, ${item.ans}, '${item.sub}_${item.num}')">${opt}</button>`;
-      });
-      html += `</div>`;
-      if (item.exp && showAllAns) html += `<div class="explain">💡 ${item.exp}</div>`;
-    } else if (item.type === "tf") {
-      item.items.forEach((it, ti) => {
-        const key = `${item.sub}_${item.num}_${ti}`;
-        html += `<div class="tf-row">
-          <div class="tf-text">${it.t}</div>
-          <div class="tf-btns">
-            <button class="tf-btn ${showAllAns && it.a ? 'correct' : ''}" onclick="pickTf(this, true, ${it.a}, '${key}')">Đúng</button>
-            <button class="tf-btn ${showAllAns && !it.a ? 'correct' : ''}" onclick="pickTf(this, false, ${it.a}, '${key}')">Sai</button>
-          </div>
-        </div>`;
-      });
-    } else {
-      html += `<button class="btn" onclick="this.nextElementSibling.classList.toggle('show')">👁 Xem đáp án / gợi ý</button>`;
-      html += `<div class="essay-box ${showAllAns ? 'show' : ''}">${item.ansText}</div>`;
-    }
-
-    card.innerHTML = html;
-    container.appendChild(card);
-  });
-  updateStats();
-}
-
-function pickMcq(btn, chosen, ans, key) {
-  const parent = btn.parentElement;
-  [...parent.children].forEach((b, i) => {
-    b.disabled = true;
-    if (i === ans) b.classList.add("correct");
-  });
-  const isOk = chosen === ans;
-  if (!isOk) btn.classList.add("wrong");
-  answered.set(key, isOk);
-  updateStats();
-}
-
-function pickTf(btn, chosen, ans, key) {
-  const btns = btn.parentElement.querySelectorAll("button");
-  btns.forEach(b => b.disabled = true);
-  const isOk = chosen === ans;
-  btn.classList.add(isOk ? "correct" : "wrong");
-  answered.set(key, isOk);
-  updateStats();
-}
-
-function shuffleQuestions() {
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [list[i], list[j]] = [list[j], list[i]];
-  }
-  render();
-}
-
-function resetProgress() {
-  answered.clear();
-  showAllAns = false;
-  render();
-}
-
-function toggleAllAnswers() {
-  showAllAns = !showAllAns;
-  render();
-}
-
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    tab.classList.add("active");
-    currentSub = tab.dataset.sub;
-    render();
-  });
-});
-
-render();
-</script>
-</body>
-</html>
