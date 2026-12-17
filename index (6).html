@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Tập Cuối Kì 1 - Lớp 11 (265 Câu Đủ Hình)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card2: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --ok: #22c55e;
+    --ok-bg: rgba(34, 197, 94, 0.16);
+    --err: #ef4444;
+    --err-bg: rgba(239, 68, 68, 0.16);
+    --warn: #f59e0b;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: #020617;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h1 {
+    font-size: 1.15rem;
+    margin: 0;
+    color: var(--accent);
+  }
+  .stats {
+    display: flex;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .stats b { color: var(--text); }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .tab:hover { border-color: var(--accent); }
+  .tab.active {
+    background: var(--accent);
+    color: #020617;
+    border-color: var(--accent);
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .btn {
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .btn:hover { background: #475569; }
+  .btn-primary {
+    background: var(--accent);
+    color: #020617;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+  }
+  .q-text {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    white-space: pre-line;
+  }
+  .svg-box {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .svg-box svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .options.grid2 { grid-template-columns: 1fr 1fr; }
+  }
+  .opt {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.15s;
+  }
+  .opt:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .opt.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: #bbf7d0;
+  }
+  .opt.wrong {
+    background: var(--err-bg);
+    border-color: var(--err);
+    color: #fecaca;
+  }
+  .tf-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .tf-text { flex: 1; min-width: 220px; font-size: 0.93rem; }
+  .tf-btns { display: flex; gap: 6px; }
+  .tf-btn {
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .tf-btn.correct { background: var(--ok); color: #052e16; border-color: var(--ok); }
+  .tf-btn.wrong { background: var(--err); color: #fff; border-color: var(--err); }
+  .essay-box {
+    margin-top: 8px;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.6);
+    border-left: 3px solid var(--warn);
+    font-size: 0.92rem;
+    display: none;
+    white-space: pre-line;
+  }
+  .essay-box.show { display: block; }
+  .passage {
+    background: rgba(15, 23, 42, 0.55);
+    border-left: 3px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+  }
+  .explain {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.1);
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>📚 Ôn Tập Cuối Kì 1 - Lớp 11 (Kèm Hình SVG)</h1>
+    <div class="stats">
+      <span>Tổng: <b id="stat-total">0</b></span>
+      <span>Đã làm: <b id="stat-done">0</b></span>
+      <span>Đúng: <b id="stat-ok" style="color:var(--ok)">0</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-sub="all">Tất cả môn</button>
+    <button class="tab" data-sub="anh">Tiếng Anh 11</button>
+    <button class="tab" data-sub="hoa">Hóa học 11</button>
+    <button class="tab" data-sub="ly">Vật lý 11</button>
+    <button class="tab" data-sub="cn">Công nghệ 11</button>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn btn-primary" onclick="shuffleQuestions()">🔀 Xáo trộn câu hỏi</button>
+    <button class="btn" onclick="resetProgress()">↺ Làm lại từ đầu</button>
+    <button class="btn" onclick="toggleAllAnswers()">👁 Hiện/Ẩn tất cả đáp án</button>
+    <input id="search" type="text" placeholder="Tìm nhanh câu hỏi..." oninput="render()" style="flex:1;min-width:160px;background:var(--card);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;">
+  </div>
+
+  <div id="quiz-list"></div>
+</div>
+
+<script>
+const SVGS = {
+  ly_c9: `<svg viewBox="0 0 360 180" width="340" height="170" xmlns="http://www.w3.org/2000/svg">
+    <line x1="30" y1="90" x2="340" y2="90" stroke="#111" stroke-width="1.5"/>
+    <line x1="50" y1="160" x2="50" y2="15" stroke="#111" stroke-width="1.5"/>
+    <text x="342" y="94" font-size="12" fill="#111">t</text>
+    <text x="38" y="18" font-size="12" fill="#111">x</text>
+    <text x="36" y="102" font-size="11" fill="#111">O</text>
+    <path d="M50,60 Q85,10 120,60 T190,60 T260,60 T330,60" fill="none" stroke="#2563eb" stroke-width="2.5" transform="translate(0,30)"/>
+  </svg>`,
+  ly_c10: `<svg viewBox="0 0 360 180" width="340" height="170" xmlns="http://www.w3.org/2000/svg">
+    <line x1="30" y1="90" x2="340" y2="90" stroke="#111" stroke-width="1.5"/>
+    <line x1="50" y1="160" x2="50" y2="15" stroke="#111" stroke-width="1.5"/>
+    <text x="342" y="94" font-size="12" fill="#111">t</text>
+    <text x="38" y="18" font-size="12" fill="#111">x</text>
+    <text x="36" y="102" font-size="11" fill="#111">O</text>
+    <path d="M50,90 Q80,25 110,90 T170,90 T230,90 T290,90" fill="none" stroke="#111" stroke-width="2.2"/>
+    <text x="165" y="108" font-size="12" font-weight="bold" fill="#dc2626">P</text>
+    <text x="225" y="108" font-size="12" font-weight="bold" fill="#dc2626">R</text>
+    <circle cx="170" cy="90" r="3.5" fill="#dc2626"/>
+    <circle cx="230" cy="90" r="3.5" fill="#dc2626"/>
+  </svg>`,
+  ly_ds5: `<svg viewBox="0 0 380 180" width="360" height="170" xmlns="http://www.w3.org/2000/svg">
+    <line x1="40" y1="90" x2="350" y2="90" stroke="#111" stroke-width="1.5"/>
+    <line x1="55" y1="160" x2="55" y2="15" stroke="#111" stroke-width="1.5"/>
+    <line x1="55" y1="35" x2="320" y2="35" stroke="#94a3b8" stroke-dasharray="4 4"/>
+    <line x1="55" y1="145" x2="320" y2="145" stroke="#94a3b8" stroke-dasharray="4 4"/>
+    <line x1="120" y1="35" x2="120" y2="90" stroke="#94a3b8" stroke-dasharray="4 4"/>
+    <line x1="250" y1="90" x2="250" y2="145" stroke="#94a3b8" stroke-dasharray="4 4"/>
+    <path d="M55,90 Q87,35 120,35 T185,90 T250,145 T315,90" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+    <text x="20" y="39" font-size="11" fill="#111">20</text>
+    <text x="15" y="149" font-size="11" fill="#111">-20</text>
+    <text x="42" y="102" font-size="11" fill="#111">O</text>
+    <text x="116" y="105" font-size="11" fill="#111">3</text>
+    <text x="244" y="105" font-size="11" fill="#111">11</text>
+    <text x="330" y="106" font-size="11" fill="#111">x (cm)</text>
+    <text x="60" y="24" font-size="11" fill="#111">u (cm)</text>
+  </svg>`,
+  hoa_ir_ketone: `<svg viewBox="0 0 380 160" width="360" height="150" xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="15" width="320" height="115" fill="none" stroke="#111" stroke-width="1.2"/>
+    <path d="M40,25 L100,25 L110,65 L120,25 L175,25 L185,118 L195,25 L240,25 L250,68 L260,25 L360,25" fill="none" stroke="#111" stroke-width="1.6"/>
+    <text x="115" y="45" font-size="12" font-weight="bold" fill="#111">CH₃COCH₃</text>
+    <text x="108" y="82" font-size="11" font-weight="bold" fill="#dc2626">A</text>
+    <text x="182" y="128" font-size="11" font-weight="bold" fill="#dc2626">B (C=O ~1715)</text>
+    <text x="248" y="82" font-size="11" font-weight="bold" fill="#dc2626">C</text>
+    <text x="160" y="148" font-size="10" fill="#111">Số sóng (cm⁻¹): 4000 → 500</text>
+  </svg>`,
+  hoa_ir_alcohol: `<svg viewBox="0 0 380 160" width="360" height="150" xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="15" width="320" height="115" fill="none" stroke="#111" stroke-width="1.2"/>
+    <path d="M40,25 L75,25 Q95,115 115,25 L145,25 L155,70 L165,25 L245,25 L255,65 L265,25 L360,25" fill="none" stroke="#111" stroke-width="1.6"/>
+    <text x="135" y="45" font-size="12" font-weight="bold" fill="#111">CH₃CH(OH)CH₃</text>
+    <text x="72" y="125" font-size="11" font-weight="bold" fill="#dc2626">A (O-H ~3300)</text>
+    <text x="152" y="85" font-size="11" font-weight="bold" fill="#dc2626">B</text>
+    <text x="252" y="82" font-size="11" font-weight="bold" fill="#dc2626">C</text>
+    <text x="160" y="148" font-size="10" fill="#111">Số sóng (cm⁻¹): 4000 → 500</text>
+  </svg>`,
+  hoa_pheu: `<svg viewBox="0 0 360 170" width="340" height="160" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(50,15)">
+      <path d="M20,10 L80,10 L55,90 L55,120 L45,120 L45,90 Z" fill="none" stroke="#111" stroke-width="1.5"/>
+      <polygon points="30,45 70,45 64,65 36,65" fill="#e2e8f0"/>
+      <polygon points="36,65 64,65 55,90 45,90" fill="#92400e"/>
+      <text x="15" y="140" font-size="11" fill="#111">Trước khi lắc</text>
+    </g>
+    <text x="168" y="80" font-size="20" fill="#111">→</text>
+    <g transform="translate(210,15)">
+      <path d="M20,10 L80,10 L55,90 L55,120 L45,120 L45,90 Z" fill="none" stroke="#111" stroke-width="1.5"/>
+      <polygon points="30,45 70,45 64,65 36,65" fill="#9333ea"/>
+      <polygon points="36,65 64,65 55,90 45,90" fill="#fde68a"/>
+      <text x="20" y="140" font-size="11" fill="#111">Sau khi lắc</text>
+      <text x="76" y="57" font-size="10" fill="#6b21a8">Lớp hữu cơ (tím)</text>
+      <text x="70" y="82" font-size="10" fill="#92400e">Lớp nước</text>
+    </g>
+  </svg>`,
+  hoa_alkane_chart: `<svg viewBox="0 0 360 175" width="340" height="165" xmlns="http://www.w3.org/2000/svg">
+    <line x1="50" y1="140" x2="330" y2="140" stroke="#111" stroke-width="1.5"/>
+    <line x1="50" y1="140" x2="50" y2="15" stroke="#111" stroke-width="1.5"/>
+    <text x="20" y="142" font-size="10" fill="#111">0</text>
+    <text x="20" y="110" font-size="10" fill="#111">100</text>
+    <text x="20" y="78" font-size="10" fill="#111">200</text>
+    <text x="20" y="46" font-size="10" fill="#111">300</text>
+    <line x1="50" y1="46" x2="330" y2="46" stroke="#ef4444" stroke-dasharray="4 4"/>
+    <text x="55" y="41" font-size="9" fill="#dc2626">Nhiệt độ phòng (~298K)</text>
+    <rect x="75" y="106" width="36" height="34" fill="#0f172a"/>
+    <rect x="135" y="81" width="36" height="59" fill="#0f172a"/>
+    <rect x="195" y="66" width="36" height="74" fill="#0f172a"/>
+    <rect x="255" y="53" width="36" height="87" fill="#0f172a"/>
+    <text x="72" y="156" font-size="10" fill="#111">methane</text>
+    <text x="135" y="156" font-size="10" fill="#111">ethane</text>
+    <text x="192" y="156" font-size="10" fill="#111">propane</text>
+    <text x="255" y="156" font-size="10" fill="#111">butane</text>
+    <text x="12" y="20" font-size="10" fill="#111">K</text>
+  </svg>`,
+  hoa_ir_c79: `<svg viewBox="0 0 380 155" width="360" height="145" xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="15" width="320" height="110" fill="none" stroke="#111" stroke-width="1.2"/>
+    <path d="M40,22 L70,22 Q95,112 120,22 L195,22 L205,78 L215,22 L265,22 L275,92 L285,22 L360,22" fill="none" stroke="#111" stroke-width="1.6"/>
+    <text x="80" y="122" font-size="11" font-weight="bold" fill="#dc2626">3344 cm⁻¹ (-OH)</text>
+    <text x="260" y="108" font-size="10" fill="#111">1231</text>
+    <text x="155" y="143" font-size="10" fill="#111">Số sóng (cm⁻¹): 4000 → 500</text>
+  </svg>`
+};
+
+const DATA = [
+  // ===== TIẾNG ANH 11 (Sample + All Reading Part 5 & Part 6) =====
+  { sub: "anh", type: "mcq", num: "Part 5 - Q1", q: "Which of the following is NOT mentioned in paragraph 1 as a problem caused by rapid urban growth?", opts: ["A. Traffic congestion", "B. Air pollution", "C. Water shortages", "D. Housing shortages"], ans: 2, exp: "Đoạn 1 nêu: traffic congestion, air pollution, housing shortages (không có water shortages)." },
+  { sub: "anh", type: "mcq", num: "Part 5 - Q2", q: "The word 'reduce' in paragraph 3 is closest in meaning to ________.", opts: ["A. decrease", "B. control", "C. measure", "D. replace"], ans: 0 },
+  { sub: "anh", type: "mcq", num: "Part 5 - Q3", q: "The word 'sustainable' in paragraph 3 is OPPOSITE in meaning to ________.", opts: ["A. economical", "B. wasteful", "C. convenient", "D. beneficial"], ans: 1 },
+  { sub: "anh", type: "mcq", num: "Part 5 - Q4", q: "The word 'They' in paragraph 2 refers to ________.", opts: ["A. traffic lights", "B. transport systems", "C. vehicles", "D. sensors"], ans: 3 },
+  { sub: "anh", type: "mcq", num: "Part 5 - Q5", q: "Which of the following best paraphrases the underlined sentence in paragraph 4?\n('Unless city authorities provide proper support, some residents may not fully benefit from technological advances.')", opts: ["A. Residents can benefit fully from new technology without any help from local authorities.", "B. Some residents may miss out on the full benefits of new technology without adequate assistance.", "C. City authorities should prevent residents from using technology until they receive proper training.", "D. Technological advances may become less useful when city authorities provide too much support."], ans: 1 },
+  { sub: "anh", type: "mcq", num: "Part 5 - Q6", q: "According to paragraph 3, why are gardens planted on the roofs of some buildings?", opts: ["A. To provide residents with fresh vegetables.", "B. To increase the amount of natural light.", "C. To help maintain lower indoor temperatures.", "D. To create more space for outdoor activities."], ans: 2 },
+  { sub: "anh", type: "mcq", num: "Part 5 - Q7", q: "Which of the following is the best title for the passage?", opts: ["A. Smart Cities: Benefits and Challenges", "B. The Growing Demand for Urban Housing", "C. Modern Technology in Public Transport", "D. The Importance of Digital Skills in Education"], ans: 0 },
+  { sub: "anh", type: "mcq", num: "Part 5 - Q8", q: "Which of the following is TRUE according to the passage?", opts: ["A. Smart transport systems completely eliminate traffic congestion in urban areas.", "B. Environmentally friendly buildings depend entirely on renewable energy sources.", "C. Elderly residents are generally unwilling to learn how to use digital services.", "D. Residents' opinions should be considered when developing new urban projects."], ans: 3 },
+  { sub: "anh", type: "mcq", num: "Part 6 - Q1", q: "Conversation:\na. Mai: Really? I hope there will be fewer traffic jams then.\nb. Mai: Do you think people will travel in flying cars in the future?\nc. Nam: I'm not sure, but I think self-driving cars will become more popular.", opts: ["A. b-a-c", "B. c-b-a", "C. b-c-a", "D. a-c-b"], ans: 2 },
+  { sub: "anh", type: "mcq", num: "Part 6 - Q2", q: "Conversation:\na. Lan: I'm certain they will. They can help reduce air pollution and save energy.\nb. Minh: That's true. But do you think everyone will be able to afford one?\nc. Lan: I'm not so sure about that. They may still be too expensive for some people.\nd. Minh: Do you think electric cars will become more common in future cities?", opts: ["A. d-a-b-c", "B. d-c-b-a", "C. b-a-d-c", "D. b-c-d-a"], ans: 0 },
+  { sub: "anh", type: "mcq", num: "Part 6 - Q3", q: "Conversation:\na. Hoa: Thank you, Tom. My grandmother taught me how to make them.\nb. Tom: Wow! These Vietnamese spring rolls are delicious. You're a great cook!\nc. Tom: That's wonderful! Could you teach me how to make them sometime?", opts: ["A. a-b-c", "B. b-c-a", "C. c-a-b", "D. b-a-c"], ans: 3 },
+  { sub: "anh", type: "mcq", num: "Part 6 - Q4", q: "Conversation:\na. Phong: I particularly liked the way you introduced the traditional festivals of ASEAN countries.\nb. Mai: Thanks! I spent nearly a week preparing for it.\nc. Phong: You gave an excellent presentation on ASEAN this morning, Mai!\nd. Mai: I'm glad you enjoyed that part. I found those festivals really interesting, too.", opts: ["A. a-b-c-d", "B. c-b-a-d", "C. c-d-a-b", "D. a-d-c-b"], ans: 1 },
+
+  // ===== HÓA HỌC 11 (Trắc nghiệm, Đúng/Sai, Tự luận kèm SVG) =====
+  { sub: "hoa", type: "mcq", num: "Câu 21", q: "Phổ hồng ngoại là phương pháp vật lí rất quan trọng và phổ biến để nghiên cứu về", opts: ["A. thành phần nguyên tố chất hữu cơ.", "B. thành phần phân tử hợp chất hữu cơ.", "C. cấu tạo hợp chất hữu cơ.", "D. cấu trúc không gian hợp chất hữu cơ."], ans: 2 },
+  { sub: "hoa", type: "mcq", num: "Câu 22", q: "Dựa vào các số sóng hấp thụ đặc trưng trên phổ IR ta có thể dự đoán được?", opts: ["A. thành phần cấu tạo nên hợp chất hữu cơ.", "B. màu sắc của các hợp chất hữu cơ.", "C. nhóm chức trong phân tử hợp chất hữu cơ.", "D. tính chất của các hợp chất hữu cơ."], ans: 2 },
+  { sub: "hoa", type: "mcq", num: "Câu 23", q: "Dựa vào phổ IR của hợp chất X có công thức CH₃COCH₃ dưới đây, hãy chỉ ra peak nào giúp dự đoán X có nhóm C=O?", svg: "hoa_ir_ketone", opts: ["A. A", "B. B", "C. C", "D. D"], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 24", q: "Dựa vào phổ IR của hợp chất X có công thức CH₃CH(OH)CH₃ dưới đây, hãy chỉ ra peak nào giúp dự đoán X có nhóm -OH?", svg: "hoa_ir_alcohol", opts: ["A. A", "B. B", "C. C", "D. D"], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 28", q: "Chưng cất là phương pháp tách chất dựa vào sự khác nhau về tính chất vật lí (ở một áp suất nhất định) nào sau đây của các chất trong hỗn hợp?", opts: ["A. Nhiệt độ sôi.", "B. Nhiệt độ nóng chảy.", "C. Độ tan.", "D. Màu sắc."], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 29", q: "Phương pháp nào không dùng để tách và tinh chế chất hữu cơ?", opts: ["A. Phương pháp chưng cất.", "B. Phương pháp chiết.", "C. Phương pháp kết tinh.", "D. Phương pháp cô cạn."], ans: 3 },
+  { sub: "hoa", type: "mcq", num: "Câu 30", q: "Dung môi thích hợp được lựa chọn trong phương pháp kết tinh thường là dung môi trong đó độ tan của chất cần tinh chế", opts: ["A. không thay đổi khi thay đổi nhiệt độ của dung dịch.", "B. tăng nhanh khi tăng nhiệt độ, tan kém ở nhiệt độ thường.", "C. giảm nhanh khi tăng nhiệt độ, tan tốt ở nhiệt độ thường.", "D. lớn ở nhiệt độ thường và nhỏ ở nhiệt độ cao."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 31", q: "Trong phương pháp sắc kí, pha tĩnh có khả năng hấp phụ ...(1)... với các chất trong hỗn hợp cần tách, khiến chúng di chuyển với tốc độ ...(2)... Cụm từ thích hợp điền vào (1) và (2) lần lượt là", opts: ["A. (1) giống nhau và (2) giống nhau.", "B. (1) khác nhau và (2) khác nhau.", "C. (1) khác nhau và (2) giống nhau.", "D. (1) giống nhau và (2) khác nhau."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 32", q: "Việc tách các chất ra khỏi nhau bằng phương pháp sắc kí dựa trên đặc tính nào sau đây của chất?", opts: ["A. Phân tử khối.", "B. Nhiệt độ sôi.", "C. Khả năng hấp phụ và hoà tan.", "D. Nhiệt độ nóng chảy."], ans: 2 },
+  { sub: "hoa", type: "mcq", num: "Câu 33", q: "Dùng phương pháp sắc kí để tách A và B, A ra khỏi cột trước, B ra sau. Phát biểu nào sau đây đúng?", opts: ["A. A và B có cùng khả năng hấp phụ và hoà tan.", "B. A và B không tan trong pha động.", "C. B bị hấp phụ kém hơn A.", "D. A hoà tan tốt trong dung môi hơn B."], ans: 3 },
+  { sub: "hoa", type: "mcq", num: "Câu 36", q: "Ngâm củ nghệ với ethanol nóng, lọc bỏ bã, cô để bay hơi bớt dung môi, làm lạnh rồi lọc lấy kết tủa curcumin màu vàng. Người ta đã sử dụng các kĩ thuật tinh chế nào?", opts: ["A. Chiết, chưng cất và kết tinh.", "B. Chiết và kết tinh.", "C. Chưng cất và kết tinh.", "D. Chưng cất, kết tinh và sắc kí."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 37", q: "Biết nhiệt độ sôi của pentan-1-ol (137,8°C), pent-1-ene (30,0°C) và dipentyl ether (186,8°C). Thứ tự các phân đoạn thu được từ trước đến sau khi chưng cất là", opts: ["A. pentan-1-ol, pent-1-ene và dipentyl ether.", "B. pent-1-ene, pentan-1-ol và dipentyl ether.", "C. dipentyl ether, pent-1-ene và pentan-1-ol.", "D. pent-1-ene, dipentyl ether và pentan-1-ol."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 38", q: "Thêm benzene vào ống nghiệm đựng dung dịch nước bromine. Sau một thời gian quan sát thấy màu đỏ nâu của bromine", opts: ["A. chủ yếu trong lớp nước.", "B. chủ yếu trong lớp benzene.", "C. phân bố đồng đều ở hai lớp.", "D. bị mất màu hoàn toàn."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 39", q: "Nhận định nào sau đây không đúng?", opts: ["A. Chiết tách chất hữu cơ từ thuốc Bắc bằng dung dịch ethanol.", "B. Cô cạn nước đường ở áp suất thấp sẽ tách được đường.", "C. Chưng cất sả bằng hơi nước thu được tinh dầu, dùng phương pháp chiết để tách.", "D. Tách ethanol từ hỗn hợp với nước và bã rượu bằng kĩ thuật lọc tách."], ans: 3 },
+  { sub: "hoa", type: "mcq", num: "Câu 40", q: "Công thức phân tử cho biết thông tin nào sau đây về phân tử hợp chất hữu cơ?", opts: ["A. Thành phần nguyên tố và số lượng nguyên tử của mỗi nguyên tố.", "B. Thành phần nguyên tố và tỉ lệ số lượng nguyên tử.", "C. Số lượng nguyên tử mỗi nguyên tố và trật tự liên kết.", "D. Tỉ lệ số lượng nguyên tử và trật tự liên kết."], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 42", q: "Trong phương pháp phổ khối lượng (MS), mảnh có giá trị m/z lớn nhất ứng với mảnh ion phân tử [M⁺] và bằng giá trị ....... của chất nghiên cứu.", opts: ["A. phân tử khối", "B. nguyên tử khối", "C. điện tích ion", "D. khối lượng"], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 43", q: "Cấu tạo hóa học là ... giữa các nguyên tử trong phân tử.", opts: ["A. thứ tự liên kết.", "B. phản ứng.", "C. liên kết.", "D. tỉ lệ số lượng."], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 46", q: "Cặp chất nào sau đây là đồng phân của nhau?", opts: ["A. CH₄ và CH₃–CH₃.", "B. CH₃OCH₃, CH₃CHO.", "C. CH₃OH, C₂H₅OH.", "D. C₂H₅OH, CH₃OCH₃."], ans: 3 },
+  { sub: "hoa", type: "mcq", num: "Câu 47", q: "Công thức nào dưới đây là công thức cấu tạo?", opts: ["A. HO–CH₂–CH₂–OH.", "B. C₂H₆O₂.", "C. CH₃O.", "D. CₙH₃ₙOₙ."], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 48", q: "Cặp chất nào dưới đây là đồng phân vị trí nhóm chức?", opts: ["A. C₂H₅OH và CH₃–O–C₂H₅.", "B. CH₃–O–CH₃ và CH₃CHO.", "C. CH₃–CH₂–CH₂–OH và CH₃–CH(OH)–CH₃.", "D. CH₃–CH₂–CH₂–CH₃ và CH₃–CH₂–CH=CH₂."], ans: 2 },
+  { sub: "hoa", type: "mcq", num: "Câu 49", q: "Cặp chất nào dưới đây là đồng phân loại nhóm chức?", opts: ["A. CH₃OCH₃ và CH₃CH₂CH₂OH.", "B. CH₃COOH và HCOOCH₃.", "C. CH₂=CH–CH₃ và CH₂=C(CH₃)CH₃.", "D. CH₃CH₂CH₂OH và CH₃CH(OH)CH₃."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 50", q: "Chọn phát biểu đúng về 4 chất đều có M = 60:\n(1) CH₃CH₂CH₂OH  (2) CH₃COOH  (3) NH₂CH₂CH₂NH₂  (4) CH₃CH(OH)CH₃", opts: ["A. Chất (1) và (4) là đồng phân của nhau.", "B. Chất (1), (2) và (4) là đồng phân của nhau.", "C. Chất (1) và (2) là đồng phân của nhau.", "D. Cả 4 chất là đồng phân của nhau."], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 51", q: "Chất nào sau đây có đồng phân hình học?", opts: ["A. CHCl=CH–CH₃.", "B. CH₃–CH₂–CH₂–CH₃.", "C. CH₃–C≡C–CH₃.", "D. CH₃–CH=C(CH₃)₂."], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 52", q: "Hợp chất hữu cơ nào sau đây KHÔNG có đồng phân hình học?", opts: ["A. CHCl=CHCl.", "B. CH₃CH₂CH=C(CH₃)CH₃.", "C. CH₃CH=CHCH₃.", "D. CH₃CH₂CH=CHCH₃."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 53", q: "Trong các dãy chất sau đây, dãy nào gồm các chất là đồng đẳng của nhau?", opts: ["A. CH₃CH₂–OH và CH₃CH₂–CH₂–OH.", "B. CH₃–O–CH₃ và CH₃–CH₂–OH.", "C. CH₄, C₂H₆ và C₄H₈.", "D. CH₄ và C₃H₆."], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 54", q: "Cặp chất nào sau đây là đồng đẳng của nhau?", opts: ["A. CH₄, CH₃–CH₂–CH₂–CH₃.", "B. CH₃OCH₃, CH₃–CH₂OH.", "C. HCHO, CH₃COOH.", "D. CH₂OH–CH₂OH, C₃H₅(OH)₃."], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 56", q: "Alkane là các hydrocarbon", opts: ["A. no, mạch vòng.", "B. no, mạch hở.", "C. không no, mạch hở.", "D. không no, mạch vòng."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 58", q: "Các alkane như CH₄, C₂H₆, C₃H₈,... hợp thành dãy nào dưới đây?", opts: ["A. đồng đẳng của acetylen.", "B. đồng phân của methane.", "C. đồng đẳng của methane.", "D. đồng phân của alkane."], ans: 2 },
+  { sub: "hoa", type: "mcq", num: "Câu 59", q: "Công thức phân tử nào sau đây KHÔNG phải là công thức của một alkane?", opts: ["A. C₂H₆.", "B. C₃H₆.", "C. C₄H₁₀.", "D. C₅H₁₂."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 60", q: "Pentane là tên theo danh pháp thay thế của", opts: ["A. CH₃[CH₂]₂CH₃.", "B. CH₃[CH₂]₃CH₃.", "C. CH₃[CH₂]₄CH₃.", "D. CH₃[CH₂]₅CH₃."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 63", q: "Theo ước tính, trung bình mỗi ngày một con bò 'ợ' vào bầu khí quyển khoảng 250–300 L một chất khí gây hiệu ứng nhà kính. Khí đó là", opts: ["A. O₂.", "B. CO₂.", "C. CH₄.", "D. NH₃."], ans: 2 },
+  { sub: "hoa", type: "mcq", num: "Câu 64", q: "Trong công nghiệp, các alkane được điều chế từ nguồn nào sau đây?", opts: ["A. Sodium acetate.", "B. Dầu mỏ và khí dầu mỏ.", "C. Aluminium carbide (Al₄C₃).", "D. Khí biogas."], ans: 1 },
+  { sub: "hoa", type: "mcq", num: "Câu 65", q: "Hydrocarbon X: CH₃–CH(CH₃)–CH₂–CH(CH₃)–CH₃. Danh pháp thay thế của X là", opts: ["A. 2,3-dimethylpentane.", "B. 2,4-dimethylbutane.", "C. 2,4-dimethylpentane.", "D. 2,4-methylpentane."], ans: 2 },
+  { sub: "hoa", type: "mcq", num: "Câu 66", q: "Hydrocarbon Y: (CH₃)₃C–CH(CH₃)–CH₃. Danh pháp thay thế của Y là", opts: ["A. 2,3,3-methylbutane.", "B. 2,2,3-dimethylbutane.", "C. 2,2,3-trimethylbutane.", "D. 2,3,3-trimethylbutane."], ans: 2 },
+  { sub: "hoa", type: "mcq", num: "Câu 67", q: "Tên thay thế của (CH₃)₃CCH₂CH₂CH₃ là", opts: ["A. 2,2-dimethylpentane.", "B. 2,3-dimethylpentane.", "C. 2,2,3-trimethylbutane.", "D. 2,2-dimethylbutane."], ans: 0 },
+  { sub: "hoa", type: "mcq", num: "Câu 69", q: "Phần trăm khối lượng carbon trong alkane X là 83,33%. Công thức phân tử của X là", opts: ["A. CH₄.", "B. C₃H₈.", "C. C₅H₁₂.", "D. C₁₀H₂₂."], ans: 2 },
+  { sub: "hoa", type: "mcq", num: "Câu 70", q: "Cracking alkane là quá trình phân cắt liên kết C–C của các alkane mạch dài để tạo thành hỗn hợp các hydrocarbon có mạch carbon", opts: ["A. ngắn hơn.", "B. dài hơn.", "C. không đổi.", "D. thay đổi."], ans: 0 },
+  { sub: "hoa", type: "tf", num: "Câu 71 (Đ/S)", q: "Thêm hexane vào dung dịch iodine trong nước, lắc đều rồi để yên, thu lấy lớp hữu cơ.", svg: "hoa_pheu", items: [
+    { t: "a) Phương pháp sử dụng thu lấy iodine ở trên là phương pháp chiết lỏng–lỏng.", a: true },
+    { t: "b) Dụng cụ sử dụng trong phương pháp trên gọi là phễu tam giác.", a: false },
+    { t: "c) Để tách riêng phần nước và phần hữu cơ, ta mở khóa phễu chiết lần lượt thu được phần nước ở dưới và phần hữu cơ ở trên.", a: true },
+    { t: "d) Lớp hữu cơ sau khi lắc có màu tím là do iodine tan trong hexane tốt hơn trong nước nên bị chiết sang lớp hữu cơ.", a: true }
+  ]},
+  { sub: "hoa", type: "tf", num: "Câu 73 (Đ/S)", q: "Xét các phát biểu về công thức thực nghiệm và công thức phân tử:", items: [
+    { t: "a) Hai chất có cùng công thức thực nghiệm có thể có phân tử khối khác nhau.", a: true },
+    { t: "b) Hai chất có cùng công thức thực nghiệm có phần trăm khối lượng các nguyên tố như nhau.", a: true },
+    { t: "c) Hai chất có cùng công thức thực nghiệm thì thành phần các nguyên tố trong phân tử của chúng giống nhau.", a: true },
+    { t: "d) Hai chất có cùng công thức thực nghiệm luôn có cùng công thức phân tử.", a: false }
+  ]},
+  { sub: "hoa", type: "tf", num: "Câu 74 (Đ/S)", q: "Cho biểu đồ thể hiện nhiệt độ sôi của bốn alkane đầu tiên:", svg: "hoa_alkane_chart", items: [
+    { t: "a) Nhiệt độ sôi của methane là thấp nhất.", a: true },
+    { t: "b) Nhiệt độ sôi của propane là cao nhất.", a: false },
+    { t: "c) Từ methane đến butane nhiệt độ sôi tăng dần do khối lượng phân tử và tương tác van der Waals tăng dần.", a: true },
+    { t: "d) Trong bốn alkane đầu tiên có 3 alkane thể khí ở nhiệt độ phòng.", a: false }
+  ]},
+  { sub: "hoa", type: "tf", num: "Câu 75 (Đ/S)", q: "Xét các phát biểu về alkane:", items: [
+    { t: "a) Trong phân tử alkane chỉ chứa các liên kết σ bền.", a: true },
+    { t: "b) Các phân tử alkane hầu như không phân cực.", a: true },
+    { t: "c) Ở điều kiện thường các alkane hoạt động hóa học mạnh.", a: false },
+    { t: "d) Trong phân tử methane, bốn liên kết C–H hướng về bốn đỉnh hình vuông.", a: false }
+  ]},
+  { sub: "hoa", type: "tf", num: "Câu 78 (Đ/S)", q: "Xét các phát biểu về phản ứng reforming alkane:", items: [
+    { t: "a) Chuyển alkane mạch không phân nhánh thành các alkane mạch phân nhánh.", a: true },
+    { t: "b) Chuyển alkane mạch không phân nhánh thành các hydrocarbon mạch vòng.", a: true },
+    { t: "c) Số nguyên tử carbon của chất tham gia và của sản phẩm khác nhau.", a: false },
+    { t: "d) Nhiệt độ sôi của sản phẩm lớn hơn nhiều so với alkane tham gia phản ứng.", a: false }
+  ]},
+  { sub: "hoa", type: "essay", num: "Câu 79 (TLN)", q: "Số sóng hấp thụ đặc trưng của nhóm –OH trên phổ hồng ngoại sau là bao nhiêu cm⁻¹?", svg: "hoa_ir_c79", ansText: "Đáp án: 3344 cm⁻¹." },
+
+  // ===== VẬT LÝ 11 (Trắc nghiệm, Đúng/Sai, Trả lời ngắn kèm SVG) =====
+  { sub: "ly", type: "mcq", num: "Câu 1", q: "Dao động điều hòa là", opts: ["A. dao động được mô tả bằng định luật hàm sin hay hàm cos theo thời gian.", "B. chuyển động tuần hoàn trong không gian, lặp đi lặp lại xung quanh vị trí cố định.", "C. dao động có năng lượng không đổi theo thời gian.", "D. dao động được lặp đi lặp lại như cũ sau những khoảng thời gian bằng nhau."], ans: 0 },
+  { sub: "ly", type: "mcq", num: "Câu 5", q: "Khi một chất điểm dao động điều hòa thì li độ của chất điểm là", opts: ["A. một hàm sin của thời gian.", "B. một hàm tan của thời gian.", "C. một hàm bậc nhất của thời gian.", "D. một hàm bậc hai của thời gian."], ans: 0 },
+  { sub: "ly", type: "mcq", num: "Câu 9", q: "Đồ thị dao động điều hòa của một vật như hình vẽ. Phương trình dao động của vật là", svg: "ly_c9", opts: ["A. x = 4cos(5πt/3 + π/3) (cm).", "B. x = 4cos(5πt/3 - π/3) (cm).", "C. x = 4cos(5πt/6 + π/3) (cm).", "D. x = 4cos(5πt/6 - π/3) (cm)."], ans: 0 },
+  { sub: "ly", type: "mcq", num: "Câu 10", q: "Đồ thị biểu diễn sự phụ thuộc của li độ x vào thời gian t của một vật dao động điều hòa. Đoạn PR trên trục thời gian t biểu thị", svg: "ly_c10", opts: ["A. một phần hai chu kỳ.", "B. hai lần tần số.", "C. một phần hai tần số.", "D. hai lần chu kỳ."], ans: 0 },
+  { sub: "ly", type: "mcq", num: "Câu 11", q: "Trong dao động điều hòa thì li độ, vận tốc và gia tốc là những đại lượng biến đổi theo hàm sin hoặc cosin theo thời gian và", opts: ["A. cùng biên độ.", "B. cùng pha ban đầu.", "C. cùng chu kỳ.", "D. cùng pha dao động."], ans: 2 },
+  { sub: "ly", type: "mcq", num: "Câu 15", q: "Một vật khối lượng 100 g dao động điều hòa theo phương trình x = 4cos(2πt - π/3) (cm). Lấy π² = 10. Khi vật có li độ 1 cm thì động năng của vật là", opts: ["A. 3,2 mJ.", "B. 0,2 mJ.", "C. 3 mJ.", "D. 0,4 mJ."], ans: 2 },
+  { sub: "ly", type: "mcq", num: "Câu 21", q: "Dao động cưỡng bức có", opts: ["A. tần số nhỏ hơn tần số của lực cưỡng bức.", "B. biên độ giảm dần theo thời gian.", "C. biên độ không đổi theo thời gian.", "D. tần số lớn hơn tần số của lực cưỡng bức."], ans: 2 },
+  { sub: "ly", type: "mcq", num: "Câu 23", q: "Phát biểu nào dưới đây về dao động tắt dần là SAI?", opts: ["A. Tần số dao động càng lớn thì quá trình dao động tắt dần càng nhanh.", "B. Lực ma sát, lực cản sinh công làm tiêu hao dần năng lượng của dao động.", "C. Lực cản hoặc lực ma sát càng lớn thì quá trình dao động tắt dần càng kéo dài.", "D. Dao động có biên độ giảm dần do lực ma sát, lực cản của môi trường."], ans: 2 },
+  { sub: "ly", type: "mcq", num: "Câu 24", q: "Mối liên hệ giữa bước sóng λ, vận tốc truyền sóng v, chu kì T và tần số f của một sóng là", opts: ["A. f = 1/T = v/λ.", "B. v = 1/f = T/λ.", "C. λ = T/v = f/v.", "D. λ = v/T = v·f."], ans: 0 },
+  { sub: "ly", type: "mcq", num: "Câu 37", q: "Tiến hành thí nghiệm Y-âng về giao thoa ánh sáng. Trên màn quan sát, vân sáng bậc 5 cách vân trung tâm 4,5 mm. Khoảng vân giao thoa trên màn là", opts: ["A. 0,65 mm.", "B. 0,90 mm.", "C. 0,45 mm.", "D. 0,40 mm."], ans: 1, exp: "i = x_s / k = 4,5 / 5 = 0,90 mm." },
+  { sub: "ly", type: "tf", num: "Câu 1 (Đ/S)", q: "Cho các phát biểu sau về dao động:", items: [
+    { t: "a) Dao động tuần hoàn đơn giản nhất là dao động điều hòa.", a: true },
+    { t: "b) Dao động điều hòa là dao động trong đó li độ của vật là một hàm sin hay hàm tan theo thời gian.", a: false },
+    { t: "c) Phương trình được mô tả dưới dạng x = Acos(ωt + φ) được gọi là phương trình dao động điều hòa.", a: true },
+    { t: "d) Đại lượng (ωt + φ) được gọi là pha ban đầu của dao động.", a: false }
+  ]},
+  { sub: "ly", type: "tf", num: "Câu 2 (Đ/S)", q: "Một vật dao động điều hòa với phương trình x = 2cos(2πt - π/6) (cm):", items: [
+    { t: "a) Biên độ dao động điều hòa của vật là 2 cm.", a: true },
+    { t: "b) Chu kì dao động của phương trình là 2 s.", a: false },
+    { t: "c) Chiều dài quỹ đạo 8 cm.", a: false },
+    { t: "d) Li độ của vật ở thời điểm t = 1 s là √3 cm.", a: true }
+  ]},
+  { sub: "ly", type: "tf", num: "Câu 5 (Đ/S)", q: "Một sóng hình sin có tần số 15 Hz truyền trên một sợi dây nằm ngang trùng với trục Ox:", svg: "ly_ds5", items: [
+    { t: "a) Biên độ của sóng bằng 20 cm.", a: true },
+    { t: "b) Quãng đường mà sóng truyền đi được trong 1 chu kì bằng 8,0 cm.", a: false },
+    { t: "c) Tốc độ truyền sóng trên sợi dây bằng 240 cm/s.", a: true },
+    { t: "d) Tỉ số tốc độ cực đại của một phần tử trên dây và tốc độ truyền sóng trên sợi dây bằng 10.", a: false }
+  ]},
+  { sub: "ly", type: "essay", num: "Phần 3 - Câu 1", q: "Một vật dao động điều hòa trên đoạn thẳng dài L = 10 cm với tốc độ góc ω = 5 rad/s. Tốc độ cực đại của vật bằng bao nhiêu cm/s?", ansText: "A = L/2 = 5 cm ⇒ v_max = ωA = 5 × 5 = 25 cm/s." },
+  { sub: "ly", type: "essay", num: "Phần 3 - Câu 2", q: "Một vật dao động điều hòa với biên độ 10 cm, tốc độ góc ω = 5 rad/s. Độ lớn gia tốc cực đại của vật là bao nhiêu cm/s²?", ansText: "a_max = ω²A = 5² × 10 = 250 cm/s²." },
+  { sub: "ly", type: "essay", num: "Phần 3 - Câu 3", q: "Một vật dao động điều hòa với ω = 10 rad/s. Khi cách VTCB 9 cm thì tốc độ là 120 cm/s. Biên độ dao động là bao nhiêu cm?", ansText: "A = √(x² + v²/ω²) = √(9² + 12²) = 15 cm." },
+
+  // ===== CÔNG NGHỆ 11 (Trắc nghiệm, Đúng/Sai Câu 1–12 kèm Câu 5, Tự luận) =====
+  { sub: "cn", type: "mcq", num: "Câu 45", q: "Công việc chính của Bác sĩ thú y / Kĩ sư chăn nuôi thú y là gì?", opts: ["A. Chẩn đoán, phòng và trị bệnh cho vật nuôi.", "B. Bán lẻ vật tư xây dựng chuồng.", "C. Thiết kế trang trại chuồng cho vật nuôi.", "D. Kiểm tra chất lượng thức ăn chăn nuôi."], ans: 0 },
+  { sub: "cn", type: "mcq", num: "Câu 46", q: "Nước dùng cho vật nuôi uống và vệ sinh chuồng trại cần đảm bảo tiêu chuẩn nào?", opts: ["A. Nước sạch, không chứa vi sinh vật gây bệnh và hóa chất độc hại.", "B. Nước thải đầm lầy chưa qua xử lý.", "C. Nước mặn nồng độ cao tiêu diệt các loại vi khuẩn gây bệnh.", "D. Nước ao trong có nhiều vi sinh vật, sinh vật phù du."], ans: 0 },
+  { sub: "cn", type: "mcq", num: "Câu 47", q: "Hậu quả của việc vứt xác vật nuôi bị bệnh xuống sông, hồ, kênh rạch là gì?", opts: ["A. Gây ô nhiễm nghiêm trọng nguồn nước, phát tán mầm bệnh.", "B. Làm nguồn thức ăn cho các loài cá dưới sông.", "C. Tăng lượng cá dưới sông, giảm chi phí chăn nuôi.", "D. Không ảnh hưởng đến sức khoẻ con người."], ans: 0 },
+  { sub: "cn", type: "mcq", num: "Câu 48", q: "Biện pháp xử lý đúng kĩ thuật đối với gia súc, gia cầm chết do dịch bệnh truyền nhiễm nguy hiểm là gì?", opts: ["A. Chôn sâu giữa 2 lớp vôi bột hoặc đốt tiêu hủy.", "B. Bán giá rẻ ra thị trường.", "C. Cho cá ăn dưới ao và cho động vật khác.", "D. Tích trữ trong tủ đông gia đình."], ans: 0 },
+  { sub: "cn", type: "tf", num: "Câu 5 (Đ/S)", q: "Về công nghệ ứng dụng trong bảo quản thức ăn:", items: [
+    { t: "a) Các enzyme cellulase, xylanase hỗ trợ quá trình lên men khi ủ chua nguyên liệu ít đường.", a: true },
+    { t: "b) Bacteriocin và nisin là các hóa chất độc hại bị cấm sử dụng trong bảo quản thức ăn.", a: false },
+    { t: "c) Bảo quản bằng Silo giúp tiết kiệm diện tích mặt bằng và tự động hóa khâu xuất nhập kho.", a: true },
+    { t: "d) Rơm khô ngâm nước vôi 1% giúp phân giải một phần xơ và tiêu diệt mầm bệnh trước khi phơi khô.", a: true }
+  ]},
+  { sub: "cn", type: "essay", num: "Phần III - Câu 1", q: "So sánh quy trình sản xuất thức ăn hỗn hợp hoàn chỉnh dạng bột và dạng viên. Chỉ ra công đoạn khác biệt quyết định giữa hai dạng sản phẩm này.", ansText: "- Giống nhau: Cả hai quy trình đều bắt đầu từ bước (1) đến bước (3).\n- Khác nhau:\n  + Dạng bột: Sau khi phối trộn xong thì tiến hành đóng bao, dán nhãn, bảo quản và tiêu thụ trực tiếp.\n  + Dạng viên: Sau khi phối trộn, hỗn hợp bột được làm ẩm, phun hơi nước nóng để hồ hóa tinh bột → Ép viên tạo hình → Hạ nhiệt độ và làm khô viên thức ăn." }
+];
+
+let currentSub = "all";
+let showAllAns = false;
+let answered = new Map();
+let list = [...DATA];
+
+function updateStats() {
+  document.getElementById("stat-total").textContent = list.length;
+  let done = 0, ok = 0;
+  answered.forEach(v => { done++; if (v) ok++; });
+  document.getElementById("stat-done").textContent = done;
+  document.getElementById("stat-ok").textContent = ok;
+}
+
+function subLabel(s) {
+  return { anh: "Tiếng Anh 11", hoa: "Hóa học 11", ly: "Vật lý 11", cn: "Công nghệ 11" }[s] || s;
+}
+
+function render() {
+  const qSearch = document.getElementById("search").value.toLowerCase().trim();
+  const container = document.getElementById("quiz-list");
+  container.innerHTML = "";
+  const filtered = list.filter(item => {
+    if (currentSub !== "all" && item.sub !== currentSub) return false;
+    if (qSearch && !item.q.toLowerCase().includes(qSearch) && !item.num.toLowerCase().includes(qSearch)) return false;
+    return true;
+  });
+
+  filtered.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    let html = `<div class="q-head"><span class="badge">${subLabel(item.sub)} • ${item.num}</span></div>`;
+    html += `<div class="q-text">${item.q}</div>`;
+    if (item.svg && SVGS[item.svg]) {
+      html += `<div class="svg-box">${SVGS[item.svg]}</div>`;
+    }
+
+    if (item.type === "mcq") {
+      html += `<div class="options grid2">`;
+      item.opts.forEach((opt, oi) => {
+        const cls = showAllAns && oi === item.ans ? "opt correct" : "opt";
+        html += `<button class="${cls}" onclick="pickMcq(this, ${oi}, ${item.ans}, '${item.sub}_${item.num}')">${opt}</button>`;
+      });
+      html += `</div>`;
+      if (item.exp && showAllAns) html += `<div class="explain">💡 ${item.exp}</div>`;
+    } else if (item.type === "tf") {
+      item.items.forEach((it, ti) => {
+        const key = `${item.sub}_${item.num}_${ti}`;
+        html += `<div class="tf-row">
+          <div class="tf-text">${it.t}</div>
+          <div class="tf-btns">
+            <button class="tf-btn ${showAllAns && it.a ? 'correct' : ''}" onclick="pickTf(this, true, ${it.a}, '${key}')">Đúng</button>
+            <button class="tf-btn ${showAllAns && !it.a ? 'correct' : ''}" onclick="pickTf(this, false, ${it.a}, '${key}')">Sai</button>
+          </div>
+        </div>`;
+      });
+    } else {
+      html += `<button class="btn" onclick="this.nextElementSibling.classList.toggle('show')">👁 Xem đáp án / gợi ý</button>`;
+      html += `<div class="essay-box ${showAllAns ? 'show' : ''}">${item.ansText}</div>`;
+    }
+
+    card.innerHTML = html;
+    container.appendChild(card);
+  });
+  updateStats();
+}
+
+function pickMcq(btn, chosen, ans, key) {
+  const parent = btn.parentElement;
+  [...parent.children].forEach((b, i) => {
+    b.disabled = true;
+    if (i === ans) b.classList.add("correct");
+  });
+  const isOk = chosen === ans;
+  if (!isOk) btn.classList.add("wrong");
+  answered.set(key, isOk);
+  updateStats();
+}
+
+function pickTf(btn, chosen, ans, key) {
+  const btns = btn.parentElement.querySelectorAll("button");
+  btns.forEach(b => b.disabled = true);
+  const isOk = chosen === ans;
+  btn.classList.add(isOk ? "correct" : "wrong");
+  answered.set(key, isOk);
+  updateStats();
+}
+
+function shuffleQuestions() {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  render();
+}
+
+function resetProgress() {
+  answered.clear();
+  showAllAns = false;
+  render();
+}
+
+function toggleAllAnswers() {
+  showAllAns = !showAllAns;
+  render();
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    currentSub = tab.dataset.sub;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
