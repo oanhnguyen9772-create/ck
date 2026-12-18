@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -77,7 +76,6 @@
       padding: 12px 12px 24px;
     }
 
-    /* ===== HORIZONTAL FRACTIONS ===== */
     .frac {
       display: inline-flex;
       flex-direction: column;
@@ -88,32 +86,11 @@
       font-size: 0.88em;
       font-weight: 600;
     }
-    .frac > .num {
-      padding: 0 3px 2px;
-      text-align: center;
-    }
-    .frac > .den {
-      border-top: 1.5px solid currentColor;
-      padding: 2px 3px 0;
-      text-align: center;
-    }
+    .frac > .num { padding: 0 3px 2px; text-align: center; }
+    .frac > .den { border-top: 1.5px solid currentColor; padding: 2px 3px 0; text-align: center; }
 
-    /* ===== HOME SCREEN ===== */
-    .home-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 2px 14px;
-    }
-
-    .home-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .home-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 14px; }
+    .home-title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
       width: 38px;
@@ -132,11 +109,7 @@
     }
     .icon-btn:active { transform: scale(0.95); }
 
-    .subject-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .subject-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
     .subject-card {
       background: var(--card);
@@ -160,12 +133,7 @@
 
     .subj-emoji { font-size: 1.7rem; line-height: 1; margin-bottom: 8px; }
     .subj-name { font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; }
-    .subj-desc {
-      font-size: 0.75rem;
-      color: var(--muted);
-      line-height: 1.4;
-      margin-bottom: 12px;
-    }
+    .subj-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.4; margin-bottom: 12px; }
     .subj-meta {
       display: flex;
       align-items: center;
@@ -180,41 +148,11 @@
     .subj-status.done { color: var(--ok); }
     .subj-status.doing { color: var(--primary); }
 
-    /* ===== QUIZ SCREEN ===== */
-    #quiz-screen .container {
-      padding: 8px 10px 78px;
-    }
-
-    .quiz-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--bg);
-      padding-bottom: 8px;
-    }
-
-    .quiz-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .quiz-header-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .quiz-subj-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    #quiz-screen .container { padding: 8px 10px 78px; }
+    .quiz-topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding-bottom: 8px; }
+    .quiz-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .quiz-header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .quiz-subj-title { font-size: 0.98rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .control-bar {
       display: flex;
@@ -230,14 +168,7 @@
     }
     .control-bar::-webkit-scrollbar { display: none; }
 
-    .seg-group {
-      display: inline-flex;
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 2px;
-      flex-shrink: 0;
-    }
-
+    .seg-group { display: inline-flex; background: var(--bg); border-radius: 10px; padding: 2px; flex-shrink: 0; }
     .seg-btn {
       border: none;
       background: transparent;
@@ -250,10 +181,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .seg-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
+    .seg-btn.active { background: var(--primary); color: #fff; }
 
     .ctrl-select {
       background: var(--bg);
@@ -278,7 +206,6 @@
       flex-shrink: 0;
     }
 
-    /* ===== RESULT BANNER ===== */
     .result-banner {
       background: var(--card);
       border: 1px solid var(--ok);
@@ -294,7 +221,6 @@
     .result-banner strong { color: var(--ok); font-size: 0.92rem; }
     .result-sub { font-size: 0.78rem; color: var(--muted); }
 
-    /* ===== QUESTION CARD ===== */
     .q-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -303,7 +229,6 @@
       margin-bottom: 10px;
       box-shadow: var(--shadow);
     }
-
     .q-part {
       font-size: 0.7rem;
       font-weight: 700;
@@ -315,7 +240,6 @@
       justify-content: space-between;
       gap: 6px;
     }
-
     .q-passage {
       font-size: 0.8rem;
       color: var(--muted);
@@ -328,7 +252,6 @@
       max-height: 150px;
       overflow-y: auto;
     }
-
     .q-svg-wrap {
       background: var(--svg-bg);
       border: 1px solid var(--border);
@@ -337,27 +260,10 @@
       margin-bottom: 10px;
       overflow-x: auto;
     }
-    .q-svg-wrap svg {
-      display: block;
-      width: 100%;
-      max-width: 520px;
-      height: auto;
-      margin: 0 auto;
-    }
+    .q-svg-wrap svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+    .q-text { font-size: 0.93rem; font-weight: 600; margin-bottom: 10px; white-space: pre-line; }
 
-    .q-text {
-      font-size: 0.93rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      white-space: pre-line;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
+    .options-list { display: flex; flex-direction: column; gap: 7px; }
     .opt-btn {
       width: 100%;
       text-align: left;
@@ -377,38 +283,16 @@
     }
     .opt-btn:hover { border-color: var(--primary); }
     .opt-key { font-weight: 700; flex-shrink: 0; color: var(--muted); }
-    .opt-btn.selected {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-    }
+    .opt-btn.selected { background: var(--primary-soft); border-color: var(--primary); }
     .opt-btn.selected .opt-key { color: var(--primary); }
-    .opt-btn.correct {
-      background: var(--ok-soft);
-      border-color: var(--ok);
-    }
+    .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); }
     .opt-btn.correct .opt-key { color: var(--ok); }
-    .opt-btn.wrong {
-      background: var(--bad-soft);
-      border-color: var(--bad);
-    }
+    .opt-btn.wrong { background: var(--bad-soft); border-color: var(--bad); }
     .opt-btn.wrong .opt-key { color: var(--bad); }
 
-    /* True/False */
-    .tf-row {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 7px;
-    }
-    .tf-stmt {
-      font-size: 0.84rem;
-      margin-bottom: 6px;
-    }
-    .tf-btns {
-      display: flex;
-      gap: 8px;
-    }
+    .tf-row { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin-bottom: 7px; }
+    .tf-stmt { font-size: 0.84rem; margin-bottom: 6px; }
+    .tf-btns { display: flex; gap: 8px; }
     .tf-btn {
       flex: 1;
       border: 1px solid var(--border);
@@ -424,15 +308,10 @@
     .tf-btn.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
     .tf-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
     .tf-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
-    .tf-feedback {
-      font-size: 0.76rem;
-      font-weight: 600;
-      margin-top: 4px;
-    }
+    .tf-feedback { font-size: 0.76rem; font-weight: 600; margin-top: 4px; }
     .tf-feedback.ok { color: var(--ok); }
     .tf-feedback.bad { color: var(--bad); }
 
-    /* Explanation Box */
     .explanation-box {
       margin-top: 10px;
       background: var(--exp-bg);
@@ -443,14 +322,8 @@
       line-height: 1.6;
       white-space: pre-line;
     }
-    .exp-title {
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-      font-size: 0.8rem;
-    }
+    .exp-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; font-size: 0.8rem; }
 
-    /* ===== BOTTOM NAV ===== */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -461,14 +334,7 @@
       border-top: 1px solid var(--border);
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
     }
-    .bottom-nav-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
+    .bottom-nav-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .nav-btn {
       border: 1px solid var(--border);
       background: var(--card);
@@ -482,24 +348,9 @@
       white-space: nowrap;
     }
     .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .nav-btn.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .nav-btn.submit {
-      background: var(--ok);
-      border-color: var(--ok);
-      color: #fff;
-    }
-    .nav-count {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-      text-align: center;
-      flex: 1;
-    }
+    .nav-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .nav-btn.submit { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .nav-count { font-size: 0.8rem; font-weight: 700; color: var(--muted); white-space: nowrap; text-align: center; flex: 1; }
 
     .empty-msg {
       text-align: center;
@@ -512,7 +363,6 @@
   </style>
 </head>
 <body>
-  <!-- HOME SCREEN -->
   <section id="home-screen">
     <div class="container">
       <header class="home-header">
@@ -523,7 +373,6 @@
     </div>
   </section>
 
-  <!-- QUIZ SCREEN -->
   <section id="quiz-screen" class="hidden">
     <div class="container">
       <div class="quiz-topbar">
@@ -573,31 +422,24 @@
 
       const STORAGE_KEY = "lop11_ontap_279_svg_frac_v1";
 
-      // Helper: Horizontal HTML fraction
       function frac(num, den) {
         return '<span class="frac"><span class="num">' + num + '</span><span class="den">' + den + '</span></span>';
       }
 
-      // ===== INLINE SVG DIAGRAMS WITH FULL AXIS LABELS & VALUES =====
       function svgLy9() {
         return (
           '<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị x-t biên độ 4 cm">' +
             '<defs><marker id="arr1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--svg-axis)"/></marker></defs>' +
-            // Grid lines
             '<line x1="48" y1="30" x2="335" y2="30" stroke="var(--svg-grid)" stroke-dasharray="4,3" stroke-width="1"/>' +
             '<line x1="48" y1="120" x2="335" y2="120" stroke="var(--svg-grid)" stroke-dasharray="4,3" stroke-width="1"/>' +
-            // Axes
             '<line x1="48" y1="138" x2="48" y2="14" stroke="var(--svg-axis)" stroke-width="1.5" marker-end="url(#arr1)"/>' +
             '<line x1="36" y1="75" x2="342" y2="75" stroke="var(--svg-axis)" stroke-width="1.5" marker-end="url(#arr1)"/>' +
-            // Labels
             '<text x="34" y="18" fill="var(--text)" font-size="11" font-weight="700">x (cm)</text>' +
             '<text x="336" y="92" fill="var(--text)" font-size="11" font-weight="700">t (s)</text>' +
             '<text x="26" y="34" fill="var(--primary)" font-size="11" font-weight="700">+4</text>' +
             '<text x="34" y="88" fill="var(--muted)" font-size="10">0</text>' +
             '<text x="28" y="124" fill="var(--primary)" font-size="11" font-weight="700">-4</text>' +
-            // Sine curve: A=45px, starts at +2 (y=52.5, phi=+pi/3 going down)
             '<path d="M 48 52.5 C 68 88, 92 120, 118 120 C 150 120, 178 30, 212 30 C 246 30, 274 120, 306 120 C 318 120, 326 105, 334 86" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>' +
-            // Ticks on t-axis
             '<circle cx="48" cy="52.5" r="3" fill="#f97316"/>' +
             '<text x="53" y="49" fill="#f97316" font-size="10" font-weight="600">+2</text>' +
             '<line x1="118" y1="72" x2="118" y2="78" stroke="var(--svg-axis)" stroke-width="1.2"/>' +
@@ -623,14 +465,11 @@
             '<text x="28" y="18" fill="var(--text)" font-size="11" font-weight="700">x</text>' +
             '<text x="336" y="88" fill="var(--text)" font-size="11" font-weight="700">t</text>' +
             '<text x="28" y="86" fill="var(--muted)" font-size="10.5" font-weight="700">O</text>' +
-            // Sine wave: 2 full cycles from 42 to 322 (T = 140px)
             '<path d="M 42 72 Q 77 10, 112 72 T 182 72 T 252 72 T 322 72" fill="none" stroke="#3b82f6" stroke-width="2.5"/>' +
-            // P and R points separated by T (from 112 to 252)
             '<circle cx="112" cy="72" r="4" fill="#22c55e"/>' +
             '<text x="106" y="61" fill="#22c55e" font-size="11" font-weight="700">P</text>' +
             '<circle cx="252" cy="72" r="4" fill="#22c55e"/>' +
             '<text x="247" y="61" fill="#22c55e" font-size="11" font-weight="700">R</text>' +
-            // Double arrow for PR = T
             '<line x1="114" y1="138" x2="250" y2="138" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arrB)"/>' +
             '<line x1="112" y1="76" x2="112" y2="143" stroke="#22c55e" stroke-dasharray="3,2" stroke-width="1"/>' +
             '<line x1="252" y1="76" x2="252" y2="143" stroke="#22c55e" stroke-dasharray="3,2" stroke-width="1"/>' +
@@ -652,9 +491,7 @@
             '<text x="20" y="36" fill="#f97316" font-size="10.5" font-weight="700">+20</text>' +
             '<text x="34" y="88" fill="var(--muted)" font-size="10">0</text>' +
             '<text x="22" y="120" fill="#f97316" font-size="10.5" font-weight="700">-20</text>' +
-            // Wave: crest at x=3 (108px), zero at 178px, trough at x=11 (248px) => half lambda = 8 cm => lambda = 16 cm
             '<path d="M 48 56 Q 78 32, 108 32 C 148 32, 168 74, 178 74 C 188 74, 208 116, 248 116 C 288 116, 310 74, 326 60" fill="none" stroke="#f97316" stroke-width="2.5"/>' +
-            // Dashed drop lines for x=3 and x=11
             '<line x1="108" y1="32" x2="108" y2="74" stroke="#f97316" stroke-dasharray="3,2" stroke-width="1.2"/>' +
             '<circle cx="108" cy="32" r="3" fill="#f97316"/>' +
             '<text x="104" y="89" fill="var(--text)" font-size="11" font-weight="700">3</text>' +
@@ -675,16 +512,13 @@
             '<text x="12" y="70" fill="var(--muted)" font-size="9">50%</text>' +
             '<text x="16" y="116" fill="var(--muted)" font-size="9">0%</text>' +
             '<text x="148" y="148" fill="var(--text)" font-size="10" font-weight="700">Số sóng (cm⁻¹)</text>' +
-            // Wavenumber ticks 4000 -> 500
             '<text x="40" y="132" fill="var(--muted)" font-size="8.5">4000</text>' +
             '<text x="125" y="132" fill="var(--muted)" font-size="8.5">3000</text>' +
             '<text x="210" y="132" fill="var(--muted)" font-size="8.5">2000</text>' +
             '<text x="253" y="132" fill="var(--muted)" font-size="8.5">1500</text>' +
             '<text x="296" y="132" fill="var(--muted)" font-size="8.5">1000</text>' +
             '<text x="342" y="132" fill="var(--muted)" font-size="8.5">500</text>' +
-            // Spectrum curve
             '<path d="M 42 28 L 122 28 L 130 48 L 136 28 L 222 28 L 236 106 L 245 28 L 266 56 L 274 28 L 302 68 L 312 28 L 355 28" fill="none" stroke="#22c55e" stroke-width="2" stroke-linejoin="round"/>' +
-            // Highlight C=O peak at ~1715 (x=236)
             '<circle cx="236" cy="106" r="3.5" fill="#ef4444"/>' +
             '<text x="196" y="100" fill="#ef4444" font-size="9.5" font-weight="700">C=O (~1715 cm⁻¹)</text>' +
             '<text x="108" y="60" fill="var(--muted)" font-size="8.5">C–H (~3000)</text>' +
@@ -707,7 +541,6 @@
             '<text x="253" y="132" fill="var(--muted)" font-size="8.5">1500</text>' +
             '<text x="296" y="132" fill="var(--muted)" font-size="8.5">1000</text>' +
             '<text x="342" y="132" fill="var(--muted)" font-size="8.5">500</text>' +
-            // Spectrum curve with broad -OH peak around 3344 cm-1 (x~98)
             '<path d="M 42 26 L 74 26 Q 98 112, 122 36 L 132 58 L 140 26 L 260 26 L 270 54 L 282 26 L 306 72 L 316 26 L 355 26" fill="none" stroke="#22c55e" stroke-width="2" stroke-linejoin="round"/>' +
             '<circle cx="98" cy="70" r="3.5" fill="#ef4444"/>' +
             '<text x="64" y="102" fill="#ef4444" font-size="9.5" font-weight="700">−OH tù rộng (3200–3600 cm⁻¹)</text>' +
@@ -743,7 +576,6 @@
         };
       }
 
-      // ===== 1. TIẾNG ANH 11 (94 CÂU) =====
       function buildTiengAnh() {
         const qs = [];
         const p1 = [
@@ -926,7 +758,6 @@
         };
       }
 
-      // ===== 2. HÓA HỌC 11 (78 CÂU) =====
       function buildHoaHoc() {
         const qs = [];
         const mcqs = [
@@ -952,8 +783,8 @@
           ["Phản ứng hóa học của các hợp chất hữu cơ thường xảy ra", ["Chậm, không hoàn toàn, theo nhiều hướng", "Nhanh và cho một sản phẩm duy nhất", "Nhanh, không hoàn toàn", "Chậm, hoàn toàn"], "A", "Do liên kết cộng hóa trị bền, phản ứng hữu cơ thường chậm và không hoàn toàn."],
           ["Phổ hồng ngoại (IR) dùng để nghiên cứu về", ["Thành phần nguyên tố", "Thành phần phân tử", "Nhóm chức trong hợp chất hữu cơ", "Cấu trúc không gian"], "C", "Phổ IR giúp nhận biết các nhóm chức."],
           ["Dựa vào số sóng hấp thụ đặc trưng trên phổ IR dự đoán được", ["Thành phần nguyên tố", "Màu sắc", "Nhóm chức trong hợp chất hữu cơ", "Khối lượng mol"], "C", "Mỗi nhóm chức hấp thụ tia IR tại vùng số sóng đặc trưng."],
-          ["Phổ IR của CH₃COCH₃ giúp dự đoán có nhóm C=O vì", ["Có peak vùng 3300 cm⁻¹", "Không có peak vùng 1600 cm⁻¹", "Có peak hấp thụ mạnh vùng ~1715 cm⁻¹", "Có peak vùng 1000 cm⁻¹"], "C", "Nhóm C=O của ketone cho peak hấp thụ mạnh, nhọn quanh 1715 cm⁻¹.", svgIrAcetone()],
-          ["Phổ IR của CH₃CH(OH)CH₃ cho thấy nhóm −OH qua", ["Peak tù rộng vùng 3200–3600 cm⁻¹", "Peak nhọn 1715 cm⁻¹", "Peak 2200 cm⁻¹", "Peak 700 cm⁻¹"], "A", "Nhóm −OH liên kết hydrogen có peak rộng ở 3200–3600 cm⁻¹ (phổ mẫu ở Câu 79 ghi rõ peak 3344 cm⁻¹).", svgIrAlcohol()],
+          ["Phổ IR của CH₃COCH₃ giúp dự đoán có nhóm C=O vì", ["Có peak vùng 3300 cm⁻¹", "Không có peak vùng 1600 cm⁻¹", "Có peak hấp thụ mạnh vùng ~1715 cm⁻¹", "Có peak vùng 1000 cm⁻¹"], "C", "Nhóm C=O của ketone cho peak hấp thụ mạnh, nhọn quanh 1715 cm⁻¹.", "", svgIrAcetone()],
+          ["Phổ IR của CH₃CH(OH)CH₃ cho thấy nhóm −OH qua", ["Peak tù rộng vùng 3200–3600 cm⁻¹", "Peak nhọn 1715 cm⁻¹", "Peak 2200 cm⁻¹", "Peak 700 cm⁻¹"], "A", "Nhóm −OH liên kết hydrogen có peak rộng ở 3200–3600 cm⁻¹ (phổ mẫu ở Câu 79 ghi rõ peak 3344 cm⁻¹).", "", svgIrAlcohol()],
           ["Tách các chất lỏng có nhiệt độ sôi khác nhau dùng phương pháp", ["Chưng cất", "Kết tinh", "Chiết", "Sắc kí"], "A", "Chưng cất dựa vào sự khác nhau về nhiệt độ sôi."],
           ["Tách chất rắn không tan khỏi chất lỏng dùng phương pháp", ["Chưng cất", "Lọc", "Kết tinh", "Sắc kí"], "B", "Lọc dùng tách chất rắn không tan."],
           ["Tách chất rắn tan ra khỏi dung dịch dùng phương pháp", ["Chưng cất", "Bay hơi", "Kết tinh", "Sắc kí"], "C", "Kết tinh dựa vào độ tan khác nhau theo nhiệt độ."],
@@ -1002,7 +833,7 @@
           ["Cracking alkane là quá trình phân cắt liên kết C–C tạo các hydrocarbon có mạch carbon", ["Ngắn hơn", "Dài hơn", "Không đổi", "Ngẫu nhiên"], "A", "Cracking bẻ gãy mạch dài thành mạch ngắn hơn."]
         ];
         mcqs.forEach(function (x, i) {
-          qs.push(makeMcq("hoa_mcq_" + (i + 1), "Phần I. Trắc nghiệm nhiều lựa chọn (1–70)", "Câu " + (i + 1) + ": " + x[0], x[1], x[2], x[3], "", x[4]));
+          qs.push(makeMcq("hoa_mcq_" + (i + 1), "Phần I. Trắc nghiệm nhiều lựa chọn (1–70)", "Câu " + (i + 1) + ": " + x[0], x[1], x[2], x[3], x[4] || "", x[5] || ""));
         });
 
         const tfs = [
@@ -1029,7 +860,6 @@
         };
       }
 
-      // ===== 3. VẬT LÝ 11 (47 CÂU) =====
       function buildVatLy() {
         const qs = [];
         const mcqs = [
@@ -1041,8 +871,8 @@
           ["Dao động tuần hoàn là dao động", ["mô tả bằng hàm sin.", "chuyển động tròn đều.", "năng lượng không đổi.", "lặp lại như cũ sau những khoảng thời gian bằng nhau."], "D", "Khoảng thời gian ngắn nhất lặp lại là chu kì T."],
           ["Chu kì dao động điều hòa là", ["số dao động trong 1 s.", "thời gian đi từ biên này sang biên kia.", "thời gian ngắn nhất về vị trí cũ.", "thời gian ngắn nhất lặp lại trạng thái dao động."], "D", "T = " + frac("t", "N") + " = " + frac("1", "f") + "."],
           ["Với x = A·cos(ωt + φ), pha của dao động ở thời điểm t là", ["ωt + φ", "ω", "φ", "ωt"], "A", "φ là pha ban đầu; (ωt + φ) là pha tại thời điểm t."],
-          ["Từ đồ thị x–t bên dưới, phương trình dao động điều hòa của vật là", ["x = 4cos(5πt + " + frac("π", "3") + ") cm", "x = 4cos(5πt − " + frac("π", "3") + ") cm", "x = 4cos(5πt + " + frac("π", "6") + ") cm", "x = 4cos(5πt − " + frac("π", "6") + ") cm"], "A", "Từ đồ thị: A = 4 cm, T = 0,4 s ⇒ ω = " + frac("2π", "T") + " = 5π rad/s. Lúc t = 0: x = +2 cm = " + frac("A", "2") + " và đang giảm ⇒ φ = +" + frac("π", "3") + ".", svgLy9()],
-          ["Từ đồ thị x–t bên dưới, đoạn PR trên trục thời gian biểu thị", ["một phần hai chu kì (" + frac("T", "2") + ")", "hai lần tần số (2f)", "một phần hai tần số (" + frac("f", "2") + ")", "một chu kì (T)"], "D", "Hai điểm P và R cùng trạng thái dao động liên tiếp ⇒ PR = 1 chu kì T.", svgLy10()],
+          ["Từ đồ thị x–t bên dưới, phương trình dao động điều hòa của vật là", ["x = 4cos(5πt + " + frac("π", "3") + ") cm", "x = 4cos(5πt − " + frac("π", "3") + ") cm", "x = 4cos(5πt + " + frac("π", "6") + ") cm", "x = 4cos(5πt − " + frac("π", "6") + ") cm"], "A", "Từ đồ thị: A = 4 cm, T = 0,4 s ⇒ ω = " + frac("2π", "T") + " = 5π rad/s. Lúc t = 0: x = +2 cm = " + frac("A", "2") + " và đang giảm ⇒ φ = +" + frac("π", "3") + ".", "", svgLy9()],
+          ["Từ đồ thị x–t bên dưới, đoạn PR trên trục thời gian biểu thị", ["một phần hai chu kì (" + frac("T", "2") + ")", "hai lần tần số (2f)", "một phần hai tần số (" + frac("f", "2") + ")", "một chu kì (T)"], "D", "Hai điểm P và R cùng trạng thái dao động liên tiếp ⇒ PR = 1 chu kì T.", "", svgLy10()],
           ["Li độ, vận tốc và gia tốc trong dao động điều hòa biến đổi điều hòa và", ["cùng biên độ.", "cùng tần số/chu kì.", "cùng pha ban đầu.", "cùng pha."], "B", "x, v, a cùng ω, T, f (nhưng lệch pha nhau)."],
           ["Vật m = 100 g dao động x = 8cos(10t) (cm). Động năng cực đại là", ["32 mJ", "64 mJ", "16 mJ", "128 mJ"], "A", "W<sub>đ max</sub> = " + frac("1", "2") + "mω²A² = 0,5 × 0,1 × 10² × 0,08² = 0,032 J = 32 mJ."],
           ["Cơ năng của một vật dao động điều hòa", ["biến thiên tuần hoàn chu kì " + frac("T", "2") + ".", "tăng gấp đôi khi A tăng gấp đôi.", "bằng động năng ở biên.", "không đổi theo thời gian (bảo toàn)."], "D", "W = " + frac("1", "2") + "kA² = const (bỏ qua ma sát)."],
@@ -1075,7 +905,7 @@
           ["Giao thoa Y-âng: a = 1 mm, D = 1,2 m, i = 0,6 mm. Bước sóng λ là", ["600 nm", "720 nm", "480 nm", "500 nm"], "D", "λ = " + frac("a · i", "D") + " = " + frac("1 × 0,6", "1,2") + " = 0,5 μm = 500 nm."]
         ];
         mcqs.forEach(function (x, i) {
-          qs.push(makeMcq("ly_mcq_" + (i + 1), "Phần 1. Trắc nghiệm nhiều lựa chọn (1–40)", "Câu " + (i + 1) + ": " + x[0], x[1], x[2], x[3], "", x[4]));
+          qs.push(makeMcq("ly_mcq_" + (i + 1), "Phần 1. Trắc nghiệm nhiều lựa chọn (1–40)", "Câu " + (i + 1) + ": " + x[0], x[1], x[2], x[3], x[4] || "", x[5] || ""));
         });
 
         const tfs = [
@@ -1101,7 +931,6 @@
         };
       }
 
-      // ===== 4. CÔNG NGHỆ 11 (60 CÂU) =====
       function buildCongNghe() {
         const qs = [];
         const items = [
@@ -1131,7 +960,6 @@
 
       const SUBJECTS = [buildTiengAnh(), buildHoaHoc(), buildVatLy(), buildCongNghe()];
 
-      // ===== STATE =====
       let state = {
         theme: "dark",
         screen: "home",
@@ -1158,9 +986,7 @@
             state.submitted = parsed.submitted || {};
             state.mode = parsed.mode === "exam" ? "exam" : "study";
           }
-        } catch (e) {
-          // ignore
-        }
+        } catch (e) {}
       }
 
       function saveState() {
@@ -1171,34 +997,17 @@
             submitted: state.submitted,
             mode: state.mode
           }));
-        } catch (e) {
-          // ignore
-        }
+        } catch (e) {}
       }
 
-      function getCurrentSubject() {
-        return SUBJECTS.find(function (s) { return s.id === state.subjectId; }) || SUBJECTS[0];
-      }
-
+      function getCurrentSubject() { return SUBJECTS.find(function (s) { return s.id === state.subjectId; }) || SUBJECTS[0]; }
       function getFilteredQuestions() {
         const subj = getCurrentSubject();
         if (state.filter === "all") return subj.questions;
         return subj.questions.filter(function (q) { return q.type === state.filter; });
       }
-
-      function formatTime(sec) {
-        const m = String(Math.floor(sec / 60)).padStart(2, "0");
-        const s = String(sec % 60).padStart(2, "0");
-        return m + ":" + s;
-      }
-
-      function stopTimer() {
-        if (timerId !== null) {
-          clearInterval(timerId);
-          timerId = null;
-        }
-      }
-
+      function formatTime(sec) { return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }
+      function stopTimer() { if (timerId !== null) { clearInterval(timerId); timerId = null; } }
       function startTimer() {
         stopTimer();
         timerId = setInterval(function () {
@@ -1207,16 +1016,8 @@
           if (el) el.textContent = formatTime(state.examElapsed);
         }, 1000);
       }
-
-      function applyTheme() {
-        document.body.classList.toggle("light", state.theme === "light");
-      }
-
-      function toggleTheme() {
-        state.theme = state.theme === "dark" ? "light" : "dark";
-        applyTheme();
-        saveState();
-      }
+      function applyTheme() { document.body.classList.toggle("light", state.theme === "light"); }
+      function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); }
 
       function countAnswered(subj) {
         let done = 0;
@@ -1236,34 +1037,15 @@
           card.type = "button";
           card.className = "subject-card";
           card.style.borderTopColor = subj.color;
-
           const done = countAnswered(subj);
           const total = subj.questions.length;
           const sub = state.submitted[subj.id];
           let statusText = "Chưa thi";
           let statusCls = "subj-status";
-          if (sub) {
-            statusText = sub.pct + "% (" + sub.score + "/" + sub.total + ")";
-            statusCls += " done";
-          } else if (done > 0) {
-            statusText = "Đang ôn " + done + "/" + total;
-            statusCls += " doing";
-          }
-
-          card.innerHTML =
-            '<div>' +
-              '<div class="subj-emoji">' + subj.emoji + '</div>' +
-              '<div class="subj-name">' + subj.name + '</div>' +
-              '<div class="subj-desc">' + subj.desc + '</div>' +
-            '</div>' +
-            '<div class="subj-meta">' +
-              '<span>' + total + ' câu</span>' +
-              '<span class="' + statusCls + '">' + statusText + '</span>' +
-            '</div>';
-
-          card.addEventListener("click", function () {
-            openSubject(subj.id);
-          });
+          if (sub) { statusText = sub.pct + "% (" + sub.score + "/" + sub.total + ")"; statusCls += " done"; }
+          else if (done > 0) { statusText = "Đang ôn " + done + "/" + total; statusCls += " doing"; }
+          card.innerHTML = '<div><div class="subj-emoji">' + subj.emoji + '</div><div class="subj-name">' + subj.name + '</div><div class="subj-desc">' + subj.desc + '</div></div><div class="subj-meta"><span>' + total + ' câu</span><span class="' + statusCls + '">' + statusText + '</span></div>';
+          card.addEventListener("click", function () { openSubject(subj.id); });
           grid.appendChild(card);
         });
       }
@@ -1276,12 +1058,8 @@
         document.getElementById("filter-select").value = "all";
         document.getElementById("home-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
-        if (state.mode === "exam" && !state.submitted[id]) {
-          state.examElapsed = 0;
-          startTimer();
-        } else {
-          stopTimer();
-        }
+        if (state.mode === "exam" && !state.submitted[id]) { state.examElapsed = 0; startTimer(); }
+        else { stopTimer(); }
         renderQuiz();
       }
 
@@ -1294,19 +1072,11 @@
       }
 
       function gradeSubject(subj) {
-        let score = 0;
-        let total = 0;
+        let score = 0, total = 0;
         subj.questions.forEach(function (q) {
           const a = state.answers[q.id];
-          if (q.type === "mcq") {
-            total += 1;
-            if (a === q.answer) score += 1;
-          } else {
-            q.statements.forEach(function (_, idx) {
-              total += 1;
-              if (a && a[idx] === q.answer[idx]) score += 1;
-            });
-          }
+          if (q.type === "mcq") { total += 1; if (a === q.answer) score += 1; }
+          else { q.statements.forEach(function (_, idx) { total += 1; if (a && a[idx] === q.answer[idx]) score += 1; }); }
         });
         const pct = total > 0 ? Math.round((score / total) * 100) : 0;
         state.submitted[subj.id] = { score: score, total: total, pct: pct, timeSec: state.examElapsed };
@@ -1318,10 +1088,8 @@
       function renderQuiz() {
         const subj = getCurrentSubject();
         document.getElementById("quiz-subj-title").textContent = subj.emoji + " " + subj.name;
-
         const isExam = state.mode === "exam";
         const isSubmitted = Boolean(state.submitted[subj.id]);
-
         document.getElementById("mode-study-btn").classList.toggle("active", !isExam);
         document.getElementById("mode-exam-btn").classList.toggle("active", isExam);
         document.getElementById("view-single-btn").classList.toggle("active", state.view === "single");
@@ -1329,23 +1097,14 @@
 
         const timerEl = document.getElementById("exam-timer");
         const submitBtn = document.getElementById("submit-btn");
-        if (isExam && !isSubmitted) {
-          timerEl.classList.remove("hidden");
-          timerEl.textContent = formatTime(state.examElapsed);
-          submitBtn.classList.remove("hidden");
-        } else {
-          timerEl.classList.add("hidden");
-          submitBtn.classList.add("hidden");
-        }
+        if (isExam && !isSubmitted) { timerEl.classList.remove("hidden"); timerEl.textContent = formatTime(state.examElapsed); submitBtn.classList.remove("hidden"); }
+        else { timerEl.classList.add("hidden"); submitBtn.classList.add("hidden"); }
 
         const banner = document.getElementById("result-banner");
         if (isExam && isSubmitted) {
           const res = state.submitted[subj.id];
           banner.classList.remove("hidden");
-          banner.innerHTML =
-            '<div><strong>Kết quả: ' + res.score + '/' + res.total + ' ý đúng (' + res.pct + '%)</strong>' +
-            '<div class="result-sub">Thời gian làm bài: ' + formatTime(res.timeSec) + '</div></div>' +
-            '<button id="retake-btn" class="nav-btn primary" type="button">Làm lại</button>';
+          banner.innerHTML = '<div><strong>Kết quả: ' + res.score + '/' + res.total + ' ý đúng (' + res.pct + '%)</strong><div class="result-sub">Thời gian làm bài: ' + formatTime(res.timeSec) + '</div></div><button id="retake-btn" class="nav-btn primary" type="button">Làm lại</button>';
           document.getElementById("retake-btn").addEventListener("click", function () {
             delete state.submitted[subj.id];
             subj.questions.forEach(function (q) { delete state.answers[q.id]; });
@@ -1354,14 +1113,11 @@
             saveState();
             renderQuiz();
           });
-        } else {
-          banner.classList.add("hidden");
-        }
+        } else { banner.classList.add("hidden"); }
 
         const list = getFilteredQuestions();
         const container = document.getElementById("question-container");
         container.innerHTML = "";
-
         if (list.length === 0) {
           container.innerHTML = '<div class="empty-msg">Không có câu hỏi nào thuộc bộ lọc này.</div>';
           document.getElementById("nav-count").textContent = "0/0";
@@ -1369,118 +1125,60 @@
           document.getElementById("next-btn").disabled = true;
           return;
         }
-
         if (state.currentIndex >= list.length) state.currentIndex = list.length - 1;
         if (state.currentIndex < 0) state.currentIndex = 0;
-
         const toRender = state.view === "single" ? [list[state.currentIndex]] : list;
 
         toRender.forEach(function (q, renderIdx) {
           const card = document.createElement("article");
           card.className = "q-card";
           const displayNum = state.view === "single" ? state.currentIndex + 1 : renderIdx + 1;
-
-          const header = document.createElement("div");
-          header.className = "q-part";
-          header.innerHTML = '<span>' + q.part + '</span><span>' + displayNum + '/' + list.length + '</span>';
-          card.appendChild(header);
-
-          if (q.passage) {
-            const p = document.createElement("div");
-            p.className = "q-passage";
-            p.textContent = q.passage;
-            card.appendChild(p);
-          }
-
-          if (q.svg) {
-            const sw = document.createElement("div");
-            sw.className = "q-svg-wrap";
-            sw.innerHTML = q.svg;
-            card.appendChild(sw);
-          }
-
-          const qt = document.createElement("div");
-          qt.className = "q-text";
-          qt.innerHTML = q.question;
-          card.appendChild(qt);
+          card.innerHTML = '<div class="q-part"><span>' + q.part + '</span><span>' + displayNum + '/' + list.length + '</span></div>';
+          if (q.passage) { const p = document.createElement("div"); p.className = "q-passage"; p.textContent = q.passage; card.appendChild(p); }
+          if (q.svg) { const sw = document.createElement("div"); sw.className = "q-svg-wrap"; sw.innerHTML = q.svg; card.appendChild(sw); }
+          const qt = document.createElement("div"); qt.className = "q-text"; qt.innerHTML = q.question; card.appendChild(qt);
 
           const userAns = state.answers[q.id];
           const reveal = !isExam || isSubmitted;
 
           if (q.type === "mcq") {
-            const optsWrap = document.createElement("div");
-            optsWrap.className = "options-list";
+            const optsWrap = document.createElement("div"); optsWrap.className = "options-list";
             ["A", "B", "C", "D"].forEach(function (key) {
-              const btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "opt-btn";
+              const btn = document.createElement("button"); btn.type = "button"; btn.className = "opt-btn";
               if (userAns) {
-                if (reveal) {
-                  if (key === q.answer) btn.classList.add("correct");
-                  else if (key === userAns) btn.classList.add("wrong");
-                } else if (key === userAns) {
-                  btn.classList.add("selected");
-                }
+                if (reveal) { if (key === q.answer) btn.classList.add("correct"); else if (key === userAns) btn.classList.add("wrong"); }
+                else if (key === userAns) btn.classList.add("selected");
               }
               btn.innerHTML = '<span class="opt-key">' + key + '.</span><span>' + q.options[key] + '</span>';
-              btn.addEventListener("click", function () {
-                if (isExam && isSubmitted) return;
-                state.answers[q.id] = key;
-                saveState();
-                renderQuiz();
-              });
+              btn.addEventListener("click", function () { if (isExam && isSubmitted) return; state.answers[q.id] = key; saveState(); renderQuiz(); });
               optsWrap.appendChild(btn);
             });
             card.appendChild(optsWrap);
-
             if (reveal && userAns) {
-              const exp = document.createElement("div");
-              exp.className = "explanation-box";
-              const isOk = userAns === q.answer;
-              exp.innerHTML =
-                '<div class="exp-title">' + (isOk ? "✓ Chính xác! " : "✗ Sai (Đáp án đúng: " + q.answer + "). ") + '💡 Giải thích:</div>' +
-                '<div>' + q.explanation + '</div>';
+              const exp = document.createElement("div"); exp.className = "explanation-box";
+              exp.innerHTML = '<div class="exp-title">' + (userAns === q.answer ? "✓ Chính xác! " : "✗ Sai (Đáp án đúng: " + q.answer + "). ") + '💡 Giải thích:</div><div>' + q.explanation + '</div>';
               card.appendChild(exp);
             }
           } else {
             const tfAnsObj = userAns || {};
             let anyPicked = false;
             q.statements.forEach(function (stmt, sIdx) {
-              const row = document.createElement("div");
-              row.className = "tf-row";
+              const row = document.createElement("div"); row.className = "tf-row";
               const picked = tfAnsObj[sIdx];
               if (typeof picked === "boolean") anyPicked = true;
-
-              const stEl = document.createElement("div");
-              stEl.className = "tf-stmt";
-              stEl.innerHTML = stmt;
-              row.appendChild(stEl);
-
-              const btns = document.createElement("div");
-              btns.className = "tf-btns";
+              row.innerHTML = '<div class="tf-stmt">' + stmt + '</div>';
+              const btns = document.createElement("div"); btns.className = "tf-btns";
               [true, false].forEach(function (val) {
-                const b = document.createElement("button");
-                b.type = "button";
-                b.className = "tf-btn";
-                b.textContent = val ? "Đúng" : "Sai";
-                if (picked === val) {
-                  if (reveal) {
-                    b.classList.add(val === q.answer[sIdx] ? "correct" : "wrong");
-                  } else {
-                    b.classList.add("selected");
-                  }
-                }
+                const b = document.createElement("button"); b.type = "button"; b.className = "tf-btn"; b.textContent = val ? "Đúng" : "Sai";
+                if (picked === val) b.classList.add(reveal ? (val === q.answer[sIdx] ? "correct" : "wrong") : "selected");
                 b.addEventListener("click", function () {
                   if (isExam && isSubmitted) return;
                   if (!state.answers[q.id]) state.answers[q.id] = {};
-                  state.answers[q.id][sIdx] = val;
-                  saveState();
-                  renderQuiz();
+                  state.answers[q.id][sIdx] = val; saveState(); renderQuiz();
                 });
                 btns.appendChild(b);
               });
               row.appendChild(btns);
-
               if (reveal && typeof picked === "boolean") {
                 const fb = document.createElement("div");
                 const ok = picked === q.answer[sIdx];
@@ -1490,15 +1188,12 @@
               }
               card.appendChild(row);
             });
-
             if (reveal && anyPicked) {
-              const exp = document.createElement("div");
-              exp.className = "explanation-box";
+              const exp = document.createElement("div"); exp.className = "explanation-box";
               exp.innerHTML = '<div class="exp-title">💡 Lời giải chi tiết:</div><div>' + q.explanation + '</div>';
               card.appendChild(exp);
             }
           }
-
           container.appendChild(card);
         });
 
@@ -1508,82 +1203,27 @@
       }
 
       document.addEventListener("DOMContentLoaded", function () {
-        loadState();
-        applyTheme();
-        renderHome();
-
+        loadState(); applyTheme(); renderHome();
         document.getElementById("theme-toggle-home").addEventListener("click", toggleTheme);
         document.getElementById("theme-toggle-quiz").addEventListener("click", toggleTheme);
         document.getElementById("back-home-btn").addEventListener("click", backToHome);
-
-        document.getElementById("mode-study-btn").addEventListener("click", function () {
-          state.mode = "study";
-          stopTimer();
-          saveState();
-          renderQuiz();
-        });
-
-        document.getElementById("mode-exam-btn").addEventListener("click", function () {
-          state.mode = "exam";
-          if (!state.submitted[state.subjectId]) {
-            state.examElapsed = 0;
-            startTimer();
-          }
-          saveState();
-          renderQuiz();
-        });
-
-        document.getElementById("filter-select").addEventListener("change", function (e) {
-          state.filter = e.target.value;
-          state.currentIndex = 0;
-          renderQuiz();
-        });
-
-        document.getElementById("view-single-btn").addEventListener("click", function () {
-          state.view = "single";
-          renderQuiz();
-        });
-
-        document.getElementById("view-all-btn").addEventListener("click", function () {
-          state.view = "all";
-          renderQuiz();
-        });
-
-        document.getElementById("prev-btn").addEventListener("click", function () {
-          if (state.currentIndex > 0) {
-            state.currentIndex -= 1;
-            renderQuiz();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }
-        });
-
-        document.getElementById("next-btn").addEventListener("click", function () {
-          const list = getFilteredQuestions();
-          if (state.currentIndex < list.length - 1) {
-            state.currentIndex += 1;
-            renderQuiz();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }
-        });
-
+        document.getElementById("mode-study-btn").addEventListener("click", function () { state.mode = "study"; stopTimer(); saveState(); renderQuiz(); });
+        document.getElementById("mode-exam-btn").addEventListener("click", function () { state.mode = "exam"; if (!state.submitted[state.subjectId]) { state.examElapsed = 0; startTimer(); } saveState(); renderQuiz(); });
+        document.getElementById("filter-select").addEventListener("change", function (e) { state.filter = e.target.value; state.currentIndex = 0; renderQuiz(); });
+        document.getElementById("view-single-btn").addEventListener("click", function () { state.view = "single"; renderQuiz(); });
+        document.getElementById("view-all-btn").addEventListener("click", function () { state.view = "all"; renderQuiz(); });
+        document.getElementById("prev-btn").addEventListener("click", function () { if (state.currentIndex > 0) { state.currentIndex -= 1; renderQuiz(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+        document.getElementById("next-btn").addEventListener("click", function () { const list = getFilteredQuestions(); if (state.currentIndex < list.length - 1) { state.currentIndex += 1; renderQuiz(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
         document.getElementById("clear-btn").addEventListener("click", function () {
           const subj = getCurrentSubject();
           subj.questions.forEach(function (q) { delete state.answers[q.id]; });
           delete state.submitted[subj.id];
-          if (state.mode === "exam") {
-            state.examElapsed = 0;
-            startTimer();
-          }
-          saveState();
-          renderQuiz();
+          if (state.mode === "exam") { state.examElapsed = 0; startTimer(); }
+          saveState(); renderQuiz();
         });
-
-        document.getElementById("submit-btn").addEventListener("click", function () {
-          gradeSubject(getCurrentSubject());
-        });
+        document.getElementById("submit-btn").addEventListener("click", function () { gradeSubject(getCurrentSubject()); });
       });
     })();
   </script>
 </body>
 </html>
-```
