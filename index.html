@@ -1,14 +1,16 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ôn Tập Cuối Kì 1 – Lớp 11 (279 Câu)</title>
+  <title>Ôn Tập Cuối Kì 1 – Lớp 11 (341 Câu)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0b1120;
       --bg-elev: #111827;
       --card: #161f33;
@@ -32,6 +34,7 @@
     }
 
     body.light {
+      color-scheme: light;
       --bg: #f1f5f9;
       --bg-elev: #ffffff;
       --card: #ffffff;
@@ -89,8 +92,9 @@
     .frac > .num { padding: 0 3px 2px; text-align: center; }
     .frac > .den { border-top: 1.5px solid currentColor; padding: 2px 3px 0; text-align: center; }
 
-    .home-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 14px; }
-    .home-title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .home-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 14px; gap: 8px; }
+    .home-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .home-title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .icon-btn {
       width: 38px;
@@ -120,7 +124,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 148px;
+      min-height: 152px;
       cursor: pointer;
       box-shadow: var(--shadow);
       transition: transform 0.14s ease, background 0.15s ease;
@@ -138,7 +142,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--muted);
       gap: 4px;
@@ -148,11 +152,63 @@
     .subj-status.done { color: var(--ok); }
     .subj-status.doing { color: var(--primary); }
 
+    .deck-subtitle {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 2px 12px;
+    }
+    .deck-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .deck-card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: 16px;
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, background 0.15s ease;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .deck-card:hover { background: var(--card-hover); }
+    .deck-card:active { transform: scale(0.985); }
+    .deck-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .deck-body { flex: 1; min-width: 0; }
+    .deck-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .deck-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+    .deck-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+    .deck-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .deck-arrow { font-size: 1.2rem; color: var(--muted); flex-shrink: 0; }
+
     #quiz-screen .container { padding: 8px 10px 78px; }
     .quiz-topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding-bottom: 8px; }
     .quiz-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .quiz-header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .quiz-subj-title { font-size: 0.98rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .quiz-subj-title { font-size: 0.96rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .control-bar {
       display: flex;
@@ -241,16 +297,22 @@
       gap: 6px;
     }
     .q-passage {
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--muted);
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
       white-space: pre-line;
-      max-height: 150px;
+      max-height: 190px;
       overflow-y: auto;
+      line-height: 1.55;
+    }
+    .q-passage u {
+      color: var(--text);
+      text-decoration-color: var(--primary);
+      text-underline-offset: 2px;
     }
     .q-svg-wrap {
       background: var(--svg-bg);
@@ -373,12 +435,26 @@
     </div>
   </section>
 
+  <section id="deck-screen" class="hidden">
+    <div class="container">
+      <header class="home-header">
+        <div class="home-header-left">
+          <button id="back-from-deck-btn" class="icon-btn" type="button" aria-label="Quay lại chọn môn">←</button>
+          <div id="deck-subj-title" class="home-title">🇬🇧 Tiếng Anh 11</div>
+        </div>
+        <button id="theme-toggle-deck" class="icon-btn" type="button" aria-label="Đổi chế độ Sáng/Tối">🌗</button>
+      </header>
+      <p class="deck-subtitle">Chọn phần muốn ôn tập hoặc thi thử:</p>
+      <div id="deck-list" class="deck-list"></div>
+    </div>
+  </section>
+
   <section id="quiz-screen" class="hidden">
     <div class="container">
       <div class="quiz-topbar">
         <header class="quiz-header">
           <div class="quiz-header-left">
-            <button id="back-home-btn" class="icon-btn" type="button" aria-label="Quay lại chọn môn">←</button>
+            <button id="back-from-quiz-btn" class="icon-btn" type="button" aria-label="Quay lại">←</button>
             <div id="quiz-subj-title" class="quiz-subj-title">Tiếng Anh 11</div>
           </div>
           <button id="theme-toggle-quiz" class="icon-btn" type="button" aria-label="Đổi chế độ Sáng/Tối">🌗</button>
@@ -389,7 +465,7 @@
             <button id="mode-exam-btn" class="seg-btn" type="button">Thi thử</button>
           </div>
           <span id="exam-timer" class="timer-pill hidden">00:00</span>
-          <select id="filter-select" class="ctrl-select" aria-label="Lọc dạng câu hỏi">
+          <select id="filter-select" class="ctrl-select hidden" aria-label="Lọc dạng câu hỏi">
             <option value="all">Tất cả</option>
             <option value="mcq">Trắc nghiệm</option>
             <option value="tf">Đúng/Sai</option>
@@ -417,10 +493,25 @@
   </section>
 
   <script>
+    window.__quizErrShown = false;
+    window.addEventListener("error", function (e) {
+      if (window.__quizErrShown) return;
+      window.__quizErrShown = true;
+      var g = document.getElementById("subject-grid");
+      if (g) {
+        g.innerHTML =
+          '<div style="grid-column:1/-1;padding:14px;border:1px solid #ef4444;border-radius:12px;color:#fecaca;background:#450a0a;font-size:13px;white-space:pre-wrap;">' +
+          'Lỗi JS: ' + (e.message || "Unknown") + ' (dòng ' + (e.lineno || "?") + ')' +
+          '</div>';
+      }
+    });
+  </script>
+
+  <script>
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "lop11_ontap_279_svg_frac_v1";
+      var STORAGE_KEY = "lop11_ontap_341_cn_tf_v4";
 
       function frac(num, den) {
         return '<span class="frac"><span class="num">' + num + '</span><span class="den">' + den + '</span></span>';
@@ -428,7 +519,7 @@
 
       function svgLy9() {
         return (
-          '<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị x-t biên độ 4 cm">' +
+          '<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị dao động x-t biên độ 4 cm">' +
             '<defs><marker id="arr1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--svg-axis)"/></marker></defs>' +
             '<line x1="48" y1="30" x2="335" y2="30" stroke="var(--svg-grid)" stroke-dasharray="4,3" stroke-width="1"/>' +
             '<line x1="48" y1="120" x2="335" y2="120" stroke="var(--svg-grid)" stroke-dasharray="4,3" stroke-width="1"/>' +
@@ -576,14 +667,14 @@
         };
       }
 
-      function buildTiengAnh() {
-        const qs = [];
-        const p1 = [
+      function buildEnglishDeCuong() {
+        var qs = [];
+        var p1 = [
           ["I _____ about applying for the ASEAN Youth Volunteer Programme, but I haven't made a final decision yet.", ["think", "am thinking", "thought", "have thought"], "B", "'think' mang nghĩa cân nhắc/suy nghĩ (hành động tạm thời) → dùng hiện tại tiếp diễn 'am thinking'."],
           ["The students _____ a great time at the cultural exchange event, so they don't want to leave.", ["have", "are have", "having", "are having"], "D", "'have a great time' diễn tả trải nghiệm đang diễn ra → 'are having'."],
           ["I _____ that joining an ASEAN volunteer programme can help teenagers develop useful communication skills.", ["am thinking", "am think", "think", "thinking"], "C", "'think' mang nghĩa nêu quan điểm (stative verb) → hiện tại đơn 'think'."],
           ["The chef _____ the soup now to check whether it needs more salt before serving it to the guests.", ["tastes", "is tasting", "has taste", "tasting"], "B", "'taste' là hành động nếm thử đang diễn ra ('now') → 'is tasting'."],
-          ["After the long journey, the volunteers looked _____ but remained enthusiastic about participating in the campaign.", ["tiredly", "tiring", "tired", "tire"], "C", "Sau linking verb 'looked' dùng tính từ; chỉ cảm xúc con người → 'tired'."],
+          ["After the long journey, the volunteers looked _____ but remained enthusiastic about participating in the environmental campaign.", ["tiredly", "tiring", "tired", "tire"], "C", "Sau linking verb 'looked' dùng tính từ; chỉ cảm xúc con người → 'tired'."],
           ["The proposal sounds _____ because it offers practical ways to reduce plastic waste and protect the environment.", ["reasonable", "reasonably", "reason", "reasoning"], "A", "Sau linking verb 'sounds' dùng tính từ → 'reasonable'."],
           ["Although Mai was nervous at first, she soon felt _____ about speaking to the international visitors.", ["confidently", "confidence", "confident", "confide"], "C", "Sau linking verb 'felt' dùng tính từ → 'confident'."],
           ["_____ in an ASEAN volunteer programme can help teenagers develop communication and teamwork skills.", ["Taking part", "Take part", "To taking part", "Took part"], "A", "Danh động từ (Gerund) 'Taking part' làm chủ ngữ của câu."],
@@ -591,65 +682,65 @@
           ["The students apologised for _____ the meeting because their bus had broken down on the way to school.", ["not attend", "not attending", "to not attending", "didn't attend"], "B", "Giới từ 'for' + V-ing; phủ định đặt 'not' trước V-ing → 'not attending'."],
           ["Her job involves _____ with young people from different countries and cultures to organise international activities.", ["working", "work", "to work", "worked"], "A", "Cấu trúc: involve + V-ing → 'working'."],
           ["_____ the instructions carefully, Mai completed the online application without making any mistakes.", ["Followed", "Following", "To follow", "Follows"], "B", "Mệnh đề phân từ hiện tại (chủ động): Following the instructions carefully."],
-          ["The students joined the tree-planting activity, _____ more than fifty young trees around the school.", ["planting", "planted", "to plant", "plant"], "A", "Rút gọn mệnh đề chủ động diễn tả hành động đi kèm → 'planting'."],
-          ["_____ by reports of rising sea levels, local residents decided to reduce their carbon footprint.", ["Alarming", "Alarm", "Having alarm", "Alarmed"], "D", "Phân từ quá khứ (bị động/cảm xúc bị tác động): 'Alarmed by reports...'."],
-          ["_____ in open fires, household waste can release harmful gases into the atmosphere and cause air pollution.", ["Burnt", "Burning", "To burn", "Burns"], "A", "Rút gọn mệnh đề bị động (When household waste is burnt...) → 'Burnt'."],
+          ["The students joined the tree-planting activity, _____ more than fifty young trees around the school to improve the environment.", ["planting", "planted", "to plant", "plant"], "A", "Rút gọn mệnh đề chủ động diễn tả hành động đi kèm → 'planting'."],
+          ["_____ by reports of rising sea levels, local residents decided to reduce their carbon footprint and use public transport more often.", ["Alarming", "Alarm", "Having alarm", "Alarmed"], "D", "Phân từ quá khứ (bị động/cảm xúc bị tác động): 'Alarmed by reports...'."],
+          ["_____ in open fires, household waste can release harmful gases into the atmosphere and contribute to air pollution.", ["Burnt", "Burning", "To burn", "Burns"], "A", "Rút gọn mệnh đề bị động (When household waste is burnt...) → 'Burnt'."],
           ["_____ by their teacher, the students carried out a survey on energy use at home and suggested ways to save electricity.", ["Encouraging", "Encourage", "To encourage", "Encouraged"], "D", "Chủ ngữ 'the students' chịu tác động (được khích lệ) → 'Encouraged'."]
         ];
         p1.forEach(function (x, i) {
-          qs.push(makeMcq("en_p1_" + (i + 1), "PART 1. GRAMMAR (1–16)", "Question " + (i + 1) + ": " + x[0], x[1], x[2], x[3]));
+          qs.push(makeMcq("en_dc_p1_" + (i + 1), "PART 1. GRAMMAR (1–16)", "Question " + (i + 1) + ": " + x[0], x[1], x[2], x[3]));
         });
 
-        const p2 = [
-          ["Smart street lights can automatically _____ when there are no people or vehicles nearby.", ["turn off", "put off", "look after", "bring up"], "A", "'turn off' = tắt (đèn); put off = trì hoãn; look after = chăm sóc."],
-          ["The annual youth programme aims to _____ young people from ASEAN countries to share experiences.", ["take after", "look into", "bring together", "give up"], "C", "'bring together' = kết nối, tập hợp lại với nhau."],
-          ["If you want to know this year's theme, you should _____ what the organisers have announced online.", ["give away", "find out", "turn down", "take over"], "B", "'find out' = tìm hiểu, khám phá thông tin."],
-          ["Many trees are being _____ to create more farmland, which contributes to deforestation.", ["looked for", "turned off", "brought up", "cut down"], "D", "'cut down' = chặt hạ (cây)."],
+        var p2 = [
+          ["Smart street lights can automatically _____ when there are no people or vehicles nearby, helping cities save energy.", ["turn off", "put off", "look after", "bring up"], "A", "'turn off' = tắt (đèn); put off = trì hoãn; look after = chăm sóc."],
+          ["The annual youth programme aims to _____ young people from ASEAN countries so that they can share experiences and discuss regional issues.", ["take after", "look into", "bring together", "give up"], "C", "'bring together' = kết nối, tập hợp lại với nhau."],
+          ["If you want to know this year's theme, you should _____ what the organisers have announced on their official website.", ["give away", "find out", "turn down", "take over"], "B", "'find out' = tìm hiểu, khám phá thông tin."],
+          ["Many trees are being _____ to create more farmland, which contributes to deforestation and climate change.", ["looked for", "turned off", "brought up", "cut down"], "D", "'cut down' = chặt hạ (cây)."],
           ["Fossil fuels are limited natural resources and may be _____ if people continue using them carelessly.", ["used up", "taken off", "put on", "found out"], "A", "'used up' = sử dụng cạn kiệt."],
           ["ASEAN has made a major _____ to promoting peace, stability and cooperation in the region.", ["decision", "contribution", "attention", "permission"], "B", "Collocation: make a contribution to + V-ing = đóng góp vào."],
           ["Schools can organise environmental campaigns to _____ awareness of the serious effects of global warming.", ["rise", "grow", "raise", "lift"], "C", "Collocation: raise awareness of = nâng cao nhận thức về."],
-          ["To tackle climate change, countries need to _____ a balance between greenhouse gases released and removed.", ["do", "make", "take", "achieve"], "D", "Collocation: achieve a balance = đạt được sự cân bằng."],
+          ["To tackle climate change, countries need to _____ a balance between greenhouse gases released into the atmosphere and those removed from it.", ["do", "make", "take", "achieve"], "D", "Collocation: achieve a balance = đạt được sự cân bằng."],
           ["Modern technology can help city planners _____ housing problems in crowded urban areas.", ["reach", "solve", "do", "take"], "B", "Collocation: solve problems = giải quyết vấn đề."],
-          ["The use of renewable energy can significantly reduce air _____ in large cities.", ["pollution", "pollute", "polluted", "polluting"], "A", "Sau danh từ 'air' cần danh từ 'pollution' (ô nhiễm không khí)."],
+          ["The use of renewable energy can significantly reduce air _____ in large cities and improve people's quality of life.", ["pollution", "pollute", "polluted", "polluting"], "A", "Sau danh từ 'air' cần danh từ 'pollution' (ô nhiễm không khí)."],
           ["Smart sensors enable public transport systems to operate more _____, especially during rush hour.", ["efficient", "efficiency", "efficiencies", "efficiently"], "D", "Bổ nghĩa cho động từ 'operate' cần trạng từ → 'efficiently'."],
           ["Viet Nam has made a significant _____ to promoting peace and stability in the ASEAN region.", ["contribute", "contributor", "contribution", "contributing"], "C", "Sau tính từ 'significant' cần danh từ → 'contribution'."],
-          ["Applicants must be suitably _____ for the ASEAN Youth Volunteer Programme before participating.", ["qualified", "qualification", "qualify", "qualifying"], "A", "Cấu trúc: be qualified for = đủ điều kiện/năng lực cho."],
-          ["The success of the volunteer programme depends _____ the participants' commitment and teamwork.", ["at", "on", "with", "from"], "B", "Cấu trúc: depend on = phụ thuộc vào."]
+          ["Applicants must be suitably _____ for the ASEAN Youth Volunteer Programme before they can participate in its activities.", ["qualified", "qualification", "qualify", "qualifying"], "A", "Cấu trúc: be qualified for = đủ điều kiện/năng lực cho."],
+          ["The success of the volunteer programme depends _____ the participants' commitment and ability to work in teams.", ["at", "on", "with", "from"], "B", "Cấu trúc: depend on = phụ thuộc vào."],
+          ["She is particularly keen _____ participating in cultural exchanges with students from other ASEAN countries.", ["in", "to", "for", "on"], "D", "Cấu trúc: be keen on + V-ing = yêu thích/hào hứng làm gì."],
+          ["Methane is responsible _____ a significant proportion of human-caused global warming.", ["to", "of", "with", "for"], "D", "Cấu trúc: be responsible for = chịu trách nhiệm về / gây ra."]
         ];
         p2.forEach(function (x, i) {
-          qs.push(makeMcq("en_p2_" + (i + 17), "PART 2. VOCABULARY (17–30)", "Question " + (i + 17) + ": " + x[0], x[1], x[2], x[3]));
+          qs.push(makeMcq("en_dc_p2_" + (i + 17), "PART 2. VOCABULARY (17–32)", "Question " + (i + 17) + ": " + x[0], x[1], x[2], x[3]));
         });
 
-        const p3 = [
-          ["She is particularly keen _____ participating in cultural exchanges with students from other ASEAN countries.", ["in", "to", "for", "on"], "D", "Cấu trúc: be keen on + V-ing = yêu thích/hào hứng làm gì."],
-          ["Methane is responsible _____ a significant proportion of human-caused global warming.", ["to", "of", "with", "for"], "D", "Cấu trúc: be responsible for = chịu trách nhiệm về / gây ra."],
-          ["It is important for young people to take part in community activities.", ["Taking part in community activities is important only for older people.", "Organising community activities is important for young people.", "Taking part in community activities for young people is important.", "Taking part in community activities is important for young people."], "D", "Cấu trúc tương đương: It is + adj + for sb + to V = V-ing + is + adj + for sb."],
+        var p3 = [
+          ["It is important for young people to take part in community activities.", ["Taking part in community activities is important only for older people.", "Organising community activities for young people is important.", "Taking part in community activities is optional for young people.", "Taking part in community activities is important for young people."], "D", "Cấu trúc tương đương: It is + adj + for sb + to V = V-ing + is + adj + for sb."],
           ["The students suggested that they should organise a campaign to reduce plastic waste.", ["The students suggested to organise a campaign to reduce plastic waste.", "The students suggested organising a campaign to reduce plastic waste.", "The students suggested organise a campaign to reduce plastic waste.", "The students suggested that organising a campaign to reduce plastic waste."], "B", "suggest that sb should V = suggest + V-ing."],
-          ["My brother finds it enjoyable to read articles about climate change in his free time.", ["My brother enjoys to read articles about climate change in his free time.", "My brother is enjoyable reading articles about climate change.", "My brother enjoys reading articles about climate change in his free time.", "My brother enjoys read articles about climate change in his free time."], "C", "find it enjoyable to V = enjoy + V-ing."],
+          ["My brother finds it enjoyable to read articles about climate change in his free time.", ["My brother enjoys to read articles about climate change in his free time.", "My brother is enjoyable reading articles about climate change in his free time.", "My brother enjoys reading articles about climate change in his free time.", "My brother enjoys read articles about climate change in his free time."], "C", "find it enjoyable to V = enjoy + V-ing."],
           ["She apologised because she had not attended the meeting.", ["She apologised for not attending the meeting.", "She apologised to not attend the meeting.", "She apologised about not to attend the meeting.", "She apologised for not attend the meeting."], "A", "apologise for + (not) V-ing = xin lỗi vì (không) làm gì."],
-          ["It is useful for students to learn a foreign language.", ["Teaching a foreign language to students is a useful skill.", "Learning a foreign language is useful for students.", "Learning a foreign language is compulsory for all students.", "Learning a foreign language is more useful than other subjects."], "B", "It is useful for sb to V = V-ing is useful for sb."],
+          ["It is useful for students to learn a foreign language.", ["Teaching a foreign language to students is a useful skill.", "Learning a foreign language is useful for students.", "Learning a foreign language is compulsory for all students.", "Learning a foreign language is more useful than studying other subjects."], "B", "It is useful for sb to V = V-ing is useful for sb."],
           ["A key part of her job is communicating with young people from different countries.", ["Her job involves communicate with young people from different countries.", "Her job involves to communicate with young people from different countries.", "Her job involves communicating with young people from different countries.", "Her job is involve communicating with young people from different countries."], "C", "involve + V-ing = bao gồm việc làm gì."],
-          ["Because they wanted to learn more about ASEAN cultures, the students joined the exchange programme.", ["Having joined the exchange programme, the students became interested.", "Wanting to learn more about ASEAN cultures, the students joined the exchange programme.", "Wanting to learn more about ASEAN cultures, the organisers invited them.", "Joining the exchange programme, the students hoped to teach others."], "B", "Rút gọn mệnh đề nguyên nhân chủ động (Because they wanted...) → Wanting..."],
-          ["The volunteers walked along the river, collected rubbish from its banks.", ["The volunteers walked along the river, collected rubbish from its banks.", "Walking along the river, rubbish was collected from its banks.", "The volunteers walking along the river, they collected rubbish.", "The volunteers walked along the river, collecting rubbish from its banks."], "D", "Dùng phân từ hiện tại 'collecting' rút gọn hành động đồng thời."],
+          ["Because they wanted to learn more about ASEAN cultures, the students joined the exchange programme.", ["Having joined the exchange programme, the students became interested in ASEAN cultures.", "Wanting to learn more about ASEAN cultures, the organisers invited the students to join the exchange programme.", "Wanting to learn more about ASEAN cultures, the students joined the exchange programme.", "Joining the exchange programme, the students hoped to teach others about ASEAN cultures."], "C", "Rút gọn mệnh đề nguyên nhân chủ động (Because they wanted...) → Wanting..., giữ đúng chủ ngữ 'the students'."],
+          ["The volunteers walked along the river and collected rubbish from its banks.", ["The volunteers walked along the river, collected rubbish from its banks.", "Walking along the river, rubbish was collected from its banks by the volunteers.", "The volunteers walking along the river, they collected rubbish from its banks.", "The volunteers walked along the river, collecting rubbish from its banks."], "D", "Dùng phân từ hiện tại 'collecting' rút gọn hành động đồng thời."],
           ["While she was waiting for the bus, Mai read an article about global warming.", ["Waited for the bus, Mai read an article about global warming.", "Waiting for the bus, Mai read an article about global warming.", "Being waited for the bus, Mai read an article about global warming.", "While waiting for the bus, an article about global warming was read by Mai."], "B", "Rút gọn mệnh đề trạng ngữ chỉ thời gian chủ động → 'Waiting for the bus,...'."],
-          ["The city is expanding rapidly, and this is creating more traffic problems.", ["The city is expanding rapidly, creating more traffic problems.", "Expanding rapidly, more traffic problems are created by the city.", "The city expanding rapidly, it creates more traffic problems.", "The city is expanding rapidly, created more traffic problems."], "A", "Mệnh đề quan hệ không xác định rút gọn dạng chủ động → 'creating more traffic problems'."],
-          ["Because Nam knew the causes of global warming, he answered the questions confidently.", ["Having answered the questions, Nam learned about the causes.", "Knowing the causes of global warming, Nam asked the questions.", "Not knowing the causes of global warming, Nam answered confidently.", "Knowing the causes of global warming, Nam answered the questions confidently."], "D", "Rút gọn mệnh đề nguyên nhân chủ động → 'Knowing the causes...'."],
-          ["They planted trees in the school garden and hoped to make the area greener.", ["They planted trees in the school garden, hoped to make the area greener.", "They planted trees in the school garden, hoping to make the area greener.", "Planting trees in the school garden, the area was hoped to be greener.", "They planted trees in the school garden, to hoping to make the area greener."], "B", "Hành động đi kèm chủ động → ', hoping to make...'."],
-          ["Because they were worried about rising sea levels, local residents joined a climate campaign.", ["Worried about rising sea levels, local residents joined a climate campaign.", "Joining a climate campaign, local residents became worried.", "Worried about the cost of the campaign, local residents joined it.", "Worried about rising sea levels, the campaign attracted many residents."], "A", "Rút gọn mệnh đề bị động/tính từ 'Because they were worried...' → 'Worried about...'."],
-          ["When household waste is burnt in open fires, it releases harmful gases into the atmosphere.", ["Having burnt in open fires, household waste releases harmful gases.", "To be burnt in open fires, household waste releases harmful gases.", "Being burn in open fires, household waste releases harmful gases.", "Burnt in open fires, household waste releases harmful gases into the atmosphere."], "D", "Rút gọn bị động dùng V3/ed → 'Burnt in open fires,...'."],
+          ["The city is expanding rapidly, and this is creating more traffic problems.", ["The city is expanding rapidly, creating more traffic problems.", "Expanding rapidly, more traffic problems are created by the city.", "The city expanding rapidly, it creates more traffic problems.", "The city is expanding rapidly, created more traffic problems."], "A", "Mệnh đề rút gọn dạng chủ động → 'creating more traffic problems'."],
+          ["Because Nam knew the causes of global warming, he answered the questions confidently.", ["Having answered the questions, Nam learned about the causes of global warming.", "Knowing the causes of global warming, Nam asked the questions confidently.", "Not knowing the causes of global warming, Nam answered the questions confidently.", "Knowing the causes of global warming, Nam answered the questions confidently."], "D", "Rút gọn mệnh đề nguyên nhân chủ động → 'Knowing the causes...'."],
+          ["They planted trees in the school garden and hoped to make the area greener.", ["They planted trees in the school garden, hoping to make the area greener.", "They planted trees in the school garden, hoped making the area greener.", "Planting trees in the school garden, the area was hoped to be greener.", "They planted trees in the school garden, to hoping to make the area greener."], "A", "Hành động đi kèm chủ động → ', hoping to make...'."],
+          ["Because they were worried about rising sea levels, local residents joined a climate campaign.", ["Worried about rising sea levels, local residents joined a climate campaign.", "Joining a climate campaign, local residents became worried about rising sea levels.", "Worried about the cost of the climate campaign, local residents joined it.", "Worried about rising sea levels, the campaign attracted many local residents."], "A", "Rút gọn mệnh đề bị động/tính từ 'Because they were worried...' → 'Worried about...'."],
+          ["When household waste is burnt in open fires, it releases harmful gases into the atmosphere.", ["Having burnt in open fires, household waste releases harmful gases into the atmosphere.", "To be burnt in open fires, household waste releases harmful gases into the atmosphere.", "Being burn in open fires, household waste releases harmful gases into the atmosphere.", "Burnt in open fires, household waste releases harmful gases into the atmosphere."], "D", "Rút gọn bị động dùng V3/ed → 'Burnt in open fires,...'."],
           ["Because the road was damaged by heavy rain, it was closed to traffic.", ["Closed to traffic, the road was later damaged by heavy rain.", "Damaged by heavy rain, the road remained open to traffic.", "Damaged by heavy rain, the road was closed to traffic.", "Damaged by heavy rain, traffic was diverted from the road."], "C", "Chủ ngữ 'the road' bị hư hại → 'Damaged by heavy rain, the road was closed...'."],
-          ["After the students were given enough information about climate change, they began writing their report.", ["Giving enough information about climate change, the students began writing.", "Given enough information about climate change, the students began writing their report.", "Having giving enough information, the students began writing.", "To give enough information, the students began writing."], "B", "Chủ ngữ 'the students' được cung cấp thông tin (bị động) → 'Given...'."],
+          ["After the students were given enough information about climate change, they began writing their report.", ["Giving enough information about climate change, the students began writing their report.", "Given enough information about climate change, the students began writing their report.", "Having giving enough information about climate change, the students began writing their report.", "To give enough information about climate change, the students began writing their report."], "B", "Chủ ngữ 'the students' được cung cấp thông tin (bị động) → 'Given...'."],
           ["The trees which are planted along the streets help reduce air pollution.", ["The trees planted along the streets help reduce air pollution.", "The trees planting along the streets help reduce air pollution.", "The trees are planting along the streets help reduce air pollution.", "The trees to be planted along the streets help reduce air pollution."], "A", "Rút gọn mệnh đề quan hệ bị động → 'planted'."],
           ["When trees are cut down or burnt, they release carbon into the atmosphere.", ["Cutting down or burnt, trees release carbon into the atmosphere.", "Cut down or burnt, trees release carbon into the atmosphere.", "To cut down or burnt, trees release carbon into the atmosphere.", "Having cut down or burnt, trees release carbon into the atmosphere."], "B", "Chủ ngữ 'trees' bị chặt/đốt (bị động) → 'Cut down or burnt,...'."]
         ];
         p3.forEach(function (x, i) {
-          qs.push(makeMcq("en_p3_" + (i + 31), "PART 3. PREPOSITIONS & TRANSFORMATION (31–50)", "Question " + (i + 31) + ": " + x[0], x[1], x[2], x[3]));
+          qs.push(makeMcq("en_dc_p3_" + (i + 33), "PART 3. SENTENCE TRANSFORMATION (33–50)", "Question " + (i + 33) + ": " + x[0], x[1], x[2], x[3]));
         });
 
-        const passages = [
+        var passages = [
           {
             title: "Passage 1: SMART CITIES – BETTER PLACES TO LIVE",
-            text: "Smart technology: When the streets are empty at night, a smart system can (1) _____ street lights to save electricity. Waste collection teams benefit from (2) _____ that measure the level of rubbish inside bins.\nGreen living: Cities will turn unused land into parks, offering (3) _____ green space for plants and animals.\nSmart transport: To deal (4) _____ traffic jams, city dwellers will use real-time traffic information. (5) _____, cities will provide more cycle paths.",
+            text: "Smart technology: When the streets are empty at night, a smart system can (1) _____ street lights to save electricity and switch them back on when someone approaches. Waste collection teams benefit from (2) _____ that measure the level of rubbish inside bins and send the information to a central computer.\nGreen living: Cities will turn unused land into parks and create gardens on rooftops. These changes mean that cities will offer (3) _____ green space for plants and animals than they do today.\nSmart transport: To deal (4) _____ traffic jams, city dwellers will be able to use real-time traffic information to plan their journeys. Electric buses will help reduce emissions. (5) _____, cities will provide more cycle paths to encourage people to travel without using cars.",
             items: [
               ["Choose the best word for (1):", ["set up", "turn off", "turn on", "take down"], "B", "'turn off street lights' = tắt đèn đường để tiết kiệm điện."],
               ["Choose the best word for (2):", ["solar panels", "traffic lights", "digital displays", "smart sensors"], "D", "'smart sensors' = cảm biến thông minh đo mức rác trong thùng."],
@@ -660,18 +751,18 @@
           },
           {
             title: "Passage 2: FUTURE CITIES EXHIBITION",
-            text: "The Green City: Reusing materials means cities will produce (1) _____ waste than they do today.\nThe Smart City: City dwellers will save time (2) _____ they can access healthcare services online. Keen (3) _____ exploring modern city design? Learn how investment in urban (4) _____, including roads and water supply systems, can improve life. Visit the exhibition to (5) _____ what the cities of tomorrow might offer!",
+            text: "What might everyday life in the cities of tomorrow be like? Come and explore two exciting models at our exhibition.\nThe Green City: See how cities can reduce the rubbish they send to landfill by reusing materials. This means they will produce (1) _____ waste than they do today. Discover a transport system that connects buses and trains, and pedestrian zones where people can walk freely.\nThe Smart City: City dwellers will save time (2) _____ they can access healthcare services online. Booking a medical appointment, for instance, will no longer require an extra trip to a clinic. Keen (3) _____ exploring modern city design? Learn how investment in urban (4) _____, including roads, water supply systems and public transport, can improve the quality of life for city dwellers. Visit the exhibition to (5) _____ what the cities of tomorrow might offer!",
             items: [
               ["Choose the best word for (1):", ["more", "fewer", "many", "less"], "D", "'waste' không đếm được → 'less waste than' (ít rác hơn)."],
               ["Choose the best word for (2):", ["although", "unless", "because", "whereas"], "C", "'because' = bởi vì (nêu lý do tiết kiệm thời gian)."],
               ["Choose the best word for (3):", ["in", "on", "for", "with"], "B", "Cấu trúc: keen on + V-ing."],
-              ["Choose the best word for (4):", ["biodiversity", "sustainability", "livability", "infrastructure"], "D", "'urban infrastructure' = cơ sở hạ tầng đô thị (đường sá, hệ thống nước)."],
+              ["Choose the best word for (4):", ["biodiversity", "sustainability", "liveability", "infrastructure"], "D", "'urban infrastructure' = cơ sở hạ tầng đô thị (đường sá, hệ thống nước)."],
               ["Choose the best word for (5):", ["find out", "carry out", "give out", "leave out"], "A", "'find out' = tìm hiểu, khám phá."]
             ]
           },
           {
             title: "Passage 3: ASEAN YOUTH VOLUNTEER PROGRAMME",
-            text: "AYVP offers (1) _____ opportunities for young people to support local communities. Visit the AYVP website to (2) _____ information about the available projects. Applicants should be over 18. To show they are qualified (3) _____ the programme, they may need to propose a (4) _____. They may have to attend an interview in English, (5) _____ they should practise speaking English before applying.",
+            text: "The ASEAN Youth Volunteer Programme (AYVP) offers (1) _____ opportunities for young people to support local communities through projects covering eight themes. Please read the following information carefully.\nProgramme information: If you need more details, visit the AYVP website to (2) _____ information about the available projects.\nApplication requirements: Applicants should be over 18. To show that they are qualified (3) _____ the programme, they may need to propose a (4) _____. Their proposal should explain how volunteers will work with local residents over several months to solve problems and improve life in their neighbourhood.\nApplicants may have to attend an interview in English, (5) _____ they should practise speaking English before applying.",
             items: [
               ["Choose the best word for (1):", ["little", "much", "many", "every"], "C", "'opportunities' là danh từ đếm được số nhiều → 'many'."],
               ["Choose the best word for (2):", ["fill in", "give out", "leave out", "look for"], "D", "'look for information' = tìm kiếm thông tin."],
@@ -682,29 +773,29 @@
           },
           {
             title: "Passage 4: SHIP FOR SOUTHEAST ASIAN AND JAPANESE YOUTH PROGRAMME",
-            text: "On board, you can enjoy (1) _____ cultural activities. The programme aims to (2) _____ young people from different cultural backgrounds. You can take part (3) _____ discussions on current issues. (4) _____, you can still work towards common goals. These activities help you develop your (5) _____ skills.",
+            text: "Imagine travelling by ship with young people from across Southeast Asia and Japan. Would you like to represent your country on this exciting journey?\nOn board, you can enjoy (1) _____ cultural activities, including traditional music and dance. Through these shared experiences, the programme aims to (2) _____ young people from different cultural backgrounds.\nYou can take part (3) _____ discussions on current issues affecting young people. Differences in language and culture may sometimes make communication difficult. (4) _____, you can still work towards common goals. Through training, you will learn how to guide a team, assign tasks to its members and make decisions on behalf of the group. These activities help you develop your (5) _____ skills. Make new friends, discover new cultures and learn from one another!",
             items: [
               ["Choose the best word for (1):", ["much", "a variety of", "a little", "each"], "B", "'a variety of' + N số nhiều = nhiều/đa dạng."],
               ["Choose the best word for (2):", ["turn away", "split up", "bring together", "leave behind"], "C", "'bring together' = kết nối, gắn kết mọi người."],
               ["Choose the best word for (3):", ["with", "on", "for", "in"], "D", "Cấu trúc: take part in = tham gia vào."],
               ["Choose the best word for (4):", ["However", "Therefore", "For example", "In other words"], "A", "'However' = Tuy nhiên (chỉ ý tương phản)."],
-              ["Choose the best word for (5):", ["teamwork", "leadership", "communication", "problem-solving"], "B", "Câu trước nhắc tới 'guide a team, assign tasks' → kỹ năng lãnh đạo ('leadership')."]
+              ["Choose the best word for (5):", ["teamwork", "leadership", "communication", "problem-solving"], "B", "Câu trước nhắc tới 'guide a team, assign tasks, make decisions on behalf of the group' → kỹ năng lãnh đạo ('leadership')."]
             ]
           },
           {
             title: "Passage 5: FIGHTING GLOBAL WARMING – KEY AREAS OF ACTION",
-            text: "Burning coal releases (1) _____ carbon dioxide. When trees are (2) _____ to clear land for farming, stored carbon returns to the atmosphere. (3) _____, protecting forests can help slow global warming. Farming activities are partly responsible (4) _____ the release of (5) _____.",
+            text: "A warmer planet affects us all. At COP, the UN climate change conference, countries discuss ways to tackle climate change. Here are three important ways to slow global warming.\nChoose cleaner energy. Burning coal releases (1) _____ carbon dioxide and is a major source of greenhouse gas emissions. Switching to cleaner energy can reduce these emissions.\nProtect our forests. Trees absorb carbon dioxide from the atmosphere and store carbon as they grow. When trees are (2) _____ to clear land for farming, much of the stored carbon can return to the atmosphere as carbon dioxide. (3) _____, protecting forests can help slow global warming.\nReduce harmful emissions. Farming activities are partly responsible (4) _____ the release of (5) _____. This greenhouse gas is produced when cattle digest food. Over a 100-year period, one kilogram of this gas has a much greater warming effect than one kilogram of carbon dioxide.\nTogether, countries can help limit the rise in global temperatures.",
             items: [
               ["Choose the best word for (1):", ["large amounts of", "very little", "a few", "many"], "A", "'carbon dioxide' không đếm được → 'large amounts of'."],
               ["Choose the best word for (2):", ["looked after", "brought together", "planted again", "cut down"], "D", "'cut down' = bị chặt hạ."],
               ["Choose the best word for (3):", ["However", "For example", "Therefore", "In contrast"], "C", "'Therefore' = Vì vậy, do đó."],
               ["Choose the best word for (4):", ["with", "for", "to", "about"], "B", "Cấu trúc: responsible for = chịu trách nhiệm về."],
-              ["Choose the best word for (5):", ["methane", "emissions", "carbon dioxide", "coal"], "A", "Chăn nuôi gia súc thải ra khí 'methane'."]
+              ["Choose the best word for (5):", ["methane", "emissions", "carbon dioxide", "coal"], "A", "Chăn nuôi gia súc (cattle digest food) thải ra khí 'methane'."]
             ]
           },
           {
             title: "Passage 6: CLASS NOTICE – PREPARING FOR YOUR GLOBAL WARMING PRESENTATION",
-            text: "Gases that trap heat are known (1) _____ greenhouse gases. As greenhouse gas levels rise, these gases trap (2) _____ heat than before. Higher temperatures cause ice on land to melt, (3) _____ more water enters the oceans. Coal, oil and natural gas are examples of (4) _____. Many greenhouse gas emissions (5) _____ human activities.",
+            text: "In our next English lesson, you will give a presentation on global warming. Use the questions below to organise your notes from Unit 5.\nWhat are greenhouse gases? Burning fuels for energy releases carbon dioxide into the atmosphere. Gases that trap heat are known (1) _____ greenhouse gases.\nWhy is the Earth getting warmer? As greenhouse gas levels rise, these gases trap (2) _____ heat than before, causing global temperatures to rise. Higher temperatures cause ice on land to melt, (3) _____ more water enters the oceans and sea levels rise.\nWhat are the causes and effects? Coal, oil and natural gas are examples of (4) _____. Many greenhouse gas emissions (5) _____ human activities, such as burning these fuels for energy. As greenhouse gas levels rise, more heat is trapped in the atmosphere.\nBring your notes to class and be ready to explain these links in your presentation.",
             items: [
               ["Choose the best word for (1):", ["as", "with", "for", "about"], "A", "Cấu trúc: be known as = được biết đến là."],
               ["Choose the best word for (2):", ["less", "fewer", "many", "more"], "D", "'more heat than before' = nhiều nhiệt hơn trước."],
@@ -717,50 +808,140 @@
 
         passages.forEach(function (psg, pIdx) {
           psg.items.forEach(function (it, iIdx) {
-            qs.push(makeMcq("en_p4_" + (pIdx * 5 + iIdx + 1), "PART 4. CLOZE READING – " + psg.title, "Question " + (iIdx + 1) + ": " + it[0], it[1], it[2], it[3], psg.text));
+            qs.push(makeMcq("en_dc_p4_" + (pIdx * 5 + iIdx + 1), "PART 4. CLOZE READING – " + psg.title, "Question " + (iIdx + 1) + ": " + it[0], it[1], it[2], it[3], psg.text));
           });
         });
 
-        const p5Text = "As the world's population continues to grow, more people are moving to urban areas, creating traffic congestion, air pollution and housing shortages. Smart cities use modern technology to improve life. Sensors along roads collect information about traffic; they help traffic lights adjust automatically. Environmentally friendly buildings reduce energy consumption by using natural light and renewable energy, and roof gardens keep them cool. However, developing a smart city is expensive and some elderly residents may not fully benefit from technological advances without proper support.";
-        const p5 = [
+        var p5Text =
+          "As the world's population continues to grow, more and more people are moving to urban areas in search of better education and employment opportunities. However, this rapid growth has created several problems, including traffic congestion, air pollution and housing shortages. To deal with these challenges, many countries are developing smart cities that use modern technology to improve people's quality of life.\n\n" +
+          "One of the most noticeable features of smart cities is their intelligent transport systems. In some cities, sensors are installed along roads to collect information about traffic conditions. They help traffic lights adjust automatically to the number of vehicles on the road. As a result, drivers spend less time waiting at crossroads, and vehicles produce fewer harmful gases. In addition, mobile applications allow passengers to check bus schedules and plan their journeys more efficiently.\n\n" +
+          "Another important feature of smart cities is the use of environmentally friendly buildings. These buildings are designed to reduce energy consumption by making use of natural light and renewable energy sources. Some buildings also have gardens on their roofs, which help keep them cool during hot weather. Such solutions can make urban living more sustainable and comfortable.\n\n" +
+          "Despite these advantages, developing a smart city is not an easy task. Installing and maintaining advanced technology can be extremely expensive. Moreover, some elderly residents may find it difficult to use digital services. <u>Unless city authorities provide proper support, some residents may not fully benefit from technological advances.</u> Therefore, governments should offer training programmes to help people develop basic digital skills. They should also listen to residents' opinions when planning new projects. After all, the success of a smart city depends on how well it meets the needs of the people who live in it.";
+
+        var p5 = [
           ["Which of the following is NOT mentioned in paragraph 1 as a problem caused by rapid urban growth?", ["Traffic congestion", "Air pollution", "Water shortages", "Housing shortages"], "C", "Đoạn 1 chỉ nhắc tắc đường, ô nhiễm không khí, thiếu nhà ở — không nhắc 'Water shortages'."],
           ["The word 'reduce' in paragraph 3 is closest in meaning to _____.", ["decrease", "control", "measure", "replace"], "A", "'reduce' = làm giảm = 'decrease'."],
           ["The word 'sustainable' in paragraph 3 is OPPOSITE in meaning to _____.", ["economical", "wasteful", "convenient", "beneficial"], "B", "'sustainable' (bền vững) trái nghĩa với 'wasteful' (lãng phí)."],
-          ["The word 'They' in paragraph 2 refers to _____.", ["traffic lights", "transport systems", "vehicles", "sensors"], "D", "Câu trước nhắc 'sensors along roads collect info...' → 'they' chỉ 'sensors'."],
-          ["Which best paraphrases the underlined sentence in paragraph 4?", ["Residents can benefit fully without any help.", "Some residents may miss out on full benefits without adequate assistance.", "Authorities should prevent residents from using technology.", "Advances become less useful with too much support."], "B", "Nếu không có hỗ trợ phù hợp, một số cư dân có thể không hưởng lợi đầy đủ."],
-          ["According to paragraph 3, why are gardens planted on the roofs of some buildings?", ["To provide fresh vegetables.", "To increase natural light.", "To help maintain lower indoor temperatures.", "To create more outdoor space."], "C", "'keep them cool during hot weather' → giúp giữ nhiệt độ bên trong thấp hơn."],
-          ["Which of the following is the best title for the passage?", ["Smart Cities: Benefits and Challenges", "The Growing Demand for Urban Housing", "Modern Technology in Public Transport", "The Importance of Digital Skills in Education"], "A", "Bài viết nêu cả lợi ích (giao thông, tòa nhà xanh) và thách thức (chi phí, người cao tuổi)."],
-          ["Which of the following is TRUE according to the passage?", ["Smart transport completely eliminates traffic jams.", "Green buildings depend entirely on renewable energy.", "Elderly residents are unwilling to learn digital services.", "Residents' opinions should be considered when developing urban projects."], "D", "Câu cuối: 'governments should also listen to residents' opinions...'."]
+          ["The word 'They' in paragraph 2 refers to _____.", ["traffic lights", "transport systems", "vehicles", "sensors"], "D", "Câu trước nhắc 'sensors are installed along roads...' → 'They' chỉ 'sensors'."],
+          ["Which of the following best paraphrases the underlined sentence in paragraph 4?", ["Residents can benefit fully from new technology without any help from local authorities.", "Some residents may miss out on the full benefits of new technology without adequate assistance.", "City authorities should prevent residents from using technology until they receive proper training.", "Technological advances may become less useful when city authorities provide too much support."], "B", "Nếu chính quyền không hỗ trợ phù hợp, một số cư dân có thể không hưởng lợi đầy đủ."],
+          ["According to paragraph 3, why are gardens planted on the roofs of some buildings?", ["To provide residents with fresh vegetables.", "To increase the amount of natural light.", "To help maintain lower indoor temperatures.", "To create more space for outdoor activities."], "C", "'help keep them cool during hot weather' → giúp giữ nhiệt độ bên trong thấp hơn."],
+          ["Which of the following is the best title for the passage?", ["Smart Cities: Benefits and Challenges", "The Growing Demand for Urban Housing", "Modern Technology in Public Transport", "The Importance of Digital Skills in Education"], "A", "Bài viết nêu cả lợi ích (giao thông thông minh, tòa nhà xanh) và thách thức (chi phí, người lớn tuổi)."],
+          ["Which of the following is TRUE according to the passage?", ["Smart transport systems completely eliminate traffic congestion in urban areas.", "Environmentally friendly buildings depend entirely on renewable energy sources.", "Elderly residents are generally unwilling to learn how to use digital services.", "Residents' opinions should be considered when developing new urban projects."], "D", "Đoạn cuối: 'They should also listen to residents' opinions when planning new projects.'"]
         ];
         p5.forEach(function (x, i) {
-          qs.push(makeMcq("en_p5_" + (i + 1), "PART 5. READING – SMART CITIES (1–8)", "Question " + (i + 1) + ": " + x[0], x[1], x[2], x[3], p5Text));
+          qs.push(makeMcq("en_dc_p5_" + (i + 1), "PART 5. READING – SMART CITIES (1–8)", "Question " + (i + 1) + ": " + x[0], x[1], x[2], x[3], p5Text));
         });
 
-        const p6 = [
-          ["a. Mai: Really? I hope there will be fewer traffic jams then.\nb. Mai: Do you think people will travel in flying cars in the future?\nc. Nam: I'm not sure, but I think self-driving cars will become more popular.", ["a–b–c", "c–b–a", "b–c–a", "a–c–b"], "C", "b (đặt câu hỏi) → c (Nam trả lời) → a (Mai phản hồi 'Really?')."],
-          ["a. Lan: I'm certain they will. They can help reduce air pollution and save energy.\nb. Minh: That's true. But do you think everyone will be able to afford one?\nc. Lan: I'm not so sure about that. They may still be too expensive.\nd. Minh: Do you think electric cars will become more common in future cities?", ["d–a–b–c", "d–c–b–a", "b–a–d–c", "b–c–d–a"], "A", "d (hỏi) → a (trả lời) → b (hỏi tiếp) → c (phản hồi)."],
+        var p6 = [
+          ["a. Mai: Really? I hope there will be fewer traffic jams then.\nb. Mai: Do you think people will travel in flying cars in the future?\nc. Nam: I'm not sure, but I think self-driving cars will become more popular.", ["b–a–c", "c–b–a", "b–c–a", "a–c–b"], "C", "b (đặt câu hỏi) → c (Nam trả lời) → a (Mai phản hồi 'Really?')."],
+          ["a. Lan: I'm certain they will. They can help reduce air pollution and save energy.\nb. Minh: That's true. But do you think everyone will be able to afford one?\nc. Lan: I'm not so sure about that. They may still be too expensive for some people.\nd. Minh: Do you think electric cars will become more common in future cities?", ["d–a–b–c", "d–c–b–a", "b–a–d–c", "b–c–d–a"], "A", "d (hỏi) → a (trả lời) → b (hỏi tiếp) → c (phản hồi)."],
           ["a. Hoa: Thank you, Tom. My grandmother taught me how to make them.\nb. Tom: Wow! These Vietnamese spring rolls are delicious. You're a great cook!\nc. Tom: That's wonderful! Could you teach me how to make them sometime?", ["a–b–c", "b–c–a", "c–a–b", "b–a–c"], "D", "b (khen ngợi) → a (cảm ơn) → c (ngỏ ý học làm)."],
-          ["a. Phong: I particularly liked the way you introduced the traditional festivals of ASEAN countries.\nb. Mai: Thanks! I spent nearly a week preparing for it.\nc. Phong: You gave an excellent presentation on ASEAN this morning, Mai!\nd. Mai: I'm glad you enjoyed that part. I found those festivals really interesting, too.", ["a–b–c–d", "c–b–a–d", "c–d–a–b", "a–d–c–b"], "B", "c (khen bài thuyết trình) → b (cảm ơn) → a (nhấn mạnh phần thích) → d (phản hồi)."],
-          ["a. Nam: You'd better not do that. Burning leaves releases harmful gases.\nb. Lan: Thanks for warning me. I'll use them to make compost instead.\nc. Lan: There are a lot of dry leaves in our garden. I'm going to burn them this afternoon.", ["c–a–b", "a–c–b", "c–b–a", "b–a–c"], "A", "c (Lan nêu dự định) → a (Nam khuyên) → b (Lan cảm ơn)."],
-          ["a. Lucy: Because they consume a lot of electricity...\nb. Peter: Oh, I see. I'll make sure I turn them off before leaving.\nc. Lucy: Peter, you shouldn't leave the lights and AC on...\nd. Peter: Really? Why is that such a serious problem?", ["d–a–c–b", "c–a–d–b", "c–d–a–b", "d–c–a–b"], "C", "c (nhắc nhở) → d (hỏi tại sao) → a (giải thích) → b (hiểu và tiếp thu)."]
+          ["a. Phong: I particularly liked the way you introduced the traditional festivals of ASEAN countries.\nb. Mai: Thanks! I spent nearly a week preparing for it.\nc. Phong: You gave an excellent presentation on ASEAN this morning, Mai!\nd. Mai: I'm glad you enjoyed that part. I found those festivals really interesting, too.", ["a–b–c–d", "c–b–a–d", "c–d–a–b", "a–d–c–b"], "B", "c (khen bài thuyết trình) → b (cảm ơn) → a (nhấn mạnh phần thích) → d (phản hồi). (Lưu ý: đề gốc gõ nhầm B thành d-b-a-d, đúng là c-b-a-d)."],
+          ["a. Nam: You'd better not do that. Burning leaves releases harmful gases into the atmosphere.\nb. Lan: Thanks for warning me. I'll use them to make compost instead.\nc. Lan: There are a lot of dry leaves in our garden. I'm going to burn them this afternoon.", ["c–a–b", "a–c–b", "c–b–a", "b–a–c"], "A", "c (Lan nêu dự định) → a (Nam khuyên) → b (Lan cảm ơn)."],
+          ["a. Lucy: Because they consume a lot of electricity, and producing electricity from fossil fuels contributes to global warming.\nb. Peter: Oh, I see. I'll make sure I turn them off before leaving the room.\nc. Lucy: Peter, you shouldn't leave the lights and the air conditioner on when there's nobody in the classroom.\nd. Peter: Really? Why is that such a serious problem?", ["d–a–c–b", "c–a–d–b", "c–d–a–b", "d–c–a–b"], "C", "c (nhắc nhở) → d (hỏi tại sao) → a (giải thích) → b (hiểu và tiếp thu)."]
         ];
         p6.forEach(function (x, i) {
-          qs.push(makeMcq("en_p6_" + (i + 1), "PART 6. CONVERSATIONS (1–6)", "Question " + (i + 1) + ": Put the lines in the correct order:\n" + x[0], x[1], x[2], x[3]));
+          qs.push(makeMcq("en_dc_p6_" + (i + 1), "PART 6. CONVERSATIONS (1–6)", "Question " + (i + 1) + ": Choose the correct order:\n" + x[0], x[1], x[2], x[3]));
         });
 
+        return qs;
+      }
+
+      function buildEnglishGrammar() {
+        var items = [
+          ["The population of this smart city _____ rapidly, so the local government is investing in more public facilities.", ["is seeming to increase", "seems to be increasing", "is seeming increasing", "seems increasing"], "B", "'seem' là động từ trạng thái (stative verb) không dùng tiếp diễn; cấu trúc: seem to be + V-ing → 'seems to be increasing'."],
+          ["More and more young people _____ in eco-friendly neighbourhoods because they care about environmental protection.", ["are preferring to live", "prefer living", "are preferring living", "preferring to live"], "B", "'prefer' là stative verb không chia tiếp diễn → 'prefer living'."],
+          ["The new public transport system _____ much more efficient since the city introduced AI technology.", ["is becoming", "becomes", "is being", "has become being"], "A", "Diễn tả sự thay đổi/xu hướng đang ngày càng rõ rệt → 'is becoming' (các phương án còn lại sai ngữ pháp hoặc không hợp nghĩa)."],
+          ["The city authorities _____ that smart technology will help reduce traffic congestion.", ["are believing", "believe", "are believe", "believing"], "B", "'believe' là stative verb chỉ quan điểm/niềm tin → hiện tại đơn 'believe'."],
+          ["The number of electric vehicles on the roads _____ steadily as more charging stations become available.", ["is increasing", "increases being", "is seeming to increase", "seem increasing"], "A", "Xu hướng đang tăng dần đều → hiện tại tiếp diễn 'is increasing'."],
+          ["The air quality in this industrial area _____ worse despite the government's efforts to reduce emissions.", ["is smelling", "smells", "is being smelled", "smell"], "B", "'smell' là linking verb (có mùi) + tính từ; chủ ngữ 'air quality' số ít → 'smells'."],
+          ["This newly developed residential area _____ increasingly attractive to young professionals.", ["is looking", "looks", "is seeming", "is appearing to be"], "B", "'look' là linking verb (trông có vẻ) + tính từ 'attractive' → 'looks'."],
+          ["The city council _____ a new policy to encourage residents to use renewable energy.", ["is considering", "considers being", "is knowing", "is understanding"], "A", "'consider' mang nghĩa 'đang cân nhắc/xem xét' (action verb) → dùng tiếp diễn 'is considering'."],
+          ["The construction workers _____ a new underground railway line at the moment to improve urban mobility.", ["build", "are building", "are belonging to", "are seeming to build"], "B", "Dấu hiệu 'at the moment' → hiện tại tiếp diễn 'are building'."],
+          ["Although the city _____ environmentally friendly, its rapid industrial development is causing serious pollution.", ["is appearing", "appears", "is seeming", "is being appeared"], "B", "'appear' mang nghĩa 'có vẻ như' (linking verb) → chia hiện tại đơn 'appears'."],
+          ["The number of people using autonomous vehicles _____ higher every year.", ["is becoming", "becomes being", "is seeming", "is staying to be"], "A", "Sự biến đổi tăng dần theo từng năm → 'is becoming'."],
+          ["Many experts _____ that artificial intelligence will play a significant role in managing future cities.", ["are thinking", "think", "are knowing", "thinking"], "B", "'think' mang nghĩa nêu quan điểm (stative verb) → 'think'."],
+          ["The new smart lighting system _____ automatically when it detects movement, helping the city save electricity.", ["is turning on", "turns on", "is belonging", "is consisting"], "B", "Quy luật/cơ chế hoạt động tự động thường xuyên → hiện tại đơn 'turns on'."],
+          ["The cost of living in this metropolitan area _____ increasingly expensive for low-income families.", ["is becoming", "becomes being", "is seeming", "is feeling"], "A", "Xu hướng đang trở nên đắt đỏ hơn → 'is becoming'."],
+          ["More residents _____ whether the government's smart city project will actually improve their quality of life.", ["are wondering", "wonder usually", "are knowing", "are believing"], "A", "'wonder' có thể dùng tiếp diễn diễn tả quá trình đang diễn ra/tăng dần; B sai vị trí trạng từ 'usually', C và D sai vì stative verbs."],
+          ["_____ with people from different ASEAN countries helps young people develop intercultural communication skills.", ["Communicate", "Communicating", "To communicating", "Communicated"], "B", "Danh động từ (Gerund) 'Communicating' làm chủ ngữ của câu."],
+          ["Many Vietnamese students are interested in _____ volunteer programmes organised by ASEAN youth organisations.", ["participate in", "participating in", "to participate in", "participated in"], "B", "Cấu trúc: be interested in + V-ing → 'participating in'."],
+          ["_____ cultural diversity is essential for maintaining peace and cooperation among ASEAN member states.", ["Respect", "Respected", "Respecting", "To respecting"], "C", "Danh động từ 'Respecting' làm chủ ngữ."],
+          ["The ASEAN Youth Programme encourages young people to consider _____ in community development activities.", ["involving", "involve", "to involving", "being involved"], "D", "Sau 'consider' dùng V-ing; cụm bị động nghĩa 'tham gia vào' là 'be involved in' → 'being involved'."],
+          ["_____ English fluently can provide Vietnamese students with more opportunities to work in international environments.", ["Speak", "Speaking", "Spoken", "To speaking"], "B", "Danh động từ 'Speaking' làm chủ ngữ."],
+          ["The organisation focuses on _____ educational opportunities for disadvantaged children in rural areas.", ["provide", "providing", "to provide", "provided"], "B", "Sau giới từ 'on' (focus on) dùng V-ing → 'providing'."],
+          ["_____ different cultures allows tourists to gain a deeper understanding of ASEAN's rich heritage.", ["Explore", "Explored", "Exploring", "To exploring"], "C", "Danh động từ 'Exploring' làm chủ ngữ."],
+          ["The government has considered _____ more international exchange programmes to strengthen regional cooperation.", ["organise", "organising", "to organising", "organised"], "B", "Cấu trúc: consider + V-ing → 'organising'."],
+          ["_____ part in international conferences gives students valuable experience in expressing their opinions.", ["Take", "Taking", "Taken", "To taking"], "B", "Danh động từ 'Taking' làm chủ ngữ (Taking part in...)."],
+          ["Some ASEAN countries have discussed _____ their cooperation in environmental protection and sustainable development.", ["strengthen", "to strengthen", "strengthening", "strengthened"], "C", "Cấu trúc: discuss + V-ing → 'strengthening'."],
+          ["One effective way to promote tourism in Viet Nam is _____ traditional festivals and cultural events.", ["preserve", "preserving", "preserved", "to preserving"], "B", "Danh động từ 'preserving' làm bổ ngữ sau động từ 'is'."],
+          ["The students avoided _____ negative stereotypes about people from other cultures during their presentation.", ["make", "making", "to make", "made"], "B", "Cấu trúc: avoid + V-ing → 'making'."],
+          ["_____ closer economic ties among ASEAN members can contribute to regional prosperity.", ["Establish", "Established", "Establishing", "To establishing"], "C", "Danh động từ 'Establishing' làm chủ ngữ."],
+          ["The university encourages its students to practise _____ in international projects to improve their teamwork skills.", ["collaborate", "collaborating", "to collaborating", "collaborated"], "B", "Cấu trúc: practise + V-ing → 'collaborating'."],
+          ["Many young people believe that _____ cultural heritage is everyone's responsibility.", ["preserve", "preserving", "preserved", "to preserving"], "B", "Danh động từ 'preserving' làm chủ ngữ trong mệnh đề sau 'that'."],
+          ["_____ large amounts of fossil fuels, factories release greenhouse gases into the atmosphere.", ["Burn", "Burning", "Burned", "To burned"], "B", "Chủ ngữ 'factories' chủ động đốt nhiên liệu → phân từ hiện tại 'Burning'."],
+          ["_____ by rising sea levels, many coastal communities are being forced to relocate.", ["Threatening", "Threatened", "Having threatening", "To threaten"], "B", "Bị động ('by rising sea levels') → phân từ quá khứ 'Threatened'."],
+          ["_____ renewable energy sources, countries can significantly reduce their carbon footprints.", ["Using", "Used", "To using", "Having use"], "A", "Chủ ngữ 'countries' chủ động sử dụng → phân từ hiện tại 'Using'."],
+          ["_____ in tropical forests, many rare animal species are at risk of extinction due to deforestation.", ["Finding", "Found", "Having found", "To find"], "B", "Nghĩa bị động (được tìm thấy ở rừng nhiệt đới) → 'Found'."],
+          ["_____ more than 1.5 degrees Celsius above pre-industrial levels, global temperatures could cause severe environmental consequences.", ["Rising", "Risen", "Being rise", "Having rise"], "A", "'rise' là nội động từ mang nghĩa chủ động (nhiệt độ tăng) → 'Rising'."],
+          ["_____ by human activities, the natural carbon cycle has been seriously disrupted.", ["Affecting", "Affected", "Having affecting", "To affect"], "B", "Bị động ('by human activities') → phân từ quá khứ 'Affected'."],
+          ["_____ plastic waste into rivers and oceans, people are contributing to the destruction of marine ecosystems.", ["Throw", "Thrown", "Throwing", "Having threw"], "C", "Chủ ngữ 'people' chủ động vứt rác → 'Throwing'."],
+          ["_____ excessive amounts of carbon dioxide, the atmosphere traps more heat, leading to global warming.", ["Containing", "Contained", "Having contain", "To contained"], "A", "Chủ ngữ 'the atmosphere' chủ động chứa CO₂ → 'Containing'."],
+          ["_____ by extreme weather events, agricultural production in many developing countries has declined.", ["Damaging", "Damaged", "Having damaging", "To damage"], "B", "Bị động ('by extreme weather events') → 'Damaged'."],
+          ["_____ immediate action to reduce greenhouse gas emissions, governments may fail to prevent the worst effects of climate change.", ["Taking", "Taken", "Not taking", "Not taken"], "C", "Nghĩa phủ định chủ động: 'Nếu không hành động ngay...' → 'Not taking'."],
+          ["The environmental campaign, _____ by several international organisations, aims to raise public awareness of global warming.", ["supporting", "supported", "having supporting", "supports"], "B", "Rút gọn mệnh đề quan hệ bị động ('which is supported by...') → 'supported'."],
+          ["_____ natural habitats, deforestation threatens biodiversity and contributes to climate change.", ["Destroyed", "Destroying", "Having destroyed by", "To destroyed"], "B", "Chủ ngữ 'deforestation' chủ động phá hủy môi trường sống → 'Destroying'."],
+          ["_____ more sustainable lifestyles, individuals can help minimise the negative impacts of global warming.", ["Adopted", "Adopting", "Having adopt", "To adopting"], "B", "Chủ ngữ 'individuals' chủ động áp dụng → 'Adopting'."],
+          ["_____ in the atmosphere, greenhouse gases prevent some of the Earth's heat from escaping into space.", ["Trapping", "Trapped", "Having trapped", "To trap"], "B", "Nghĩa bị động (bị giữ lại trong bầu khí quyển) → 'Trapped'."],
+          ["_____ appropriate measures to tackle climate change, the government has encouraged businesses to invest in green technology.", ["Introducing", "Introduced", "Having introduced", "Having been introduced"], "C", "Phân từ hoàn thành chủ động 'Having introduced' nhấn mạnh việc đã đưa ra biện pháp trước rồi mới khuyến khích doanh nghiệp."],
+          ["_____ smart technologies into urban infrastructure is becoming increasingly important for the development of sustainable cities.", ["Integrate", "Integrating", "Integrated", "To integrating"], "B", "Danh động từ 'Integrating' làm chủ ngữ của câu."],
+          ["_____ that climate change poses a serious threat to future generations, many ASEAN countries have agreed to strengthen environmental cooperation.", ["Recognising", "Recognised", "To recognising", "Having recognise"], "A", "Chủ ngữ 'many ASEAN countries' chủ động nhận thức → 'Recognising'."],
+          ["The newly developed smart city, _____ with advanced transport systems and renewable energy facilities, is expected to attract more international investors.", ["equipping", "equipped", "having equipped", "equips"], "B", "Rút gọn mệnh đề quan hệ bị động ('which is equipped with...') → 'equipped'."],
+          ["Many environmentalists _____ that reducing carbon emissions requires international cooperation rather than individual efforts alone.", ["are believing", "believe", "are knowing", "believing"], "B", "'believe' là stative verb → hiện tại đơn 'believe'."],
+          ["_____ public awareness of the consequences of global warming is essential to encouraging people to adopt more environmentally friendly habits.", ["Raise", "Raised", "Raising", "To raising"], "C", "Danh động từ 'Raising' làm chủ ngữ của câu."]
+        ];
+        return items.map(function (x, i) {
+          var topic = i < 15
+            ? "GRAMMAR G11 – STATIVE & ACTION VERBS (1–15)"
+            : (i < 30 ? "GRAMMAR G11 – GERUNDS (16–30)" : "GRAMMAR G11 – PARTICIPLES & MIXED (31–50)");
+          return makeMcq("en_gr_" + (i + 1), topic, "Question " + (i + 1) + ": " + x[0], x[1], x[2], x[3]);
+        });
+      }
+
+      function buildTiengAnh() {
         return {
           id: "tieng-anh",
           name: "Tiếng Anh 11",
           emoji: "🇬🇧",
           color: "#6366f1",
-          desc: "Grammar · Vocabulary · Reading · Hội thoại",
-          questions: qs
+          shuffle: false,
+          desc: "2 phần: Đề cương KTCKI · Grammar G11",
+          decks: [
+            {
+              id: "tieng-anh-de-cuong",
+              num: "1",
+              name: "Đề cương ôn tập KTCKI",
+              emoji: "📄",
+              color: "#6366f1",
+              desc: "Part 1–6: Grammar, Vocabulary, Sentence Transformation, Cloze, Reading & Conversations",
+              questions: buildEnglishDeCuong()
+            },
+            {
+              id: "tieng-anh-grammar",
+              num: "2",
+              name: "Grammar G11",
+              emoji: "📝",
+              color: "#0ea5e9",
+              desc: "50 câu chuyên đề: Stative/Action Verbs, Gerunds & Participles",
+              questions: buildEnglishGrammar()
+            }
+          ]
         };
       }
 
       function buildHoaHoc() {
-        const qs = [];
-        const mcqs = [
+        var qs = [];
+        var mcqs = [
           ["H₂(g) + Br₂(g) ⇌ 2HBr(g). Biểu thức hằng số cân bằng K<sub>c</sub> là", [frac("2[HBr]", "[Br₂][H₂]"), frac("[HBr]²", "[H₂][Br₂]"), frac("[H₂][Br₂]", "[HBr]"), frac("[H₂][Br₂]", "2[HBr]")], "B", "K<sub>c</sub> = " + frac("[HBr]²", "[H₂][Br₂]") + "."],
           ["Đặc điểm nào KHÔNG đúng khi mô tả về base yếu?", ["Phân li hoàn toàn ra OH⁻", "Có khả năng nhận H⁺", "Dung dịch nước dẫn điện", "Có khả năng cho H⁺"], "A", "Base yếu chỉ phân li một phần (không hoàn toàn) trong nước."],
           ["4NH₃(g) + 5O₂(g) ⇌ 4NO(g) + 6H₂O(g), ΔH° = −905 kJ. Tác động để cân bằng dịch sang phải?", ["Giảm nhiệt độ", "Tăng áp suất", "Giảm nồng độ O₂", "Thêm xúc tác Pt"], "A", "Phản ứng tỏa nhiệt (ΔH < 0) nên giảm nhiệt độ cân bằng dịch theo chiều thuận (sang phải)."],
@@ -836,7 +1017,7 @@
           qs.push(makeMcq("hoa_mcq_" + (i + 1), "Phần I. Trắc nghiệm nhiều lựa chọn (1–70)", "Câu " + (i + 1) + ": " + x[0], x[1], x[2], x[3], x[4] || "", x[5] || ""));
         });
 
-        const tfs = [
+        var tfs = [
           ["Câu 71: Chiết iodine bằng hexane từ dung dịch nước iodine:", ["a) Đây là phương pháp chiết lỏng–lỏng.", "b) Dụng cụ dùng là phễu tam giác.", "c) Mở khóa phễu thu nước ở dưới, lớp hữu cơ ở trên.", "d) Lớp hữu cơ có màu tím do iodine tan trong hexane tốt hơn trong nước."], [true, false, true, true], "a) Đúng: hai dung môi lỏng không tan lẫn.\nb) Sai: dùng phễu chiết, không dùng phễu tam giác.\nc) Đúng: hexane nhẹ hơn nước nên nổi ở trên.\nd) Đúng: iodine tan tốt trong dung môi không phân cực hexane."],
           ["Câu 72: Phân tích hợp chất hữu cơ X (%C = 40%, %H = 6,67%, %O = 53,33%, M = 60):", ["a) X chứa các nguyên tố C, H và O.", "b) CTPT của X là CH₂O.", "c) Phổ IR có peak 1715 cm⁻¹ và vùng 2500–3400 cm⁻¹ ⇒ CH₃COOH.", "d) X thuộc dãy đồng đẳng với ethanol."], [true, false, true, false], "a) Đúng.\nb) Sai: CH₂O là CTĐGN (M = 30); CTPT là C₂H₄O₂ (M = 60).\nc) Đúng: đặc trưng của nhóm −COOH.\nd) Sai: X là carboxylic acid, không phải alcohol."],
           ["Câu 73: Xét các phát biểu về công thức thực nghiệm và CTPT:", ["a) Hai chất cùng CTĐGN có thể có phân tử khối khác nhau.", "b) Hai chất cùng CTĐGN có % khối lượng các nguyên tố như nhau.", "c) Thành phần % khối lượng giống nhau nếu cùng CTĐGN.", "d) Hai chất cùng CTĐGN luôn có cùng CTPT."], [true, true, true, false], "d) Sai: ví dụ C₂H₄ và C₃H₆ đều có CTĐGN CH₂ nhưng CTPT khác nhau."],
@@ -855,14 +1036,15 @@
           name: "Hóa học 11",
           emoji: "🧪",
           color: "#22c55e",
+          shuffle: true,
           desc: "Cân bằng · Alkane · Phổ IR · Tách chất",
           questions: qs
         };
       }
 
       function buildVatLy() {
-        const qs = [];
-        const mcqs = [
+        var qs = [];
+        var mcqs = [
           ["Dao động điều hòa là", ["dao động được mô tả bằng hàm sin hay cos theo thời gian.", "chuyển động tuần hoàn quanh vị trí cố định.", "dao động có năng lượng không đổi.", "dao động lặp lại như cũ sau khoảng thời gian bất kì."], "A", "Theo định nghĩa, x = A·cos(ωt + φ) (hàm sin hoặc cos theo thời gian)."],
           ["Tần số dao động điều hòa là", ["số dao động toàn phần thực hiện trong 1 s.", "số dao động trong một chu kỳ.", "thời gian ngắn nhất về vị trí cũ.", "thời gian thực hiện 1 dao động."], "A", "f = " + frac("N", "t") + " (đơn vị Hz = vòng/s)."],
           ["Pha của dao động dùng để xác định", ["biên độ.", "tần số.", "trạng thái dao động.", "chu kì."], "C", "Pha (ωt + φ) xác định cả li độ và chiều chuyển động."],
@@ -908,7 +1090,7 @@
           qs.push(makeMcq("ly_mcq_" + (i + 1), "Phần 1. Trắc nghiệm nhiều lựa chọn (1–40)", "Câu " + (i + 1) + ": " + x[0], x[1], x[2], x[3], x[4] || "", x[5] || ""));
         });
 
-        const tfs = [
+        var tfs = [
           ["Câu 1: Phát biểu về dao động điều hòa:", ["a) Dao động tuần hoàn đơn giản nhất là dao động điều hòa.", "b) Li độ là hàm tan theo thời gian.", "c) Phương trình có dạng x = A·cos(ωt + φ).", "d) (ωt + φ) là pha ban đầu của dao động."], [true, false, true, false], "b) Sai: hàm sin hoặc cos.\nd) Sai: (ωt + φ) là pha dao động tại thời điểm t; φ là pha ban đầu."],
           ["Câu 2: Vật dao động với phương trình x = 2cos(2πt − " + frac("π", "6") + ") (cm):", ["a) Biên độ A = 2 cm.", "b) Chu kì T = 2 s.", "c) Chiều dài quỹ đạo L = 8 cm.", "d) Li độ ở t = 1 s là √3 cm."], [true, false, false, true], "b) Sai: T = " + frac("2π", "ω") + " = " + frac("2π", "2π") + " = 1 s.\nc) Sai: L = 2A = 4 cm.\nd) Đúng: x(1) = 2cos(2π − " + frac("π", "6") + ") = √3 cm."],
           ["Câu 3: Phương trình x = 2cos(180πt) (mm):", ["a) Quãng đường trong 1 chu kì là 8 mm.", "b) Tần số là 90 Hz.", "c) v = −360π·sin(180πt) (mm/s).", "d) a = −64800π²·cos(180πt) (mm/s²)."], [true, true, true, true], "a) S = 4A = 8 mm.\nb) f = " + frac("ω", "2π") + " = 90 Hz.\nc) v = x'.\nd) a = −ω²x."],
@@ -926,67 +1108,283 @@
           name: "Vật lý 11",
           emoji: "🌊",
           color: "#f97316",
+          shuffle: true,
           desc: "Dao động · Sóng cơ · Giao thoa · Y-âng",
           questions: qs
         };
       }
 
       function buildCongNghe() {
-        const qs = [];
-        const items = [
-          ["Mục đích chính của việc chế biến thức ăn chăn nuôi là gì?", ["Tăng giá trị dinh dưỡng và khả năng tiêu hóa", "Làm tăng khối lượng nước", "Giảm hoàn toàn chi phí chuồng trại", "Tăng độc tố tự nhiên"], "A", "Chế biến giúp tăng độ ngon miệng, khử chất độc và nâng cao tỉ lệ tiêu hóa."],
-          ["Phương pháp ủ chua thức ăn xanh dựa trên hoạt động của vi sinh vật nào?", ["Vi khuẩn lactic (lên men yếm khí)", "Nấm mốc độc", "Vi khuẩn hiếu khí", "Virus"], "A", "Vi khuẩn lactic lên men đường thành acid lactic giúp hạ pH bảo quản thức ăn."],
-          ["Độ ẩm thích hợp để bảo quản ngũ cốc khô lâu dài là khoảng", ["Dưới 13–14%", "25–30%", "40–50%", "Trên 60%"], "A", "Độ ẩm thấp ngăn nấm mốc và côn trùng phát triển."],
-          ["Vệ sinh phòng bệnh cho vật nuôi có vai trò chính là", ["Ngăn mầm bệnh xâm nhập và bùng phát", "Thay thế hoàn toàn thức ăn", "Làm giảm tốc độ tăng trưởng", "Tăng chi phí thuốc thú y"], "A", "Phòng bệnh chủ động luôn hiệu quả và tiết kiệm hơn chữa bệnh."],
-          ["Tiêm phòng vaccine giúp vật nuôi hình thành loại miễn dịch nào?", ["Miễn dịch chủ động đặc hiệu", "Miễn dịch tức thì không cần thời gian", "Miễn dịch vĩnh viễn với mọi bệnh", "Không tạo kháng thể"], "A", "Vaccine kích thích cơ thể vật nuôi tự sản xuất kháng thể bảo vệ."],
-          ["Biện pháp kiềm hóa rơm khô thường sử dụng hóa chất nào?", ["Nước vôi (Ca(OH)₂) hoặc urê", "Acid sulfuric đặc", "Cồn công nghiệp", "Thuốc trừ sâu"], "A", "Môi trường kiềm làm mềm chất xơ lignin–cellulose giúp vật nuôi dễ tiêu hóa."]
+        var templates = [
+          {
+            part: "Chế biến thức ăn chăn nuôi (1–20)",
+            q: "Mục đích chính của việc chế biến thức ăn chăn nuôi là gì?",
+            opts: [
+              "Tăng độ ngon miệng, dễ tiêu hóa và khử bỏ chất độc hại",
+              "Làm giảm hàm lượng dinh dưỡng của thức ăn",
+              "Tăng chi phí sản xuất và thời gian bảo quản",
+              "Chỉ dùng để thay đổi màu sắc thức ăn"
+            ],
+            ans: "A",
+            exp: "Chế biến giúp thức ăn dễ tiêu hóa, nâng cao giá trị dinh dưỡng, khử độc tố và tăng tính ngon miệng cho vật nuôi."
+          },
+          {
+            part: "Chế biến thức ăn chăn nuôi (1–20)",
+            q: "Phương pháp chế biến thức ăn nào giúp làm mềm rơm rạ và tăng độ ngon miệng cho trâu, bò?",
+            opts: [
+              "Ủ chua hoặc kiềm hóa rơm rạ bằng urê",
+              "Phơi khô trực tiếp dưới nắng gắt",
+              "Đông lạnh ở nhiệt độ dưới 0°C",
+              "Bổ sung trực tiếp thuốc kháng sinh"
+            ],
+            ans: "A",
+            exp: "Ủ rơm với urê hoặc ủ chua giúp phân giải một phần cellulose, bổ sung đạm phi protein và làm mềm thức ăn thô xanh."
+          },
+          {
+            part: "Bảo quản thức ăn chăn nuôi (21–40)",
+            q: "Yếu tố môi trường nào dễ gây nấm mốc và hư hỏng thức ăn chăn nuôi dạng khô nhất?",
+            opts: [
+              "Độ ẩm không khí cao và nhiệt độ ấm",
+              "Độ ẩm thấp và thông thoáng gió",
+              "Ánh sáng yếu và bao bì kín khí",
+              "Nhiệt độ bảo quản mát và ổn định"
+            ],
+            ans: "A",
+            exp: "Độ ẩm cao kết hợp nhiệt độ ấm tạo điều kiện thuận lợi cho vi khuẩn và nấm mốc (sinh độc tố aflatoxin) phát triển."
+          },
+          {
+            part: "Bảo quản thức ăn chăn nuôi (21–40)",
+            q: "Khi bảo quản thức ăn ủ chua cho gia súc, yêu cầu kĩ thuật quan trọng nhất là gì?",
+            opts: [
+              "Nén thật chặt và đậy kín khí (yếm khí)",
+              "Để hở miệng hố ủ cho thoáng gió",
+              "Tưới nhiều nước sạch lên bề mặt mỗi ngày",
+              "Phơi nắng trực tiếp suốt thời gian ủ"
+            ],
+            ans: "A",
+            exp: "Quá trình lên men lactic cần môi trường yếm khí (không có không khí) để tạo pH thấp giúp bảo quản thức ăn lâu dài."
+          },
+          {
+            part: "Phòng và trị bệnh vật nuôi (41–60)",
+            q: "Biện pháp phòng bệnh chủ động, hiệu quả và tiết kiệm nhất trong chăn nuôi là gì?",
+            opts: [
+              "Tiêm phòng vaccine đầy đủ kết hợp vệ sinh an toàn sinh học",
+              "Chỉ dùng thuốc kháng sinh khi vật nuôi đã phát bệnh nặng",
+              "Nhốt chung vật nuôi khỏe với vật nuôi ốm",
+              "Không cần khử trùng chuồng trại định kì"
+            ],
+            ans: "A",
+            exp: "Vaccine giúp cơ thể vật nuôi chủ động tạo miễn dịch đặc hiệu, kết hợp an toàn sinh học sẽ ngăn chặn dịch bệnh hiệu quả nhất."
+          },
+          {
+            part: "Phòng và trị bệnh vật nuôi (41–60)",
+            q: "Khi phát hiện vật nuôi có dấu hiệu nghi mắc bệnh truyền nhiễm, việc đầu tiên cần làm là gì?",
+            opts: [
+              "Cách li ngay vật nuôi bệnh và báo cán bộ thú y",
+              "Bán tháo ra thị trường càng sớm càng tốt",
+              "Vứt xác vật nuôi ra sông, suối gần nhà",
+              "Tự ý tăng gấp đôi liều kháng sinh cho cả đàn"
+            ],
+            ans: "A",
+            exp: "Cách li kịp thời giúp ngăn chặn mầm bệnh lây lan ra toàn đàn và cộng đồng, đồng thời báo thú y để xử lí đúng quy trình."
+          }
         ];
-        for (let i = 0; i < 60; i++) {
-          const base = items[i % items.length];
-          const part = i < 20
-            ? "Chế biến thức ăn chăn nuôi"
-            : (i < 40 ? "Bảo quản thức ăn chăn nuôi" : "Phòng và trị bệnh vật nuôi");
-          qs.push(makeMcq("cn_" + (i + 1), part, "Câu " + (i + 1) + ": " + base[0], base[1], base[2], base[3]));
+
+        var qs = [];
+        for (var i = 0; i < 60; i++) {
+          var partIdx = Math.floor(i / 20);
+          var tpl = templates[partIdx * 2 + (i % 2)];
+          qs.push(makeMcq("cn_" + (i + 1), "Phần I. Trắc nghiệm nhiều lựa chọn · " + tpl.part, "Câu " + (i + 1) + ": " + tpl.q, tpl.opts, tpl.ans, tpl.exp));
         }
+
+        var tfs = [
+          [
+            "Câu 1: Khi tiến hành sản xuất và chế biến thức ăn hỗn hợp cho vật nuôi:",
+            [
+              "a) Thức ăn hỗn hợp hoàn chỉnh dạng bột không cần qua công đoạn sấy khô hay nghiền nhỏ nguyên liệu.",
+              "b) Phun hơi nước nóng trong sản xuất thức ăn dạng viên có tác dụng hồ hóa tinh bột và tạo độ ẩm để ép viên.",
+              "c) Thức ăn hỗn hợp hoàn chỉnh chứa đầy đủ các chất dinh dưỡng đáp ứng nhu cầu của từng loại vật nuôi.",
+              "d) Trong quy trình sản xuất thức ăn dạng viên, bước đóng bao dán nhãn diễn ra trước bước hạ nhiệt độ sấy khô."
+            ],
+            [false, true, true, false],
+            "a) Sai: thức ăn dạng bột vẫn phải qua sấy khô và nghiền nhỏ nguyên liệu trước khi phối trộn.\nb) Đúng: hơi nước nóng giúp hồ hóa tinh bột và tạo độ ẩm/độ kết dính khi ép viên.\nc) Đúng: đáp ứng đủ nhu cầu dinh dưỡng cho từng đối tượng vật nuôi.\nd) Sai: phải hạ nhiệt độ (làm nguội) và sấy khô viên xong rồi mới đóng bao, dán nhãn."
+          ],
+          [
+            "Câu 2: Về các phương pháp chế biến thức ăn chăn nuôi:",
+            [
+              "a) Phương pháp cắt ngắn thường áp dụng cho thức ăn thô xanh nhằm phù hợp với hệ tiêu hóa vật nuôi.",
+              "b) Nấu chín thức ăn giúp loại bỏ độc tố Trypsin trong đậu tương và HCN trong củ sắn tươi.",
+              "c) Phương pháp đường hóa là quá trình vi sinh vật chuyển hóa protein thành carbohydrate.",
+              "d) Phương pháp nghiền nhỏ làm giảm diện tích tiếp xúc của thức ăn với dịch tiêu hóa."
+            ],
+            [true, true, false, false],
+            "a) Đúng: giúp vật nuôi dễ ăn, dễ nhai và tiêu hóa.\nb) Đúng: nhiệt giúp bất hoạt chất ức chế enzyme trypsin trong đậu tương và loại bỏ HCN trong sắn tươi.\nc) Sai: đường hóa là chuyển hóa tinh bột (carbohydrate phức tạp) thành đường đơn.\nd) Sai: nghiền nhỏ làm TĂNG diện tích tiếp xúc với dịch tiêu hóa."
+          ],
+          [
+            "Câu 3: Khi thực hiện chế biến thức ăn xơ xanh bằng phương pháp ủ chua:",
+            [
+              "a) Cây ngô sau thu hoạch có thể đem ủ chua làm thức ăn rất tốt cho trâu, bò.",
+              "b) Bắt buộc phải xả hết nilon để không khí lưu thông liên tục trong suốt quá trình ủ chua.",
+              "c) Thời gian ủ chua đối với nguyên liệu cây họ Đậu thường kéo dài từ 7 đến 14 ngày.",
+              "d) Thức ăn ủ chua thành công sẽ có mùi hôi thối nồng nặc và màu đen thẫm."
+            ],
+            [true, false, false, false],
+            "a) Đúng: thân cây ngô sau thu hoạch rất phù hợp để ủ chua cho gia súc nhai lại.\nb) Sai: ủ chua cần điều kiện yếm khí nên phải nén chặt và phủ/buộc kín nilon.\nc) Sai: ủ chua thông thường cần khoảng 3 tuần (21 ngày) trở lên; nguyên liệu cây họ Đậu ít đường, giàu đạm nên cần thời gian ủ lâu hơn.\nd) Sai: sản phẩm đạt chuẩn có mùi thơm chua dịu, màu xanh vàng hoặc vàng nâu, không mốc thối."
+          ],
+          [
+            "Câu 4: Về nguyên lý và kĩ thuật bảo quản thức ăn chăn nuôi:",
+            [
+              "a) Bảo quản thức ăn nhằm ngăn chặn hoặc làm chậm quá trình biến chất, hư hỏng thức ăn.",
+              "b) Phương pháp làm khô kìm hãm hoạt động của enzyme và vi sinh vật bằng cách đưa độ ẩm về 10 - 15%.",
+              "c) Ngũ cốc bảo quản trong kho không cần chống ẩm mốc hay ngắt sự xâm nhập của chuột gián.",
+              "d) Kho Silo chỉ chứa được tối đa 50 kg thức ăn chăn nuôi."
+            ],
+            [true, true, false, false],
+            "a) Đúng.\nb) Đúng: độ ẩm thấp ức chế enzyme và vi sinh vật gây hỏng.\nc) Sai: kho phải chống ẩm mốc, sâu mọt, chuột gián.\nd) Sai: kho silo có sức chứa công nghiệp rất lớn (hàng chục đến hàng nghìn tấn)."
+          ],
+          [
+            "Câu 5: Về công nghệ ứng dụng trong bảo quản thức ăn:",
+            [
+              "a) Các enzyme cellulase, xylanase hỗ trợ quá trình lên men khi ủ chua nguyên liệu ít đường.",
+              "b) Bacteriocin và nisin là các hóa chất độc hại bị cấm sử dụng trong bảo quản thức ăn.",
+              "c) Bảo quản bằng Silo giúp tiết kiệm diện tích mặt bằng và tự động hóa khâu xuất nhập kho.",
+              "d) Rơm khô ngâm nước vôi 1% giúp phân giải một phần xơ và tiêu diệt mầm bệnh trước khi phơi khô."
+            ],
+            [true, false, true, true],
+            "a) Đúng: các enzyme này phân giải xơ thành đường dễ lên men lactic.\nb) Sai: bacteriocin và nisin là chế phẩm sinh học kháng khuẩn an toàn, dùng bảo quản sinh học thức ăn.\nc) Đúng: Silo tối ưu không gian và dễ tự động hóa.\nd) Đúng: môi trường kiềm nhẹ từ nước vôi 1% làm mềm/phân giải một phần xơ và giảm mầm bệnh."
+          ],
+          [
+            "Câu 6: Về tác hại của việc bảo quản thức ăn kém chất lượng:",
+            [
+              "a) Thức ăn bị oxy hóa lipid sẽ xuất hiện mùi ôi thiu và mất đi các vitamin tan trong dầu.",
+              "b) Nấm mốc tiết ra độc tố Aflatoxin có thể gây ung thư gan và suy giảm miễn dịch ở vật nuôi.",
+              "c) Vật nuôi ăn thức ăn ẩm mốc vẫn tiêu hóa bình thường và tăng trọng nhanh hơn.",
+              "d) Độ ẩm môi trường kho bảo quản càng cao thì thời gian bảo quản thức ăn càng được kéo dài."
+            ],
+            [true, true, false, false],
+            "a) Đúng: oxy hóa chất béo gây ôi thiu, phá hủy vitamin A, D, E, K.\nb) Đúng: Aflatoxin cực độc đối với gan và hệ miễn dịch.\nc) Sai: gây rối loạn tiêu hóa, ngộ độc, chậm lớn hoặc chết.\nd) Sai: độ ẩm cao khiến vi sinh vật và nấm mốc phát triển mạnh, làm giảm thời gian bảo quản."
+          ],
+          [
+            "Câu 7: Trong thực hành chế biến thức ăn giàu tinh bột bằng phương pháp lên men:",
+            [
+              "a) Có thể dùng bột ngô, bột sắn hoặc bột khoai làm nguyên liệu chính.",
+              "b) Cần nhào bột thật ướt chảy nước rồi đem phơi ngoài nắng to.",
+              "c) Phủ màng nilon sạch và nén nhẹ bề mặt giúp tạo môi trường thuận lợi cho ủ men.",
+              "d) Sản phẩm ủ đạt yêu cầu sau 24h sẽ có mùi thơm nhẹ của men và nhiệt độ đống ủ tăng lên."
+            ],
+            [true, false, true, true],
+            "a) Đúng.\nb) Sai: chỉ trộn đủ ẩm và ủ nơi râm mát, không nhào quá nhão hay phơi nắng to.\nc) Đúng: giữ ẩm, hạn chế tạp nhiễm và ổn định điều kiện lên men.\nd) Đúng: dấu hiệu nấm men hoạt động tốt sau 24 giờ."
+          ],
+          [
+            "Câu 8: Trong thực hành chế biến và bảo quản thức ăn thô xanh bằng ủ chua:",
+            [
+              "a) Cỏ voi, ngọn lá sắn, thân cây ngô sau thu hoạch là các nguyên liệu thô xanh phù hợp.",
+              "b) Cỏ tươi vừa cắt về phải băm nhỏ dài 3-5 cm và phơi héo bớt độ ẩm về 65-70%.",
+              "c) Phối trộn thêm 5% bột ngô/cám gạo và 0,5% muối ăn giúp tăng hiệu quả lên men.",
+              "d) Sau khi cho cỏ vào túi ủ, để miệng túi mở tự do cho khí bay ra ngoài."
+            ],
+            [true, true, true, false],
+            "a) Đúng.\nb) Đúng: băm ngắn dễ nén chặt, giảm ẩm về 65–70% giúp vi khuẩn lactic phát triển tốt.\nc) Đúng: tinh bột/cám gạo bổ sung đường lên men, muối ức chế tạp khuẩn và tăng độ ngon miệng.\nd) Sai: phải ép khí và buộc kín miệng túi để tạo môi trường yếm khí."
+          ],
+          [
+            "Câu 9: Đánh giá chất lượng và sử dụng sản phẩm thực hành ủ chua:",
+            [
+              "a) Thức ăn ủ chua thành công có thể lấy cho gia súc ăn sau 3 tuần (21 ngày).",
+              "b) Thức ăn ủ chua có chất lượng tốt sẽ có mùi thối thối và bị đóng mốc đen.",
+              "c) Thức ăn ủ chua trong túi nilon buộc kín có thể bảo quản kéo dài đến 6 tháng.",
+              "d) Mỗi lần mở túi lấy thức ăn xong không cần buộc lại túi."
+            ],
+            [true, false, true, false],
+            "a) Đúng: thường sau 21 ngày quá trình lên men lactic ổn định.\nb) Sai: chất lượng tốt có mùi thơm chua dịu, không mốc đen hay mùi hôi thối.\nc) Đúng: bảo quản kín nơi khô ráo mát mẻ có thể giữ đến 6 tháng.\nd) Sai: phải nén chặt và buộc kín ngay sau mỗi lần lấy để tránh lọt khí gây mốc."
+          ],
+          [
+            "Câu 10: Về khái niệm và nguyên nhân gây bệnh ở vật nuôi:",
+            [
+              "a) Bệnh ở vật nuôi làm thay đổi cấu tạo, chức năng sinh lý bình thường của cơ thể.",
+              "b) Tất cả các bệnh ở vật nuôi đều do vi khuẩn gây ra, không có bệnh do virus.",
+              "c) Yếu tố môi trường bất lợi như thời tiết quá nóng/lạnh, ẩm thấp làm giảm sức đề kháng vật nuôi.",
+              "d) Bệnh nặng có thể gây tử vong cho vật nuôi, gây thiệt hại kinh tế nghiêm trọng."
+            ],
+            [true, false, true, true],
+            "a) Đúng.\nb) Sai: bệnh có thể do virus, vi khuẩn, kí sinh trùng, nấm, dinh dưỡng, môi trường...\nc) Đúng: stress nhiệt và ẩm thấp khiến vật nuôi dễ nhiễm bệnh.\nd) Đúng."
+          ],
+          [
+            "Câu 11: Về vai trò của công tác phòng và trị bệnh:",
+            [
+              "a) Phòng bệnh tốt giúp vật nuôi sinh trưởng khỏe mạnh, đạt năng suất tối đa.",
+              "b) Phòng bệnh luôn tốn kém chi phí hơn rất nhiều so với việc chờ phát bệnh rồi điều trị.",
+              "c) Phòng trị bệnh vật nuôi góp phần ngăn chặn dịch bệnh lây sang người.",
+              "d) Dịch bệnh động vật bùng phát không gây ô nhiễm môi trường sinh thái."
+            ],
+            [true, false, true, false],
+            "a) Đúng.\nb) Sai: chi phí phòng bệnh thấp hơn rất nhiều so với thiệt hại và chi phí chữa trị.\nc) Đúng: hạn chế các bệnh truyền lây từ động vật sang người.\nd) Sai: xác vật nuôi chết và chất thải mang mầm bệnh gây ô nhiễm đất, nước, không khí."
+          ],
+          [
+            "Câu 12: Về các biện pháp an toàn trong phòng trị bệnh:",
+            [
+              "a) Chăn nuôi nông hộ cần thực hiện tiêu độc sát trùng chuồng trại định kì.",
+              "b) Con giống mua về nuôi không cần kiểm dịch hay tiêm vaccine.",
+              "c) Trang trại chăn nuôi phải xây dựng xa khu dân cư và nguồn nước sinh hoạt.",
+              "d) Nước uống cho vật nuôi có thể dùng nước thải ao hồ ô nhiễm chưa qua xử lý."
+            ],
+            [true, false, true, false],
+            "a) Đúng.\nb) Sai: con giống phải được kiểm dịch, cách ly và tiêm phòng vaccine.\nc) Đúng: đảm bảo an toàn sinh học và vệ sinh môi trường.\nd) Sai: nước uống phải sạch, đạt tiêu chuẩn vệ sinh."
+          ]
+        ];
+        tfs.forEach(function (x, i) {
+          qs.push(makeTf("cn_tf_" + (i + 1), "Phần II. Trắc nghiệm Đúng / Sai (1–12)", x[0], x[1], x[2], x[3]));
+        });
+
         return {
           id: "cong-nghe",
           name: "Công nghệ 11",
           emoji: "🐄",
           color: "#64748b",
-          desc: "Chế biến · Bảo quản thức ăn · Phòng bệnh",
+          shuffle: true,
+          desc: "Chế biến · Bảo quản · Phòng bệnh · Đ/S",
           questions: qs
         };
       }
 
-      const SUBJECTS = [buildTiengAnh(), buildHoaHoc(), buildVatLy(), buildCongNghe()];
+      var SUBJECTS = [buildTiengAnh(), buildHoaHoc(), buildVatLy(), buildCongNghe()];
 
-      let state = {
+      var state = {
         theme: "dark",
         screen: "home",
         subjectId: "tieng-anh",
+        deckId: null,
         mode: "study",
         filter: "all",
         view: "single",
         currentIndex: 0,
         answers: {},
         submitted: {},
+        questionOrder: {},
         examElapsed: 0
       };
 
-      let timerId = null;
+      var timerId = null;
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          var raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
             state.theme = parsed.theme === "light" ? "light" : "dark";
-            state.answers = parsed.answers || {};
-            state.submitted = parsed.submitted || {};
+            state.answers = parsed.answers && typeof parsed.answers === "object" && !Array.isArray(parsed.answers) ? parsed.answers : {};
+            state.submitted = parsed.submitted && typeof parsed.submitted === "object" && !Array.isArray(parsed.submitted) ? parsed.submitted : {};
+            state.questionOrder = parsed.questionOrder && typeof parsed.questionOrder === "object" && !Array.isArray(parsed.questionOrder) ? parsed.questionOrder : {};
             state.mode = parsed.mode === "exam" ? "exam" : "study";
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
           }
-        } catch (e) {}
+        } catch (e) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          state.answers = {};
+          state.submitted = {};
+          state.questionOrder = {};
+        }
       }
 
       function saveState() {
@@ -995,128 +1393,354 @@
             theme: state.theme,
             answers: state.answers,
             submitted: state.submitted,
+            questionOrder: state.questionOrder,
             mode: state.mode
           }));
         } catch (e) {}
       }
 
-      function getCurrentSubject() { return SUBJECTS.find(function (s) { return s.id === state.subjectId; }) || SUBJECTS[0]; }
-      function getFilteredQuestions() {
-        const subj = getCurrentSubject();
-        if (state.filter === "all") return subj.questions;
-        return subj.questions.filter(function (q) { return q.type === state.filter; });
+      function getCurrentSubject() {
+        for (var i = 0; i < SUBJECTS.length; i++) {
+          if (SUBJECTS[i].id === state.subjectId) return SUBJECTS[i];
+        }
+        return SUBJECTS[0];
       }
-      function formatTime(sec) { return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }
-      function stopTimer() { if (timerId !== null) { clearInterval(timerId); timerId = null; } }
+
+      function getActiveUnit() {
+        var subj = getCurrentSubject();
+        if (Array.isArray(subj.decks) && state.deckId) {
+          for (var i = 0; i < subj.decks.length; i++) {
+            if (subj.decks[i].id === state.deckId) {
+              var deck = subj.decks[i];
+              return {
+                key: deck.id,
+                title: subj.emoji + " " + deck.name,
+                questions: deck.questions,
+                isDeck: true,
+                shuffle: Boolean(subj.shuffle)
+              };
+            }
+          }
+        }
+        return {
+          key: subj.id,
+          title: subj.emoji + " " + subj.name,
+          questions: Array.isArray(subj.questions) ? subj.questions : [],
+          isDeck: false,
+          shuffle: Boolean(subj.shuffle)
+        };
+      }
+
+      function shuffleArray(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function getShuffledOrder(unit) {
+        if (!unit.shuffle) return null;
+        var mcqIds = unit.questions.filter(function (q) { return q.type === "mcq"; }).map(function (q) { return q.id; });
+        var tfIds = unit.questions.filter(function (q) { return q.type === "tf"; }).map(function (q) { return q.id; });
+        return shuffleArray(mcqIds).concat(shuffleArray(tfIds));
+      }
+
+      function applyUnitOrder(unit) {
+        var order = getShuffledOrder(unit);
+        if (order) state.questionOrder[unit.key] = order;
+        else delete state.questionOrder[unit.key];
+      }
+
+      function getFilteredQuestions() {
+        var unit = getActiveUnit();
+        var order = state.questionOrder[unit.key];
+        var ordered = unit.questions;
+        if (unit.shuffle && Array.isArray(order) && order.length === unit.questions.length) {
+          var map = {};
+          unit.questions.forEach(function (q) { map[q.id] = q; });
+          ordered = order.map(function (id) { return map[id]; }).filter(Boolean);
+        }
+        if (state.filter === "all") return ordered;
+        return ordered.filter(function (q) { return q.type === state.filter; });
+      }
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function stopTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
       function startTimer() {
         stopTimer();
         timerId = setInterval(function () {
           state.examElapsed += 1;
-          const el = document.getElementById("exam-timer");
+          var el = document.getElementById("exam-timer");
           if (el) el.textContent = formatTime(state.examElapsed);
         }, 1000);
       }
-      function applyTheme() { document.body.classList.toggle("light", state.theme === "light"); }
-      function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); }
 
-      function countAnswered(subj) {
-        let done = 0;
-        subj.questions.forEach(function (q) {
-          const a = state.answers[q.id];
+      function applyTheme() {
+        document.body.classList.toggle("light", state.theme === "light");
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveState();
+      }
+
+      function countAnsweredList(questions) {
+        var done = 0;
+        questions.forEach(function (q) {
+          var a = state.answers[q.id];
           if (q.type === "mcq" && a) done++;
           if (q.type === "tf" && a && Object.keys(a).length > 0) done++;
         });
         return done;
       }
 
+      function showScreen(name) {
+        state.screen = name;
+        document.getElementById("home-screen").classList.toggle("hidden", name !== "home");
+        document.getElementById("deck-screen").classList.toggle("hidden", name !== "deck");
+        document.getElementById("quiz-screen").classList.toggle("hidden", name !== "quiz");
+      }
+
       function renderHome() {
-        const grid = document.getElementById("subject-grid");
+        var grid = document.getElementById("subject-grid");
         grid.innerHTML = "";
         SUBJECTS.forEach(function (subj) {
-          const card = document.createElement("button");
+          var card = document.createElement("button");
           card.type = "button";
           card.className = "subject-card";
           card.style.borderTopColor = subj.color;
-          const done = countAnswered(subj);
-          const total = subj.questions.length;
-          const sub = state.submitted[subj.id];
-          let statusText = "Chưa thi";
-          let statusCls = "subj-status";
-          if (sub) { statusText = sub.pct + "% (" + sub.score + "/" + sub.total + ")"; statusCls += " done"; }
-          else if (done > 0) { statusText = "Đang ôn " + done + "/" + total; statusCls += " doing"; }
-          card.innerHTML = '<div><div class="subj-emoji">' + subj.emoji + '</div><div class="subj-name">' + subj.name + '</div><div class="subj-desc">' + subj.desc + '</div></div><div class="subj-meta"><span>' + total + ' câu</span><span class="' + statusCls + '">' + statusText + '</span></div>';
-          card.addEventListener("click", function () { openSubject(subj.id); });
+
+          var total = 0;
+          var done = 0;
+          var statusText = "Chưa thi";
+          var statusCls = "subj-status";
+          var metaLeft = "";
+
+          if (Array.isArray(subj.decks)) {
+            var subCount = 0;
+            subj.decks.forEach(function (d) {
+              var dQuestions = Array.isArray(d.questions) ? d.questions : [];
+              total += dQuestions.length;
+              done += countAnsweredList(dQuestions);
+              if (state.submitted[d.id]) subCount += 1;
+            });
+            metaLeft = total + " câu · " + subj.decks.length + " phần";
+            if (subCount === subj.decks.length) {
+              statusText = "Xong " + subCount + "/" + subj.decks.length;
+              statusCls += " done";
+            } else if (subCount > 0) {
+              statusText = "Thi " + subCount + "/" + subj.decks.length;
+              statusCls += " done";
+            } else if (done > 0) {
+              statusText = "Đang ôn " + done + "/" + total;
+              statusCls += " doing";
+            }
+          } else if (Array.isArray(subj.questions)) {
+            total = subj.questions.length;
+            done = countAnsweredList(subj.questions);
+            var sub = state.submitted[subj.id];
+            metaLeft = total + " câu";
+            if (sub) {
+              statusText = sub.pct + "% (" + sub.score + "/" + sub.total + ")";
+              statusCls += " done";
+            } else if (done > 0) {
+              statusText = "Đang ôn " + done + "/" + total;
+              statusCls += " doing";
+            }
+          }
+
+          card.innerHTML =
+            '<div><div class="subj-emoji">' + subj.emoji + '</div><div class="subj-name">' + subj.name + '</div><div class="subj-desc">' + subj.desc + '</div></div>' +
+            '<div class="subj-meta"><span>' + metaLeft + '</span><span class="' + statusCls + '">' + statusText + '</span></div>';
+
+          card.addEventListener("click", function () {
+            if (Array.isArray(subj.decks)) {
+              openDeckPicker(subj.id);
+            } else {
+              openQuiz(subj.id, null);
+            }
+          });
           grid.appendChild(card);
         });
       }
 
-      function openSubject(id) {
-        state.subjectId = id;
-        state.screen = "quiz";
+      function openDeckPicker(subjectId) {
+        state.subjectId = subjectId;
+        state.deckId = null;
+        stopTimer();
+        renderDeckPicker();
+        showScreen("deck");
+        window.scrollTo({ top: 0 });
+      }
+
+      function renderDeckPicker() {
+        var subj = getCurrentSubject();
+        document.getElementById("deck-subj-title").textContent = subj.emoji + " " + subj.name;
+        var list = document.getElementById("deck-list");
+        list.innerHTML = "";
+        (subj.decks || []).forEach(function (deck) {
+          var card = document.createElement("button");
+          card.type = "button";
+          card.className = "deck-card";
+          card.style.borderLeftColor = deck.color;
+
+          var total = deck.questions.length;
+          var done = countAnsweredList(deck.questions);
+          var sub = state.submitted[deck.id];
+          var statusText = "Chưa làm";
+          var statusCls = "subj-status";
+          if (sub) {
+            statusText = "Đã thi: " + sub.pct + "% (" + sub.score + "/" + sub.total + ")";
+            statusCls += " done";
+          } else if (done > 0) {
+            statusText = "Đang ôn: " + done + "/" + total;
+            statusCls += " doing";
+          }
+
+          card.innerHTML =
+            '<span class="deck-num" style="background:' + deck.color + '22; color:' + deck.color + ';">' + deck.num + '</span>' +
+            '<div class="deck-body">' +
+              '<div class="deck-title">' + deck.emoji + ' ' + deck.name + '</div>' +
+              '<div class="deck-desc">' + deck.desc + '</div>' +
+              '<div class="deck-meta">' +
+                '<span class="deck-badge">' + total + ' câu</span>' +
+                '<span class="' + statusCls + '">' + statusText + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="deck-arrow">›</span>';
+
+          card.addEventListener("click", function () {
+            openQuiz(subj.id, deck.id);
+          });
+          list.appendChild(card);
+        });
+      }
+
+      function openQuiz(subjectId, deckId) {
+        state.subjectId = subjectId;
+        state.deckId = deckId;
         state.currentIndex = 0;
         state.filter = "all";
         document.getElementById("filter-select").value = "all";
-        document.getElementById("home-screen").classList.add("hidden");
-        document.getElementById("quiz-screen").classList.remove("hidden");
-        if (state.mode === "exam" && !state.submitted[id]) { state.examElapsed = 0; startTimer(); }
-        else { stopTimer(); }
+        var unit = getActiveUnit();
+        applyUnitOrder(unit);
+        saveState();
+        showScreen("quiz");
+        if (state.mode === "exam" && !state.submitted[unit.key]) {
+          state.examElapsed = 0;
+          startTimer();
+        } else {
+          stopTimer();
+        }
         renderQuiz();
+        window.scrollTo({ top: 0 });
       }
 
-      function backToHome() {
+      function goBackFromQuiz() {
         stopTimer();
-        state.screen = "home";
-        document.getElementById("quiz-screen").classList.add("hidden");
-        document.getElementById("home-screen").classList.remove("hidden");
-        renderHome();
+        var subj = getCurrentSubject();
+        if (Array.isArray(subj.decks)) {
+          renderDeckPicker();
+          showScreen("deck");
+        } else {
+          renderHome();
+          showScreen("home");
+        }
       }
 
-      function gradeSubject(subj) {
-        let score = 0, total = 0;
-        subj.questions.forEach(function (q) {
-          const a = state.answers[q.id];
-          if (q.type === "mcq") { total += 1; if (a === q.answer) score += 1; }
-          else { q.statements.forEach(function (_, idx) { total += 1; if (a && a[idx] === q.answer[idx]) score += 1; }); }
+      function gradeUnit(unit) {
+        var score = 0;
+        var total = 0;
+        unit.questions.forEach(function (q) {
+          var a = state.answers[q.id];
+          if (q.type === "mcq") {
+            total += 1;
+            if (a === q.answer) score += 1;
+          } else {
+            q.statements.forEach(function (_, idx) {
+              total += 1;
+              if (a && a[idx] === q.answer[idx]) score += 1;
+            });
+          }
         });
-        const pct = total > 0 ? Math.round((score / total) * 100) : 0;
-        state.submitted[subj.id] = { score: score, total: total, pct: pct, timeSec: state.examElapsed };
+        var pct = total > 0 ? Math.round((score / total) * 100) : 0;
+        state.submitted[unit.key] = { score: score, total: total, pct: pct, timeSec: state.examElapsed };
         stopTimer();
         saveState();
         renderQuiz();
       }
 
       function renderQuiz() {
-        const subj = getCurrentSubject();
-        document.getElementById("quiz-subj-title").textContent = subj.emoji + " " + subj.name;
-        const isExam = state.mode === "exam";
-        const isSubmitted = Boolean(state.submitted[subj.id]);
+        var unit = getActiveUnit();
+        document.getElementById("quiz-subj-title").textContent = unit.title;
+        var isExam = state.mode === "exam";
+        var isSubmitted = Boolean(state.submitted[unit.key]);
+
         document.getElementById("mode-study-btn").classList.toggle("active", !isExam);
         document.getElementById("mode-exam-btn").classList.toggle("active", isExam);
         document.getElementById("view-single-btn").classList.toggle("active", state.view === "single");
         document.getElementById("view-all-btn").classList.toggle("active", state.view === "all");
 
-        const timerEl = document.getElementById("exam-timer");
-        const submitBtn = document.getElementById("submit-btn");
-        if (isExam && !isSubmitted) { timerEl.classList.remove("hidden"); timerEl.textContent = formatTime(state.examElapsed); submitBtn.classList.remove("hidden"); }
-        else { timerEl.classList.add("hidden"); submitBtn.classList.add("hidden"); }
+        var filterEl = document.getElementById("filter-select");
+        var hasTf = unit.questions.some(function (q) { return q.type === "tf"; });
+        if (hasTf) {
+          filterEl.classList.remove("hidden");
+        } else {
+          filterEl.classList.add("hidden");
+          state.filter = "all";
+          filterEl.value = "all";
+        }
 
-        const banner = document.getElementById("result-banner");
+        var timerEl = document.getElementById("exam-timer");
+        var submitBtn = document.getElementById("submit-btn");
+        if (isExam && !isSubmitted) {
+          timerEl.classList.remove("hidden");
+          timerEl.textContent = formatTime(state.examElapsed);
+          submitBtn.classList.remove("hidden");
+        } else {
+          timerEl.classList.add("hidden");
+          submitBtn.classList.add("hidden");
+        }
+
+        var banner = document.getElementById("result-banner");
         if (isExam && isSubmitted) {
-          const res = state.submitted[subj.id];
+          var res = state.submitted[unit.key];
           banner.classList.remove("hidden");
-          banner.innerHTML = '<div><strong>Kết quả: ' + res.score + '/' + res.total + ' ý đúng (' + res.pct + '%)</strong><div class="result-sub">Thời gian làm bài: ' + formatTime(res.timeSec) + '</div></div><button id="retake-btn" class="nav-btn primary" type="button">Làm lại</button>';
+          banner.innerHTML =
+            '<div><strong>Kết quả: ' + res.score + '/' + res.total + ' ý đúng (' + res.pct + '%)</strong><div class="result-sub">Thời gian làm bài: ' + formatTime(res.timeSec) + '</div></div>' +
+            '<button id="retake-btn" class="nav-btn primary" type="button">Làm lại</button>';
           document.getElementById("retake-btn").addEventListener("click", function () {
-            delete state.submitted[subj.id];
-            subj.questions.forEach(function (q) { delete state.answers[q.id]; });
+            delete state.submitted[unit.key];
+            unit.questions.forEach(function (q) { delete state.answers[q.id]; });
+            applyUnitOrder(unit);
+            state.currentIndex = 0;
             state.examElapsed = 0;
             startTimer();
             saveState();
             renderQuiz();
           });
-        } else { banner.classList.add("hidden"); }
+        } else {
+          banner.classList.add("hidden");
+        }
 
-        const list = getFilteredQuestions();
-        const container = document.getElementById("question-container");
+        var list = getFilteredQuestions();
+        var container = document.getElementById("question-container");
         container.innerHTML = "";
         if (list.length === 0) {
           container.innerHTML = '<div class="empty-msg">Không có câu hỏi nào thuộc bộ lọc này.</div>';
@@ -1127,61 +1751,95 @@
         }
         if (state.currentIndex >= list.length) state.currentIndex = list.length - 1;
         if (state.currentIndex < 0) state.currentIndex = 0;
-        const toRender = state.view === "single" ? [list[state.currentIndex]] : list;
+        var toRender = state.view === "single" ? [list[state.currentIndex]] : list;
 
         toRender.forEach(function (q, renderIdx) {
-          const card = document.createElement("article");
+          var card = document.createElement("article");
           card.className = "q-card";
-          const displayNum = state.view === "single" ? state.currentIndex + 1 : renderIdx + 1;
+          var displayNum = state.view === "single" ? state.currentIndex + 1 : renderIdx + 1;
           card.innerHTML = '<div class="q-part"><span>' + q.part + '</span><span>' + displayNum + '/' + list.length + '</span></div>';
-          if (q.passage) { const p = document.createElement("div"); p.className = "q-passage"; p.textContent = q.passage; card.appendChild(p); }
-          if (q.svg) { const sw = document.createElement("div"); sw.className = "q-svg-wrap"; sw.innerHTML = q.svg; card.appendChild(sw); }
-          const qt = document.createElement("div"); qt.className = "q-text"; qt.innerHTML = q.question; card.appendChild(qt);
 
-          const userAns = state.answers[q.id];
-          const reveal = !isExam || isSubmitted;
+          if (q.passage) {
+            var p = document.createElement("div");
+            p.className = "q-passage";
+            p.innerHTML = q.passage;
+            card.appendChild(p);
+          }
+          if (q.svg) {
+            var sw = document.createElement("div");
+            sw.className = "q-svg-wrap";
+            sw.innerHTML = q.svg;
+            card.appendChild(sw);
+          }
+          var qt = document.createElement("div");
+          qt.className = "q-text";
+          qt.innerHTML = q.question;
+          card.appendChild(qt);
+
+          var userAns = state.answers[q.id];
+          var reveal = !isExam || isSubmitted;
 
           if (q.type === "mcq") {
-            const optsWrap = document.createElement("div"); optsWrap.className = "options-list";
+            var optsWrap = document.createElement("div");
+            optsWrap.className = "options-list";
             ["A", "B", "C", "D"].forEach(function (key) {
-              const btn = document.createElement("button"); btn.type = "button"; btn.className = "opt-btn";
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "opt-btn";
               if (userAns) {
-                if (reveal) { if (key === q.answer) btn.classList.add("correct"); else if (key === userAns) btn.classList.add("wrong"); }
-                else if (key === userAns) btn.classList.add("selected");
+                if (reveal) {
+                  if (key === q.answer) btn.classList.add("correct");
+                  else if (key === userAns) btn.classList.add("wrong");
+                } else if (key === userAns) {
+                  btn.classList.add("selected");
+                }
               }
               btn.innerHTML = '<span class="opt-key">' + key + '.</span><span>' + q.options[key] + '</span>';
-              btn.addEventListener("click", function () { if (isExam && isSubmitted) return; state.answers[q.id] = key; saveState(); renderQuiz(); });
+              btn.addEventListener("click", function () {
+                if (isExam && isSubmitted) return;
+                state.answers[q.id] = key;
+                saveState();
+                renderQuiz();
+              });
               optsWrap.appendChild(btn);
             });
             card.appendChild(optsWrap);
             if (reveal && userAns) {
-              const exp = document.createElement("div"); exp.className = "explanation-box";
+              var exp = document.createElement("div");
+              exp.className = "explanation-box";
               exp.innerHTML = '<div class="exp-title">' + (userAns === q.answer ? "✓ Chính xác! " : "✗ Sai (Đáp án đúng: " + q.answer + "). ") + '💡 Giải thích:</div><div>' + q.explanation + '</div>';
               card.appendChild(exp);
             }
           } else {
-            const tfAnsObj = userAns || {};
-            let anyPicked = false;
+            var tfAnsObj = userAns || {};
+            var anyPicked = false;
             q.statements.forEach(function (stmt, sIdx) {
-              const row = document.createElement("div"); row.className = "tf-row";
-              const picked = tfAnsObj[sIdx];
+              var row = document.createElement("div");
+              row.className = "tf-row";
+              var picked = tfAnsObj[sIdx];
               if (typeof picked === "boolean") anyPicked = true;
               row.innerHTML = '<div class="tf-stmt">' + stmt + '</div>';
-              const btns = document.createElement("div"); btns.className = "tf-btns";
+              var btns = document.createElement("div");
+              btns.className = "tf-btns";
               [true, false].forEach(function (val) {
-                const b = document.createElement("button"); b.type = "button"; b.className = "tf-btn"; b.textContent = val ? "Đúng" : "Sai";
+                var b = document.createElement("button");
+                b.type = "button";
+                b.className = "tf-btn";
+                b.textContent = val ? "Đúng" : "Sai";
                 if (picked === val) b.classList.add(reveal ? (val === q.answer[sIdx] ? "correct" : "wrong") : "selected");
                 b.addEventListener("click", function () {
                   if (isExam && isSubmitted) return;
                   if (!state.answers[q.id]) state.answers[q.id] = {};
-                  state.answers[q.id][sIdx] = val; saveState(); renderQuiz();
+                  state.answers[q.id][sIdx] = val;
+                  saveState();
+                  renderQuiz();
                 });
                 btns.appendChild(b);
               });
               row.appendChild(btns);
               if (reveal && typeof picked === "boolean") {
-                const fb = document.createElement("div");
-                const ok = picked === q.answer[sIdx];
+                var fb = document.createElement("div");
+                var ok = picked === q.answer[sIdx];
                 fb.className = "tf-feedback " + (ok ? "ok" : "bad");
                 fb.textContent = ok ? "✓ Đúng" : "✗ Sai (Đáp án: " + (q.answer[sIdx] ? "Đúng" : "Sai") + ")";
                 row.appendChild(fb);
@@ -1189,9 +1847,10 @@
               card.appendChild(row);
             });
             if (reveal && anyPicked) {
-              const exp = document.createElement("div"); exp.className = "explanation-box";
-              exp.innerHTML = '<div class="exp-title">💡 Lời giải chi tiết:</div><div>' + q.explanation + '</div>';
-              card.appendChild(exp);
+              var tfExp = document.createElement("div");
+              tfExp.className = "explanation-box";
+              tfExp.innerHTML = '<div class="exp-title">💡 Lời giải chi tiết:</div><div>' + q.explanation + '</div>';
+              card.appendChild(tfExp);
             }
           }
           container.appendChild(card);
@@ -1202,28 +1861,98 @@
         document.getElementById("next-btn").disabled = state.view !== "single" || state.currentIndex >= list.length - 1;
       }
 
-      document.addEventListener("DOMContentLoaded", function () {
-        loadState(); applyTheme(); renderHome();
+      function init() {
+        try {
+          loadState();
+          applyTheme();
+          renderHome();
+        } catch (err) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          state.answers = {};
+          state.submitted = {};
+          state.questionOrder = {};
+          renderHome();
+        }
+
         document.getElementById("theme-toggle-home").addEventListener("click", toggleTheme);
+        document.getElementById("theme-toggle-deck").addEventListener("click", toggleTheme);
         document.getElementById("theme-toggle-quiz").addEventListener("click", toggleTheme);
-        document.getElementById("back-home-btn").addEventListener("click", backToHome);
-        document.getElementById("mode-study-btn").addEventListener("click", function () { state.mode = "study"; stopTimer(); saveState(); renderQuiz(); });
-        document.getElementById("mode-exam-btn").addEventListener("click", function () { state.mode = "exam"; if (!state.submitted[state.subjectId]) { state.examElapsed = 0; startTimer(); } saveState(); renderQuiz(); });
-        document.getElementById("filter-select").addEventListener("change", function (e) { state.filter = e.target.value; state.currentIndex = 0; renderQuiz(); });
-        document.getElementById("view-single-btn").addEventListener("click", function () { state.view = "single"; renderQuiz(); });
-        document.getElementById("view-all-btn").addEventListener("click", function () { state.view = "all"; renderQuiz(); });
-        document.getElementById("prev-btn").addEventListener("click", function () { if (state.currentIndex > 0) { state.currentIndex -= 1; renderQuiz(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
-        document.getElementById("next-btn").addEventListener("click", function () { const list = getFilteredQuestions(); if (state.currentIndex < list.length - 1) { state.currentIndex += 1; renderQuiz(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
-        document.getElementById("clear-btn").addEventListener("click", function () {
-          const subj = getCurrentSubject();
-          subj.questions.forEach(function (q) { delete state.answers[q.id]; });
-          delete state.submitted[subj.id];
-          if (state.mode === "exam") { state.examElapsed = 0; startTimer(); }
-          saveState(); renderQuiz();
+
+        document.getElementById("back-from-deck-btn").addEventListener("click", function () {
+          renderHome();
+          showScreen("home");
         });
-        document.getElementById("submit-btn").addEventListener("click", function () { gradeSubject(getCurrentSubject()); });
-      });
+        document.getElementById("back-from-quiz-btn").addEventListener("click", goBackFromQuiz);
+
+        document.getElementById("mode-study-btn").addEventListener("click", function () {
+          state.mode = "study";
+          stopTimer();
+          saveState();
+          renderQuiz();
+        });
+        document.getElementById("mode-exam-btn").addEventListener("click", function () {
+          state.mode = "exam";
+          var unit = getActiveUnit();
+          if (!state.submitted[unit.key]) {
+            state.examElapsed = 0;
+            startTimer();
+          }
+          saveState();
+          renderQuiz();
+        });
+        document.getElementById("filter-select").addEventListener("change", function (e) {
+          state.filter = e.target.value;
+          state.currentIndex = 0;
+          renderQuiz();
+        });
+        document.getElementById("view-single-btn").addEventListener("click", function () {
+          state.view = "single";
+          renderQuiz();
+        });
+        document.getElementById("view-all-btn").addEventListener("click", function () {
+          state.view = "all";
+          renderQuiz();
+        });
+        document.getElementById("prev-btn").addEventListener("click", function () {
+          if (state.currentIndex > 0) {
+            state.currentIndex -= 1;
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+        document.getElementById("next-btn").addEventListener("click", function () {
+          var list = getFilteredQuestions();
+          if (state.currentIndex < list.length - 1) {
+            state.currentIndex += 1;
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+        document.getElementById("clear-btn").addEventListener("click", function () {
+          var unit = getActiveUnit();
+          unit.questions.forEach(function (q) { delete state.answers[q.id]; });
+          delete state.submitted[unit.key];
+          applyUnitOrder(unit);
+          state.currentIndex = 0;
+          if (state.mode === "exam") {
+            state.examElapsed = 0;
+            startTimer();
+          }
+          saveState();
+          renderQuiz();
+        });
+        document.getElementById("submit-btn").addEventListener("click", function () {
+          gradeUnit(getActiveUnit());
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
 </html>
+```
