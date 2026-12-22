@@ -506,6 +506,132 @@
  text-align: left;
  }
  table.mini th { background: var(--bg-elev); }
+
+/* Giao diện gọn hơn, ưu tiên màn hình điện thoại */
+body { font-size: 14px; line-height: 1.45; }
+.app { max-width: 760px; padding: 10px 10px 48px; }
+.topbar { padding: 8px 12px; border-radius: 15px; margin-bottom: 13px; top: 6px; }
+.topbar h1 { font-size: 1.04rem; }
+.icon-btn { width: 34px; height: 34px; border-radius: 10px; font-size: .92rem; }
+.pill-btn { padding: 6px 10px; font-size: .8rem; border-radius: 9px; }
+.home-summary { padding: 8px 11px; margin-bottom: 11px; font-size: .8rem; border-radius: 12px; }
+.home-grid { gap: 10px; margin-bottom: 18px; }
+.sub-card { border-radius: 15px; }
+.sub-body { padding: 11px 12px 12px; }
+.sub-top { margin-bottom: 9px; }
+.sub-emoji { font-size: 1.35rem; }
+.sub-badge { font-size: .72rem; padding: 3px 8px; }
+.sub-title { font-size: .96rem; margin-bottom: 4px; }
+.sub-desc { font-size: .78rem; margin-bottom: 10px; }
+.sub-meta { font-size: .73rem; }
+.section-label { font-size: .78rem; margin: 16px 0 9px 2px; }
+.menu-list { gap: 10px; }
+.menu-card { border-radius: 13px; }
+.menu-inner { padding: 12px 14px; gap: 9px; }
+.menu-title { font-size: .96rem; margin-bottom: 3px; }
+.menu-sub { font-size: .78rem; }
+.menu-pill { font-size: .72rem; padding: 4px 9px; }
+.quiz-bar { padding: 8px 10px; margin-bottom: 10px; font-size: .8rem; border-radius: 12px; }
+.quiz-actions, .filter-row { gap: 6px; }
+.chip { padding: 6px 10px; font-size: .76rem; }
+.q-card { padding: 12px; margin-bottom: 10px; border-radius: 13px; }
+.q-head { gap: 5px; margin-bottom: 7px; }
+.q-badge { font-size: .69rem; padding: 3px 7px; }
+.q-src { font-size: .67rem; padding: 2px 6px; }
+.q-text { font-size: .91rem; margin-bottom: 9px; }
+.passage { padding: 9px 10px; font-size: .81rem; margin-bottom: 9px; }
+.opt { padding: 8px 10px; border-radius: 9px; font-size: .84rem; }
+.opts { gap: 6px; }
+.exp-box { font-size: .8rem; padding: 8px 10px; }
+.result-banner { padding: 14px; border-radius: 13px; }
+.result-score { font-size: 1.65rem; }
+.f-card { padding: 11px 13px; margin-bottom: 9px; }
+.f-title { font-size: .94rem; }
+.f-eq { font-size: .85rem; padding: 7px 9px; }
+.f-note { font-size: .78rem; }
+.search-inp { padding: 8px 10px; font-size: .82rem; }
+
+/* Bố cục Part 4 theo đề PDF: 1 đoạn đọc, sau đó Question 1-5 */
+.passage-group {
+ background: var(--bg-card);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 12px;
+ margin-bottom: 12px;
+}
+.passage-group > .passage.cloze-passage {
+ margin: 0 0 8px;
+ padding: 2px 3px 12px;
+ border: 0;
+ border-bottom: 1px solid var(--border);
+ border-radius: 0;
+ background: transparent;
+ font-size: .84rem;
+ line-height: 1.62;
+}
+.cloze-passage .passage-label {
+ font-size: .82rem;
+ font-weight: 800;
+ margin-bottom: 6px;
+}
+.cloze-passage .passage-title {
+ text-align: center;
+ font-weight: 800;
+ font-size: .87rem;
+ line-height: 1.4;
+ margin: 0 0 9px;
+}
+.cloze-passage .passage-content strong { font-weight: 800; }
+.cloze-passage .passage-source {
+ text-align: right;
+ font-size: .75rem;
+ font-style: italic;
+ color: var(--muted);
+ margin-top: 7px;
+}
+.cloze-question {
+ display: grid;
+ grid-template-columns: 92px minmax(0, 1fr);
+ align-items: start;
+ gap: 8px;
+ padding: 7px 2px;
+ border-top: 1px solid var(--border);
+}
+.cloze-question:first-child { border-top: 0; }
+.cloze-q-label {
+ font-size: .82rem;
+ font-weight: 800;
+ padding: 7px 0 0;
+ white-space: nowrap;
+}
+.cloze-question .opts {
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: 5px;
+}
+.cloze-question .opt {
+ min-width: 0;
+ padding: 7px 8px;
+ font-size: .78rem;
+ line-height: 1.35;
+ overflow-wrap: anywhere;
+}
+.cloze-question .exp-box { grid-column: 1 / -1; margin-top: 4px; }
+@media (max-width: 620px) {
+ .cloze-question { grid-template-columns: 1fr; gap: 5px; }
+ .cloze-q-label { padding-top: 0; }
+ .cloze-question .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+ .app { padding: 8px 8px 40px; }
+ .home-grid { gap: 8px; }
+ .sub-body { padding: 10px; }
+ .menu-inner { padding: 11px 12px; }
+ .passage-group { padding: 9px; }
+ .cloze-passage { font-size: .81rem; }
+ .cloze-question { padding: 7px 1px 8px; }
+ .cloze-question .opt { min-width: 0; overflow-wrap: anywhere; }
+}
+
 </style>
 </head>
 <body>
@@ -523,6 +649,7 @@
  <div id="err-box" class="err-banner hide"></div>
  <div id="view-root"></div>
 </div>
+
 <script>
 window.onerror = function(msg, src, line, col) {
  var b = document.getElementById('err-box');
@@ -531,6 +658,7 @@ window.onerror = function(msg, src, line, col) {
  b.textContent = 'Lỗi runtime: ' + msg + (line ? ' (dòng ' + line + ':' + col + ')' : '');
  }
 };
+
 const SVGS = {
   "ly_c9": "<svg viewBox=\"0 0 380 185\" width=\"360\" height=\"175\" xmlns=\"http://www.w3.org/2000/svg\">\n <line x1=\"35\" y1=\"95\" x2=\"355\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n <line x1=\"65\" y1=\"168\" x2=\"65\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n <polygon points=\"355,95 348,91 348,99\" fill=\"#1e293b\"/>\n <polygon points=\"65,18 61,25 69,25\" fill=\"#1e293b\"/>\n <line x1=\"65\" y1=\"35\" x2=\"340\" y2=\"35\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/>\n <line x1=\"65\" y1=\"155\" x2=\"340\" y2=\"155\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/>\n <path d=\"M65,65 Q100,15 135,65 T205,65 T275,65 T345,65\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\" transform=\"translate(0,30)\"/>\n <text x=\"357\" y=\"99\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">t (s)<\/text>\n <text x=\"32\" y=\"22\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">x (cm)<\/text>\n <text x=\"48\" y=\"39\" font-size=\"11\" fill=\"#1e293b\">+4<\/text>\n <text x=\"48\" y=\"159\" font-size=\"11\" fill=\"#1e293b\">-4<\/text>\n <text x=\"50\" y=\"109\" font-size=\"11\" fill=\"#1e293b\">O<\/text>\n <text x=\"115\" y=\"178\" font-size=\"10\" fill=\"#64748b\">(Minh họa dạng đồ thị hình sin biên độ 4 cm)<\/text>\n <\/svg>",
   "ly_c10": "<svg viewBox=\"0 0 380 185\" width=\"360\" height=\"175\" xmlns=\"http://www.w3.org/2000/svg\">\n <line x1=\"30\" y1=\"92\" x2=\"355\" y2=\"92\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n <line x1=\"55\" y1=\"165\" x2=\"55\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n <polygon points=\"355,92 348,88 348,96\" fill=\"#1e293b\"/>\n <polygon points=\"55,18 51,25 59,25\" fill=\"#1e293b\"/>\n <path d=\"M55,92 Q85,26 115,92 T175,92 T235,92 T295,92\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n <circle cx=\"175\" cy=\"92\" r=\"4\" fill=\"#dc2626\"/>\n <circle cx=\"235\" cy=\"92\" r=\"4\" fill=\"#dc2626\"/>\n <text x=\"170\" y=\"112\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">P<\/text>\n <text x=\"230\" y=\"112\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">R<\/text>\n <text x=\"357\" y=\"96\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">t<\/text>\n <text x=\"42\" y=\"22\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">x<\/text>\n <text x=\"41\" y=\"106\" font-size=\"11\" fill=\"#1e293b\">O<\/text>\n <line x1=\"175\" y1=\"122\" x2=\"235\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n <text x=\"184\" y=\"138\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">PR = T/2<\/text>\n <\/svg>",
@@ -8768,6 +8896,7 @@ if (state.theme === 'light') document.body.classList.add('light');
 function saveState() {
  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
 }
+
 let nav = { view: 'home', sub: null, mode: null };
 let quizItems = [];
 let quizSourceFilter = 'all';
@@ -8779,6 +8908,7 @@ let examDraft = { mcq: {}, tf: {}, sa: {} };
 let formulaSearch = '';
 let formulaCat = 'Tất cả';
 let currentFormulaCats = [];
+
 function esc(s) {
  return String(s === undefined || s === null ? '' : s)
  .replace(/&/g, '&amp;')
@@ -8798,6 +8928,7 @@ function getSubObj(subId) {
 function isExtraSrc(src) {
  return String(src || '').includes('Luyện thêm');
 }
+
 function extractNumKey(numStr) {
  const s = String(numStr || '');
  const matches = s.match(/\d+/g);
@@ -8806,6 +8937,7 @@ function extractNumKey(numStr) {
  const tail = s.match(/(\d+)([a-zA-Z]+)$/);
  return [n, tail ? tail[2].toLowerCase() : ''];
 }
+
 function sortByOriginalOrder(arr) {
  // Riêng môn Tiếng Anh: giữ đúng thứ tự câu trong BASE_DATA.
  // Không sắp theo số câu vì Part 4 có nhiều đoạn cùng bắt đầu từ Q1.
@@ -8824,6 +8956,7 @@ function sortByOriginalOrder(arr) {
  return String(a.id).localeCompare(String(b.id));
  });
 }
+
 function getSubProgress(subId) {
  const items = getSubItems(subId);
  let done = 0;
@@ -8835,6 +8968,7 @@ function getSubProgress(subId) {
  const total = items.filter(x => x.type !== 'essay').length;
  return { done, total, all: items.length, pct: total ? Math.round((done / total) * 100) : 0 };
 }
+
 function shuffleArr(arr) {
  const a = arr.slice();
  for (let i = a.length - 1; i > 0; i--) {
@@ -8843,6 +8977,7 @@ function shuffleArr(arr) {
  }
  return a;
 }
+
 function prepareMcqShuffle(item) {
  const letters = ['A', 'B', 'C', 'D'];
  const pairs = item.opts.map((txt, idx) => ({
@@ -8857,11 +8992,13 @@ function prepareMcqShuffle(item) {
  _ans: sh.findIndex(p => p.isAns)
  });
 }
+
 function toggleTheme() {
  document.body.classList.toggle('light');
  state.theme = document.body.classList.contains('light') ? 'light' : 'dark';
  saveState();
 }
+
 function resetAll() {
  if (!confirm('Xóa toàn bộ tiến độ đã lưu để làm lại từ đầu?')) return;
  state.mcq = {};
@@ -8870,6 +9007,7 @@ function resetAll() {
  saveState();
  renderView();
 }
+
 function goBack() {
  stopTimer();
  if (nav.view === 'quiz' || nav.view === 'formulas') {
@@ -8881,6 +9019,7 @@ function goBack() {
  renderView();
  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function openSubject(subId) {
  nav.view = 'subject';
  nav.sub = subId;
@@ -8888,12 +9027,14 @@ function openSubject(subId) {
  renderView();
  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function stopTimer() {
  if (examTimer) {
  clearInterval(examTimer);
  examTimer = null;
  }
 }
+
 function getFilteredPool(subId, mode, srcFilter) {
  let all = getSubItems(subId);
  if (srcFilter === 'core') all = all.filter(x => !isExtraSrc(x.src));
@@ -8916,10 +9057,12 @@ function getFilteredPool(subId, mode, srcFilter) {
  }
  return all;
 }
+
 function setSourceFilter(f) {
  quizSourceFilter = f;
  startQuiz(nav.sub, nav.mode, true, quizIsShuffled);
 }
+
 function startQuiz(subId, mode, keepFilter, doShuffle) {
  stopTimer();
  nav.view = 'quiz';
@@ -8928,11 +9071,13 @@ function startQuiz(subId, mode, keepFilter, doShuffle) {
  if (!keepFilter) quizSourceFilter = 'all';
  examSubmitted = false;
  examDraft = { mcq: {}, tf: {}, sa: {} };
+
  const isEnglish = subId === 'anh';
  const defaultShuffle = !isEnglish && (mode !== 'sa_essay' && mode !== 'essay');
  // Môn Tiếng Anh luôn giữ thứ tự câu gốc, kể cả khi nút xáo trộn được gọi.
  const wantShuffle = isEnglish ? false : ((doShuffle !== undefined) ? doShuffle : defaultShuffle);
  quizIsShuffled = wantShuffle;
+
  const pool = getFilteredPool(subId, mode, quizSourceFilter);
  if (mode === 'exam' && pool.length > 0) {
  examSeconds = 45 * 60;
@@ -8945,16 +9090,19 @@ function startQuiz(subId, mode, keepFilter, doShuffle) {
  }
  }, 1000);
  }
+
  const ordered = wantShuffle ? shuffleArr(pool) : sortByOriginalOrder(pool);
  quizItems = ordered.map(it => it.type === 'mcq' ? prepareMcqShuffle(it) : it);
  renderView();
  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function formatTime(sec) {
  const m = Math.floor(sec / 60);
  const s = sec % 60;
  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
 }
+
 function openFormulas(subId) {
  stopTimer();
  nav.view = 'formulas';
@@ -8964,17 +9112,20 @@ function openFormulas(subId) {
  renderView();
  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function setFormulaCat(idx) {
  if (currentFormulaCats[idx] !== undefined) {
  formulaCat = currentFormulaCats[idx];
  renderView();
  }
 }
+
 function renderView() {
  try {
  const root = document.getElementById('view-root');
  const backBtn = document.getElementById('btn-back');
  const titleEl = document.getElementById('topbar-title');
+
  if (nav.view === 'home') {
  backBtn.classList.add('hide');
  titleEl.textContent = '📚 Ôn thi lớp 11';
@@ -9019,8 +9170,10 @@ function renderView() {
  root.innerHTML = html;
  return;
  }
+
  const s = getSubObj(nav.sub);
  backBtn.classList.remove('hide');
+
  if (nav.view === 'subject') {
  titleEl.textContent = s.emoji + ' ' + s.name;
  const all = getSubItems(s.id);
@@ -9037,6 +9190,7 @@ function renderView() {
  return false;
  }).length;
  const fList = FORMULAS[s.id] || [];
+
  const srcSummary = nExtra > 0
  ? `Đề cương gốc: <b>${nCore}</b> · Luyện thêm SGK: <b>${nExtra}</b>`
  : `Đề cương gốc: <b>${nCore}</b>`;
@@ -9058,6 +9212,7 @@ function renderView() {
  <span class="menu-pill">${isEnglishSubject ? nMcq : mainQuestionCount} câu</span>
  </div>
  </div>`;
+
  if (nSa > 0 && nEs > 0) {
  html += `<div class="menu-card" onclick="startQuiz('${s.id}','sa_essay')">
  <div class="sub-accent"></div>
@@ -9086,6 +9241,7 @@ function renderView() {
  </div>
  </div>`;
  }
+
  html += `<div class="menu-card" onclick="startQuiz('${s.id}','exam')">
  <div class="sub-accent"></div>
  <div class="menu-inner">
@@ -9116,6 +9272,7 @@ function renderView() {
  root.innerHTML = html;
  return;
  }
+
  if (nav.view === 'formulas') {
  titleEl.textContent = '📐 Công thức · ' + s.name;
  const fList = FORMULAS[s.id] || [];
@@ -9132,9 +9289,11 @@ function renderView() {
  renderFormulasOnly();
  return;
  }
+
  if (nav.view === 'quiz') {
  const modeName = (s.id === 'anh' && nav.mode === 'mcq_tf') ? 'Luyện trắc nghiệm' : ({ mcq_tf: 'TN & Đ/S', sa_essay: 'Tự luận & TLN', sa: 'Trả lời ngắn', essay: 'Tự luận', wrong: 'Câu làm sai', exam: 'Thi thử' }[nav.mode] || '');
  titleEl.textContent = s.emoji + ' ' + modeName + ' · ' + s.name;
+
  let html = '';
  if (nav.mode === 'exam') {
  if (examSubmitted) {
@@ -9171,6 +9330,7 @@ function renderView() {
  }
  html += `</div></div>`;
  }
+
  const subAll = getSubItems(s.id);
  const hasCore = subAll.some(x => !isExtraSrc(x.src));
  const hasExtra = subAll.some(x => isExtraSrc(x.src));
@@ -9181,14 +9341,31 @@ function renderView() {
  <button class="chip ${quizSourceFilter === 'extra' ? 'active' : ''}" onclick="setSourceFilter('extra')">Chỉ luyện thêm SGK</button>
  </div>`;
  }
+
  if (!quizItems.length) {
  html += '<div class="empty">Không có câu hỏi nào trong mục này.</div>';
  root.innerHTML = html;
  return;
  }
- quizItems.forEach((it, idx) => {
- html += renderQuestionCard(it, idx);
- });
+
+ for (let i = 0; i < quizItems.length;) {
+ const it = quizItems[i];
+ const isClozePassage = s.id === 'anh' && it.type === 'mcq' && /^p4_/.test(it.passage || '');
+ if (isClozePassage) {
+ const group = [];
+ const passageId = it.passage;
+ let j = i;
+ while (j < quizItems.length && quizItems[j].type === 'mcq' && quizItems[j].passage === passageId) {
+ group.push(quizItems[j]);
+ j++;
+ }
+ html += renderPassageGroup(group, i);
+ i = j;
+ } else {
+ html += renderQuestionCard(it, i);
+ i++;
+ }
+ }
  root.innerHTML = html;
  }
  } catch (err) {
@@ -9199,6 +9376,7 @@ function renderView() {
  }
  }
 }
+
 function renderFormulasOnly() {
  const fList = FORMULAS[nav.sub] || [];
  const s = getSubObj(nav.sub);
@@ -9225,22 +9403,27 @@ function renderFormulasOnly() {
  return `<div class="f-card" style="--accent:${s.color}">${inner}</div>`;
  }).join('');
 }
-function renderQuestionCard(it, idx) {
+
+function renderQuestionCard(it, idx, grouped = false) {
  const isExam = nav.mode === 'exam';
  const showTypeChip = (nav.mode === 'sa_essay');
  const typeChip = showTypeChip
  ? (it.type === 'sa' ? '<span class="q-type-chip">TLN · 4 ô</span>' : '<span class="q-type-chip essay">Tự luận</span>')
  : '';
- let h = `<div class="q-card"><div class="q-head">
+ const qNumber = (String(it.num || '').match(/Q(\d+)/i) || [])[1] || (idx + 1);
+ let h = grouped
+ ? `<div class="cloze-question"><div class="cloze-q-label">Question ${qNumber}.</div>`
+ : `<div class="q-card"><div class="q-head">
  <div class="q-head-left">
  <span class="q-badge">Câu ${idx + 1} · ${esc(it.num)}</span>
  ${typeChip}
  </div>
  <span class="q-src">${esc(it.src || '')}</span>
  </div>`;
- if (it.passage && PASSAGES[it.passage]) h += `<div class="passage">${PASSAGES[it.passage]}</div>`;
- h += `<div class="q-text">${esc(it.q)}</div>`;
+ if (!grouped && it.passage && PASSAGES[it.passage]) h += `<div class="passage">${PASSAGES[it.passage]}</div>`;
+ if (!grouped) h += `<div class="q-text">${esc(it.q)}</div>`;
  if (it.svg && SVGS[it.svg]) h += `<div class="svg-box">${SVGS[it.svg]}</div>`;
+
  if (it.type === 'mcq') {
  const chosenOrig = isExam ? examDraft.mcq[it.id] : state.mcq[it.id];
  const revealed = isExam ? examSubmitted : (chosenOrig !== undefined);
@@ -9307,6 +9490,45 @@ function renderQuestionCard(it, idx) {
  }
  return h + '</div>';
 }
+
+function formatClozePassage(passageId) {
+ const raw = PASSAGES[passageId] || '';
+ const match = raw.match(/^<strong>Reading Passage (\d+) — ([\s\S]*?)<\/strong>\s*(?:\((.*?)\))?<br>([\s\S]*)$/i);
+ if (!match) return raw;
+ const number = match[1];
+ const title = match[2];
+ let body = match[4];
+ const emphasis = {
+  p4_1: ['Smart technology:', 'Green living:', 'Smart transport:'],
+  p4_2: ['The Green City:', 'The Smart City:'],
+  p4_3: ['Programme information:', 'Application requirements:'],
+  p4_4: [],
+  p4_5: ['Choose cleaner energy.', 'Protect our forests.', 'Reduce harmful emissions.'],
+  p4_6: ['What are greenhouse gases?', 'Why is the Earth getting warmer?', 'What are the causes and effects?']
+ };
+ (emphasis[passageId] || []).forEach(label => {
+  body = body.replace(label, `<strong>${label}</strong>`);
+ });
+ const source = {
+  p4_1: 'Adapted from English 11 – Global Success, Unit 3',
+  p4_2: 'Adapted from English 11 – Global Success, Unit 3',
+  p4_3: 'Adapted from English 11 – Global Success, Unit 4',
+  p4_4: 'Adapted from English 11 – Global Success, Unit 4',
+  p4_5: 'Adapted from English 11 – Global Success, Unit 5',
+  p4_6: 'Adapted from English 11 – Global Success, Unit 5'
+ }[passageId] || '';
+ return `<div class="passage cloze-passage"><div class="passage-label">Reading passage ${number}</div><div class="passage-title">${title}</div><div class="passage-content">${body}</div>${source ? `<div class="passage-source">(${source})</div>` : ''}</div>`;
+}
+function renderPassageGroup(items, startIndex) {
+ if (!items.length) return '';
+ const passageId = items[0].passage;
+ let html = '<section class="passage-group">';
+ html += formatClozePassage(passageId);
+ items.forEach((item, index) => {
+  html += renderQuestionCard(item, startIndex + index, true);
+ });
+ return html + '</section>';
+}
 function pickMcq(id, origIdx) {
  if (nav.mode === 'exam') {
  if (examSubmitted) return;
@@ -9318,6 +9540,7 @@ function pickMcq(id, origIdx) {
  saveState();
  renderView();
 }
+
 function pickTf(key, val) {
  if (nav.mode === 'exam') {
  if (examSubmitted) return;
@@ -9329,11 +9552,13 @@ function pickTf(key, val) {
  saveState();
  renderView();
 }
+
 function getBoxVal(qid) {
  const wrap = document.querySelector(`.sa-boxes[data-qid="${qid}"]`);
  if (!wrap) return '';
  return [...wrap.querySelectorAll('input')].map(i => i.value).join('');
 }
+
 function saInput(el, qid, bi) {
  const val = getBoxVal(qid);
  if (nav.mode === 'exam') examDraft.sa[qid] = val;
@@ -9342,6 +9567,7 @@ function saInput(el, qid, bi) {
  if (next) next.focus();
  }
 }
+
 function saPaste(e, qid) {
  const txt = (e.clipboardData || window.clipboardData).getData('text').trim().slice(0, 4);
  if (!txt) return;
@@ -9352,6 +9578,7 @@ function saPaste(e, qid) {
  inputs.forEach((inp, i) => { inp.value = txt[i] || ''; });
  if (nav.mode === 'exam') examDraft.sa[qid] = getBoxVal(qid);
 }
+
 function saKey(e, el, qid, bi) {
  if (e.key === 'Backspace' && !el.value && bi > 0) {
  const prev = el.parentElement.children[bi - 1];
@@ -9360,6 +9587,7 @@ function saKey(e, el, qid, bi) {
  checkSa(qid);
  }
 }
+
 function checkSa(qid) {
  const it = BASE_DATA.find(x => x.id === qid);
  const val = getBoxVal(qid);
@@ -9369,12 +9597,14 @@ function checkSa(qid) {
  saveState();
  renderView();
 }
+
 function submitExam() {
  examSubmitted = true;
  stopTimer();
  renderView();
  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 renderView();
 </script>
 </body>
