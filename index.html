@@ -8932,6 +8932,108 @@ const FORMULAS = {
       "title": "Giao thoa Y-âng & thang sóng điện từ",
       "eq": "i = λD / a\nVân sáng: x_s = k·i | Vân tối: x_t = (k + 0,5)·i\nc ≈ 3·10⁸ m/s",
       "note": "λ giảm dần: Vô tuyến → Hồng ngoại → Ánh sáng thấy → Tử ngoại → Tia X → Tia γ."
+    },
+    {
+      "cat": "Sóng cơ · Cơ bản",
+      "title": "Các đại lượng và công thức liên hệ của sóng",
+      "eq": "T = 1/f ;  f = 1/T\nω = 2πf = 2π/T\nv = λf = λ/T  ⇒  λ = v/f = vT\nN = f·t = t/T  (số dao động trong thời gian t)",
+      "note": "λ: bước sóng (m); v: tốc độ truyền sóng (m/s); f: tần số (Hz); T: chu kì (s). Quãng đường sóng truyền trong thời gian t: s = vt. Nhớ đổi các đại lượng về hệ SI trước khi tính."
+    },
+    {
+      "cat": "Sóng cơ · Cơ bản",
+      "title": "Phương trình sóng và chiều truyền sóng",
+      "eq": "u(x,t) = A·cos(ωt − 2πx/λ + φ₀)  (truyền theo +Ox)\nu(x,t) = A·cos(ωt + 2πx/λ + φ₀)  (truyền theo −Ox)\nk = 2π/λ  (số sóng)",
+      "note": "Một điểm trong môi trường dao động điều hòa với cùng tần số f của nguồn (nếu môi trường đồng tính, không tán sắc). Dấu − trước kx thường biểu thị sóng truyền theo chiều +Ox; dấu + biểu thị chiều −Ox."
+    },
+    {
+      "cat": "Sóng cơ · Pha dao động",
+      "title": "Độ lệch pha giữa hai điểm trên phương truyền sóng",
+      "eq": "|Δφ| = 2π·|Δx|/λ = 2π·|Δd|/λ\n|Δφ| = 2π·|Δt|/T  (xét cùng một điểm theo thời gian)\nCùng pha: Δx = kλ\nNgược pha: Δx = (k + 1/2)λ\nVuông pha: Δx = (2k + 1)λ/4",
+      "note": "k ∈ ℤ. Hai điểm cách nhau một số nguyên lần λ thì cùng pha; cách nhau số bán nguyên lần λ thì ngược pha. Với hai điểm không nằm trên cùng phương truyền, cần xét hiệu đường đi đến chúng."
+    },
+    {
+      "cat": "Giao thoa sóng · Cực đại & cực tiểu",
+      "title": "Hai nguồn kết hợp cùng pha",
+      "eq": "δ = |d₂ − d₁|  (hiệu đường đi)\nCực đại: δ = kλ\nCực tiểu: δ = (k + 1/2)λ\n(k ∈ ℤ)",
+      "note": "Áp dụng khi hai nguồn kết hợp dao động cùng pha. d₁, d₂ là khoảng cách từ điểm đang xét đến hai nguồn. Cực đại là nơi dao động tổng hợp mạnh nhất; cực tiểu là nơi triệt tiêu (nếu hai sóng có biên độ bằng nhau)."
+    },
+    {
+      "cat": "Giao thoa sóng · Cực đại & cực tiểu",
+      "title": "Hai nguồn kết hợp ngược pha",
+      "eq": "δ = |d₂ − d₁|\nCực đại: δ = (k + 1/2)λ\nCực tiểu: δ = kλ\n(k ∈ ℤ)",
+      "note": "Áp dụng khi hai nguồn kết hợp ngược pha. So với trường hợp hai nguồn cùng pha, điều kiện cực đại và cực tiểu đổi chỗ cho nhau."
+    },
+    {
+      "cat": "Giao thoa sóng · Cực đại & cực tiểu",
+      "title": "Công thức tổng quát theo độ lệch pha",
+      "eq": "Δφ = φ₂ − φ₁  (độ lệch pha tại điểm xét)\nCực đại: Δφ = 2kπ\nCực tiểu: Δφ = (2k + 1)π\nAₜₕ = √(A₁² + A₂² + 2A₁A₂·cosΔφ)\nNếu A₁ = A₂ = A:  Aₜₕ = 2A·|cos(Δφ/2)|",
+      "note": "Đây là cách tổng quát, dùng được cho hai dao động cùng tần số. Cực tiểu triệt tiêu hoàn toàn chỉ xảy ra khi hai biên độ bằng nhau và lệch pha π."
+    },
+    {
+      "cat": "Giao thoa sóng · Vị trí điểm",
+      "title": "Tìm cực đại, cực tiểu trên đoạn nối hai nguồn",
+      "eq": "Đặt S₁S₂ = a, S₁M = x ⇒ S₂M = a − x\nδ = |S₁M − S₂M| = |2x − a|\nNguồn cùng pha:  |2x − a| = kλ  (cực đại)\nNguồn cùng pha:  |2x − a| = (k + 1/2)λ  (cực tiểu)\nx = (a ± δ)/2 ;  điều kiện 0 < x < a",
+      "note": "Thay δ lần lượt bằng kλ hoặc (k + 1/2)λ. Chỉ nhận nghiệm nằm bên trong đoạn S₁S₂; nghiệm trùng nhau tại trung điểm chỉ tính một lần. Nếu hai nguồn ngược pha thì đổi hai điều kiện cực đại và cực tiểu."
+    },
+    {
+      "cat": "Sóng dừng · Điều kiện hai đầu",
+      "title": "Sóng dừng: hai đầu cố định hoặc hai đầu tự do",
+      "eq": "L = n·λ/2  ⇒  λₙ = 2L/n\nfₙ = n·v/(2L)\nn = 1, 2, 3, ...\nHai đầu cố định: số bụng = n; số nút = n + 1\nHai đầu tự do: số nút = n; số bụng = n + 1",
+      "note": "Áp dụng cho dây có hai đầu cùng loại (cùng cố định hoặc cùng tự do). L là chiều dài dây; n là số bó sóng hay số nửa bước sóng trên dây."
+    },
+    {
+      "cat": "Sóng dừng · Điều kiện hai đầu",
+      "title": "Sóng dừng: một đầu cố định, một đầu tự do",
+      "eq": "L = (2n + 1)·λ/4\nλₙ = 4L/(2n + 1)\nfₙ = (2n + 1)·v/(4L)\nn = 0, 1, 2, ...",
+      "note": "Một đầu là nút, đầu tự do là bụng. Chỉ xuất hiện các họa âm lẻ: f₀, 3f₀, 5f₀, ... với f₀ = v/(4L). Cột khí một đầu kín – một đầu hở có điều kiện tương tự."
+    },
+    {
+      "cat": "Sóng dừng · Nút & bụng",
+      "title": "Khoảng cách giữa nút và bụng sóng",
+      "eq": "Hai nút liên tiếp:  d = λ/2\nHai bụng liên tiếp:  d = λ/2\nMột nút và một bụng kề nhau:  d = λ/4\nBiên độ tại bụng: A_bụng = 2A\nBiên độ tại nút: A_nút = 0",
+      "note": "Trong sóng dừng tạo bởi hai sóng cùng biên độ truyền ngược chiều, nút luôn đứng yên; bụng dao động với biên độ cực đại. Khi đếm số bó sóng, mỗi bó dài λ/2."
+    },
+    {
+      "cat": "Sóng dừng · Phương trình & phản xạ",
+      "title": "Phương trình sóng dừng và phản xạ ở đầu dây",
+      "eq": "u(x,t) = 2A·sin(kx)·cos(ωt)  (nếu gốc tọa độ tại nút)\nk = 2π/λ\nĐầu cố định: sóng phản xạ đổi pha π\nĐầu tự do: sóng phản xạ không đổi pha",
+      "note": "Phương trình trên là một dạng chuẩn, phụ thuộc cách chọn gốc tọa độ và pha ban đầu. Sóng dừng hình thành do chồng chất sóng tới và sóng phản xạ cùng tần số, cùng biên độ."
+    },
+    {
+      "cat": "Âm học · Cường độ & mức cường độ",
+      "title": "Cường độ âm, khoảng cách và mức cường độ âm",
+      "eq": "I = P/S  (W/m²)\nNguồn điểm phát đều: I = P/(4πr²)\nI₁/I₂ = (r₂/r₁)²\nL = 10·log₁₀(I/I₀)  (dB)\nI₀ = 10⁻¹² W/m²",
+      "note": "Công thức I = P/(4πr²) dùng cho nguồn điểm phát âm đẳng hướng trong môi trường đồng nhất. Khi khoảng cách tăng gấp 2, cường độ âm giảm 4 lần. Mức cường độ âm tăng 10 dB khi cường độ tăng 10 lần."
+    },
+    {
+      "cat": "Âm học · Tần số & Doppler",
+      "title": "Phân loại âm theo tần số và hiệu ứng Doppler (mở rộng)",
+      "eq": "Hạ âm: f < 16 Hz\nÂm nghe được (xấp xỉ): 16 Hz ≤ f ≤ 20 000 Hz\nSiêu âm: f > 20 000 Hz\nf' = f·(v ± vₒ)/(v ∓ vₛ)",
+      "note": "Doppler là phần mở rộng nếu chương trình/lớp có học: v là tốc độ âm trong môi trường; vₒ là tốc độ người nghe; vₛ là tốc độ nguồn. Tử số dùng + khi người nghe tiến lại gần nguồn, − khi đi ra xa; mẫu số dùng − khi nguồn tiến lại gần người nghe, + khi đi ra xa."
+    },
+    {
+      "cat": "Sóng trên dây · Mở rộng",
+      "title": "Tốc độ truyền sóng trên dây đàn hồi (mở rộng)",
+      "eq": "v = √(F/μ)\nμ = m/L  ⇒  v = √(F·L/m)",
+      "note": "F là lực căng dây (N); μ là khối lượng trên một đơn vị chiều dài (kg/m); m và L là khối lượng và chiều dài dây. Đây là công thức mở rộng, chỉ dùng khi đề cho dây đàn hồi lý tưởng."
+    },
+    {
+      "cat": "Giao thoa sóng · Mẹo nhớ",
+      "title": "Dễ nhớ: tiểu–tiểu, đại–đại, tiểu–đại",
+      "eq": "CỰC TIỂU – CỰC TIỂU LIỀN NHAU:  λ/2\nCỰC ĐẠI – CỰC ĐẠI LIỀN NHAU:  λ/2\nCỰC TIỂU – CỰC ĐẠI KỀ NHAU:  λ/4",
+      "note": "MẸO NHỚ: Cùng loại (tiểu–tiểu hoặc đại–đại) thì cách nhau λ/2. Khác loại gần nhau (tiểu–đại) thì cách nhau λ/4. Dùng khi xét các điểm cực đại/cực tiểu liên tiếp trên đoạn nối hai nguồn giao thoa. Đừng áp dụng khoảng cách này cho hai điểm bất kỳ ở mọi vị trí trên mặt nước."
+    },
+    {
+      "cat": "Giao thoa ánh sáng · Y-âng",
+      "title": "Y-âng: hiệu đường đi, vị trí vân sáng và vân tối",
+      "eq": "i = λD/a ;  λ = i·a/D\nδ = a·|x|/D\nVân sáng: δ = kλ  ⇒  xₛ = k·i\nVân tối: δ = (k + 1/2)λ  ⇒  xₜ = (k + 1/2)·i\nk ∈ ℤ",
+      "note": "a là khoảng cách hai khe; D là khoảng cách từ hai khe đến màn; x là tọa độ so với vân sáng trung tâm. Vân sáng trung tâm ở x = 0."
+    },
+    {
+      "cat": "Giao thoa ánh sáng · Y-âng",
+      "title": "Y-âng: phân biệt vân sáng – vân tối (dễ nhớ)",
+      "eq": "KHOẢNG VÂN: i = λD/a\n\nVÂN SÁNG BẬC k:  x = k·i  (k = 0, 1, 2, 3, ...)\n• Bậc 0: x = 0 (vân sáng trung tâm)\n• Bậc 1: x = i ; bậc 2: x = 2i ; bậc 3: x = 3i\n\nVÂN TỐI THỨ n:  |x| = (n − 1/2)·i\n• Tối thứ 1: 0,5i\n• Tối thứ 2: 1,5i\n• Tối thứ 3: 2,5i\n• Tối thứ 4: 3,5i\n\nKHOẢNG CÁCH: sáng–sáng kế tiếp = i ; tối–tối kế tiếp = i ; sáng–tối gần nhất = i/2",
+      "note": "MẸO NHỚ: Vân sáng bậc k thì lấy k nhân i. Vân tối thứ n thì lấy (n − 0,5) nhân i. Ví dụ vân tối thứ 3 = (3 − 0,5)i = 2,5i. Tính vị trí ở hai phía vân trung tâm thì có dấu ±: x = ±(n − 0,5)i. Nếu đề hỏi khoảng cách giữa hai vân tối thứ 3 đối xứng qua trung tâm thì lấy 2 × 2,5i = 5i. n bắt đầu từ 1; k của vân sáng tính bậc từ trung tâm, trung tâm là bậc 0."
     }
   ]
 };
