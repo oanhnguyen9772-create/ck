@@ -632,6 +632,61 @@ body { font-size: 14px; line-height: 1.45; }
  .cloze-question .opt { min-width: 0; overflow-wrap: anywhere; }
 }
 
+
+/* Điều hướng từng câu: không cần cuộn dài để tìm câu kế tiếp */
+.question-step { scroll-margin-top: 78px; }
+.question-nav {
+ background: var(--bg-card);
+ border: 1px solid var(--border);
+ border-radius: 13px;
+ padding: 11px;
+ margin: 10px 0 18px;
+}
+.question-nav-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ font-size: .82rem;
+ margin-bottom: 8px;
+}
+.question-status { color: var(--muted); font-size: .76rem; }
+.question-status.is-done { color: var(--ok); font-weight: 700; }
+.question-progress {
+ height: 5px;
+ border-radius: 99px;
+ background: var(--bg-elev);
+ overflow: hidden;
+ margin-bottom: 10px;
+}
+.question-progress span {
+ display: block;
+ height: 100%;
+ border-radius: inherit;
+ background: var(--blue);
+ transition: width .2s ease;
+}
+.question-nav-actions { display: flex; justify-content: space-between; gap: 8px; }
+.question-nav-actions button { min-width: 112px; }
+.question-nav-actions button:disabled { opacity: .42; cursor: not-allowed; }
+@media (max-width: 600px) {
+ .question-step { padding-bottom: 112px; }
+ .question-nav {
+  position: fixed;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 20px), 740px);
+  z-index: 50;
+  box-shadow: 0 8px 28px rgba(0,0,0,.32);
+  backdrop-filter: blur(12px);
+ }
+}
+@media (max-width: 380px) {
+ .question-nav-actions button { min-width: 0; flex: 1; padding: 7px 8px; }
+ .question-nav-top { font-size: .78rem; }
+}
+
 </style>
 </head>
 <body>
@@ -8899,6 +8954,7 @@ function saveState() {
 
 let nav = { view: 'home', sub: null, mode: null };
 let quizItems = [];
+let quizCursor = 0; // Câu đang hiển thị trong chế độ từng câu
 let quizSourceFilter = 'all';
 let quizIsShuffled = false;
 let examTimer = null;
@@ -9065,6 +9121,7 @@ function setSourceFilter(f) {
 
 function startQuiz(subId, mode, keepFilter, doShuffle) {
  stopTimer();
+ quizCursor = 0;
  nav.view = 'quiz';
  nav.sub = subId;
  nav.mode = mode;
@@ -9348,24 +9405,19 @@ function renderView() {
  return;
  }
 
- for (let i = 0; i < quizItems.length;) {
- const it = quizItems[i];
- const isClozePassage = s.id === 'anh' && it.type === 'mcq' && /^p4_/.test(it.passage || '');
+ const activeIndex = Math.min(Math.max(quizCursor, 0), quizItems.length - 1);
+ quizCursor = activeIndex;
+ const activeItem = quizItems[activeIndex];
+ const isClozePassage = s.id === 'anh' && activeItem.type === 'mcq' && /^p4_/.test(activeItem.passage || '');
+ html += '<div class="question-step" id="active-question">';
  if (isClozePassage) {
- const group = [];
- const passageId = it.passage;
- let j = i;
- while (j < quizItems.length && quizItems[j].type === 'mcq' && quizItems[j].passage === passageId) {
- group.push(quizItems[j]);
- j++;
- }
- html += renderPassageGroup(group, i);
- i = j;
+ // Giữ đoạn đọc và câu đang làm trong cùng một khung, không bắt người học cuộn qua nhiều câu.
+ html += renderPassageGroup([activeItem], activeIndex);
  } else {
- html += renderQuestionCard(it, i);
- i++;
+ html += renderQuestionCard(activeItem, activeIndex);
  }
- }
+ html += renderQuestionNavigation(activeItem);
+ html += '</div>';
  root.innerHTML = html;
  }
  } catch (err) {
@@ -9375,6 +9427,59 @@ function renderView() {
  b.textContent = 'Lỗi hiển thị: ' + (err && err.message ? err.message : String(err));
  }
  }
+}
+
+function getQuestionAnswerState(it) {
+ const source = nav.mode === 'exam' ? examDraft : state;
+ if (it.type === 'mcq') {
+  const answered = source.mcq[it.id] !== undefined;
+  return { answered, label: answered ? 'Đã chọn đáp án' : 'Chưa trả lời' };
+ }
+ if (it.type === 'tf') {
+  let done = 0;
+  it.items.forEach((_, i) => {
+   if (source.tf[it.id + '_' + i] !== undefined) done++;
+  });
+  return {
+   answered: done === it.items.length,
+   label: done === it.items.length ? 'Đã hoàn thành' : `Đã chọn ${done}/${it.items.length} ý`
+  };
+ }
+ if (it.type === 'sa') {
+  const answered = nav.mode === 'exam'
+   ? String(examDraft.sa[it.id] || '').trim().length > 0
+   : state.sa[it.id] !== undefined;
+  return { answered, label: answered ? 'Đã nhập câu trả lời' : 'Chưa trả lời' };
+ }
+ return { answered: false, label: 'Câu tự luận · Có thể xem gợi ý rồi tiếp tục' };
+}
+
+function goToQuestion(index) {
+ if (!Number.isInteger(index) || index < 0 || index >= quizItems.length) return;
+ quizCursor = index;
+ renderView();
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuestionNavigation(it) {
+ const status = getQuestionAnswerState(it);
+ const total = quizItems.length;
+ const current = quizCursor + 1;
+ const pct = total ? Math.round((current / total) * 100) : 0;
+ const isFirst = quizCursor <= 0;
+ const isLast = quizCursor >= total - 1;
+ const nextText = isLast ? 'Đã đến câu cuối' : (status.answered ? 'Tiếp tục →' : 'Bỏ qua câu này →');
+ return `<div class="question-nav">
+  <div class="question-nav-top">
+   <strong>Câu ${current}/${total}</strong>
+   <span class="question-status ${status.answered ? 'is-done' : ''}">${esc(status.label)}</span>
+  </div>
+  <div class="question-progress"><span style="width:${pct}%"></span></div>
+  <div class="question-nav-actions">
+   <button class="pill-btn" onclick="goToQuestion(${quizCursor - 1})" ${isFirst ? 'disabled' : ''}>← Câu trước</button>
+   <button class="pill-btn primary" onclick="goToQuestion(${quizCursor + 1})" ${isLast ? 'disabled' : ''}>${nextText}</button>
+  </div>
+ </div>`;
 }
 
 function renderFormulasOnly() {
